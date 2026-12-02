@@ -1,0 +1,39 @@
+name: Build release images
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    if: vars.PUBLIC_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release inputs
+        env:
+          AUDIT_FORBIDDEN: ${{ vars.AUDIT_FORBIDDEN }}
+        run: |
+          test -n "$AUDIT_FORBIDDEN"
+          python3 scripts/release-audit.py
+          npm audit --omit=dev --audit-level=high
+      - name: Build both images before publication
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          [[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]]
+          test "$tag" = "$(node -p 'require("./package.json").version')"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          docker build -t "ghcr.io/$owner/loreferry:$tag" .
+          docker build -f deploy/Dockerfile.parser -t "ghcr.io/$owner/loreferry-parser:$tag" .
+      - name: Publish approved tag
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for image in loreferry loreferry-parser; do docker push "ghcr.io/$owner/$image:$tag"; done

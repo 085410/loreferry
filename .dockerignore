@@ -1,0 +1,17 @@
+**
+!package*.json
+!src/
+!src/**
+!client/
+!client/**
+!services/
+!services/parser/
+!services/parser/main.py
+!services/parser/LICENSE.upstream
+!services/parser/app/
+!services/parser/app/*.py
+!deploy/
+!deploy/requirements.txt
+
+!LICENSE
+!NOTICE

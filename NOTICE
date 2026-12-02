@@ -1,0 +1,16 @@
+LoreFerry Community Edition
+
+The project owner authorizes distribution of the owner-controlled source,
+changes and artwork under Apache License 2.0. Third-party components retain
+their own licenses. The brand identifies this distribution.
+
+Selected retrieval, parsing and document-structure source derives from
+LibreChat. Corresponding MIT notices are preserved in src/core/LICENSE.upstream
+and services/parser/LICENSE.upstream. Changes include namespacing, indexing
+controls, document previews, bilingual interfaces and deployment packaging.
+
+Docling, RapidOCR, PDF.js, Mammoth, Meilisearch, MongoDB, PostgreSQL and
+pgvector are third-party projects. OCR model weights derive from Baidu and
+the PaddleOCR rights holders. RapidAI provides the ONNX distribution.
+Models are external deployment inputs. For hashes, model-specific notices
+and the runtime inventory see docs/en/release-review.md.

@@ -1,0 +1,25 @@
+export type ProviderKind = 'openai' | 'qwen' | 'zhipu' | 'ollama';
+export type ModelKind = 'chat' | 'embedding';
+export type ModelEntry = { id: string; kind: ModelKind; source: 'provider' | 'official' | 'manual'; contextWindow?: number; dimensions?: number };
+export type Provider = { id: string; name: string; kind: ProviderKind; baseUrl: string; hasKey: boolean; models: ModelEntry[]; createdAt: string; updatedAt: string };
+export type ModelSelection = { providerId: string; modelId: string };
+export type AppearancePreferences = { mode: 'light' | 'dark' | 'system'; accentColor: string };
+export type User = { id: string; email: string; name: string; avatarUrl?: string | null; appearance?: AppearancePreferences };
+export type Settings = { chatModel: ModelSelection | null; embeddingModel: ModelSelection | null; ready: boolean };
+export type KnowledgeBase = { id: string; name: string; description: string; avatarUrl?: string | null; embeddingModel: ModelSelection; fingerprint: string; chunkSize: number; chunkOverlap: number; enhancedParsing?: boolean; documentCount: number; readyDocumentCount: number; processingDocumentCount: number; reprocessingDocumentCount: number; failedDocumentCount: number; unclassifiedDocumentCount?: number; createdAt: string };
+export type CategoryRoutingTags = { useCase: string; exampleQuestions: string[] };
+export type Category = { id: string; knowledgeBaseId: string; parentId: string | null; name: string; routingTags?: CategoryRoutingTags; createdAt: string };
+export type KnowledgeDocument = { id: string; knowledgeBaseId: string; categoryId: string | null; filename: string; bytes: number; mimeType: string; status: 'pending' | 'parsing' | 'embedding' | 'indexing' | 'ready' | 'error' | 'deleting'; processing?: boolean; chunkCount: number; revision: string | null; error: string | null; parser?: string; limitations?: string[]; createdAt: string; updatedAt: string };
+export type SearchScope = { knowledgeBaseIds: string[]; categoryIds?: string[]; documentIds?: string[]; includeDescendants?: boolean };
+export type RoutingMode = 'auto';
+export type CategoryRoutingResult = { mode: RoutingMode; candidateCategories: number; selectedCategories: { id: string; name: string; knowledgeBaseId: string }[]; skippedUnclassifiedDocuments: number;
+  includedUnclassifiedDocuments?: number; unclassifiedKnowledgeBases?: { knowledgeBaseId: string; documentCount: number }[]; fallbackToUnclassified?: boolean };
+export type SearchRequest = SearchScope & { query: string; topK?: number; maxTokens?: number; routingMode?: RoutingMode };
+export type Evidence = { id: string; knowledgeBaseId: string; documentId: string; filename: string; revision: string; text: string; score: number; scoreType: 'rrf' | 'cosine_similarity' | 'lexical'; methods: string[]; mode: 'CHUNK' | 'SECTION' | 'TABLE' | 'FULL_DOCUMENT'; sectionPath: string[]; pageStart?: number; pageEnd?: number; tableCaption?: string; tableId?: string };
+export type SearchResponse = { query: string; results: Evidence[]; retrievalMode: 'hybrid' | 'vector' | 'lexical'; degraded: boolean; warnings: string[]; elapsedMs: number; scope: { documents: number; knowledgeBases: number }; truncated: boolean; routing?: CategoryRoutingResult;
+  /** Keyword and semantic phases overlap; their durations must not be summed. */
+  timings?: { routingMs: number; lexicalMs: number; semanticMs: number; evidenceMs: number } };
+export type ChatMessage = { id: string; role: 'user' | 'assistant'; content: string; sources?: Evidence[]; createdAt: string; status?: 'complete' | 'error' };
+export type Conversation = { id: string; title: string; scope: SearchScope; routingMode?: RoutingMode; messages?: ChatMessage[]; createdAt: string; updatedAt: string };
+export type AccessToken = { id: string; name: string; prefix: string; scope: SearchScope; createdAt: string; lastUsedAt: string | null; token?: string };
+export type APIError = { error: string; code?: string };

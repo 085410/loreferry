@@ -1,0 +1,29 @@
+flowchart TB
+  web["React workspace<br/>Documents, retrieval, previews"]
+  agent["External MCP client<br/>Scoped bearer token"]
+  api["Express API<br/>Cookie session or token"]
+  mcp["MCP · Streamable HTTP<br/>Stateless, read-only tools"]
+  manage["Account & library<br/>Ownership, scope, revisions"]
+  jobs["Ingestion scheduler<br/>MongoDB leases and retries"]
+  engine["Retrieval & evidence<br/>Scope filtering, RRF, signed IDs"]
+  db["MongoDB + files<br/>Metadata, originals, manifests"]
+  parse["Python service<br/>Docling, RapidOCR, pgvector I/O"]
+  model["BYOK model service<br/>Chat routing and embeddings"]
+  vec["PostgreSQL / pgvector<br/>Scoped cosine distance"]
+  lex["Meilisearch<br/>Navigation and keyword indexes"]
+  web --> api
+  agent --> mcp
+  api --> manage
+  api --> jobs
+  api --> engine
+  mcp --> engine
+  manage --> db
+  jobs --> db
+  jobs --> parse
+  jobs --> model
+  engine --> db
+  engine --> model
+  engine --> parse
+  parse --> vec
+  jobs --> lex
+  engine --> lex

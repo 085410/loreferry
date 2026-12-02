@@ -1,0 +1,9 @@
+**
+!package.json
+!src
+!src/**
+!dist
+!dist/**
+
+!LICENSE
+!NOTICE

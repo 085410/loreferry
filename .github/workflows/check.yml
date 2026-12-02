@@ -1,0 +1,23 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: ./scripts/init-env.sh
+      - run: npm run typecheck && npm run typecheck:client && npm run build
+      - run: npm test
+      - run: python3 scripts/release-audit.py
+        env:
+          AUDIT_FORBIDDEN: ${{ vars.AUDIT_FORBIDDEN }}

@@ -1,0 +1,13 @@
+services:
+  mongo:
+    ports:
+    - 127.0.0.1:27029:27017
+  parser:
+    ports:
+    - 127.0.0.1:8012:8000
+  postgres:
+    ports:
+    - 127.0.0.1:5444:5432
+  search:
+    ports:
+    - 127.0.0.1:7712:7700

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 845" role="img"><title>Retrieval pipeline</title><desc>From uploaded documents to ranked passages</desc><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#71958e"/></marker></defs><rect width="100%" height="100%" rx="10" fill="#f8fafc"/><g font-family="DejaVu Sans,sans-serif"><rect x="32" y="28" width="4" height="43" fill="#0d9488"/><text x="51" y="45" font-size="22" font-weight="700" fill="#0f172a">Retrieval pipeline</text><text x="51" y="66" font-size="13" fill="#64748b">From uploaded documents to ranked passages</text>
+<path d="M510 164 C510 193 510 183 510 211" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 267 C510 296 510 286 510 314" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 370 C510 399 340 389 340 417" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 370 C510 399 680 389 680 417" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M340 473 C340 502 255 492 255 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M680 473 C680 502 765 492 765 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M396 548 H371" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M624 548 H649" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M255 576 C255 605 510 595 510 623" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M765 576 C765 605 510 595 510 623" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 679 C510 708 510 698 510 726" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="320" y="110" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="129" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Source documents</text>
+<text x="510" y="146" text-anchor="middle" font-size="11" fill="#475569">PDF, DOCX, Markdown, text</text>
+<rect x="320" y="213" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="232" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Parse &amp; normalize</text>
+<text x="510" y="249" text-anchor="middle" font-size="11" fill="#475569">Blocks, headings, tables, source pages</text>
+<rect x="320" y="316" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="335" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Structure-aware chunks</text>
+<text x="510" y="352" text-anchor="middle" font-size="11" fill="#475569">Keep source text and row context</text>
+<rect x="226" y="419" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="340" y="438" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Keyword indexing</text>
+<text x="340" y="455" text-anchor="middle" font-size="11" fill="#475569">Document and chunk indexes</text>
+<rect x="566" y="419" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="680" y="438" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Embedding model</text>
+<text x="680" y="455" text-anchor="middle" font-size="11" fill="#475569">Vectors grouped by model</text>
+<text x="680" y="467" text-anchor="middle" font-size="11" fill="#475569">fingerprint</text>
+<rect x="141" y="522" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="255" y="541" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Lexical retrieval</text>
+<text x="255" y="558" text-anchor="middle" font-size="11" fill="#475569">Authorized documents and</text>
+<text x="255" y="570" text-anchor="middle" font-size="11" fill="#475569">revisions</text>
+<rect x="396" y="522" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="541" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Scope &amp; category routing</text>
+<text x="510" y="558" text-anchor="middle" font-size="11" fill="#475569">Account + token + user selection</text>
+<rect x="651" y="522" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="765" y="541" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Cosine retrieval</text>
+<text x="765" y="558" text-anchor="middle" font-size="11" fill="#475569">pgvector with revision filter</text>
+<rect x="320" y="625" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="644" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Reciprocal rank fusion</text>
+<text x="510" y="661" text-anchor="middle" font-size="11" fill="#475569">Combine lexical and semantic ranks</text>
+<rect x="320" y="728" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="747" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Evidence selection</text>
+<text x="510" y="764" text-anchor="middle" font-size="11" fill="#475569">Expand sections and tables within budget</text>
+</g></svg>

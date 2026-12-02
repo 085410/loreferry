@@ -1,0 +1,13 @@
+# Offline image build, using approved production dependencies and a local Vite build.
+ARG WEB_RUNTIME=loreferry-local-deps:web
+FROM ${WEB_RUNTIME} AS dependencies
+FROM node:24.16.0-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=dependencies /app/node_modules /app/node_modules
+COPY package.json LICENSE NOTICE ./
+COPY src ./src
+COPY dist ./dist
+RUN mkdir data && chown node:node data
+USER node
+CMD ["node","--use-env-proxy","src/server/index.ts"]

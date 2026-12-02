@@ -1,0 +1,21 @@
+# Optional synthetic demonstration, enabled only with an explicit second -f.
+services:
+  demo-model:
+    image: node:24.16.0-alpine
+    command: ["node", "/demo/provider.mjs"]
+    volumes: ["./deploy/demo/provider.mjs:/demo/provider.mjs:ro"]
+    read_only: true
+    user: node
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 96m
+    cpus: 0.25
+    networks:
+      default:
+        aliases: [models.example.test]
+  web:
+    environment:
+      LOREFERRY_DEMO_PROVIDER: "true"
+      LOREFERRY_ALLOW_PRIVATE_PROVIDERS: "false"
+      NO_PROXY: "models.example.test,localhost,127.0.0.1,::1,mongo,postgres,search,parser,web,${NO_PROXY:-}"

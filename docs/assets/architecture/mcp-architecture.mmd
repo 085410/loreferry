@@ -1,0 +1,18 @@
+flowchart TB
+  client["MCP client<br/>Initialize via Streamable HTTP POST"]
+  gate["Bearer authentication<br/>Resolve owner, token status and allowed scope"]
+  discover["tools/list<br/>Discover three read-only tools"]
+  call["tools/call<br/>Validate tool arguments"]
+  sources["list_sources<br/>Authorized file names and revisions"]
+  search["search<br/>Scope intersection before retrieval"]
+  fetch["fetch_evidence<br/>Verify signed ID and current scope"]
+  reply["Tool response<br/>Source metadata or evidence for the external agent"]
+  client --> gate
+  gate --> discover
+  gate --> call
+  call --> sources
+  call --> search
+  call --> fetch
+  sources --> reply
+  search --> reply
+  fetch --> reply

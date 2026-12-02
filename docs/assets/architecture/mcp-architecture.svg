@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 639" role="img"><title>MCP knowledge access</title><desc>One library can serve several independently scoped tokens</desc><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#71958e"/></marker></defs><rect width="100%" height="100%" rx="10" fill="#f8fafc"/><g font-family="DejaVu Sans,sans-serif"><rect x="32" y="28" width="4" height="43" fill="#0d9488"/><text x="51" y="45" font-size="22" font-weight="700" fill="#0f172a">MCP knowledge access</text><text x="51" y="66" font-size="13" fill="#64748b">One library can serve several independently scoped tokens</text>
+<path d="M510 164 C510 193 510 183 510 211" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 267 C510 296 340 286 340 314" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 267 C510 296 680 286 680 314" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M680 370 C680 399 255 389 255 417" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M680 370 C680 399 510 389 510 417" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M680 370 C680 399 765 389 765 417" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M255 473 C255 502 510 492 510 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 473 C510 502 510 492 510 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M765 473 C765 502 510 492 510 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="320" y="110" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="129" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">MCP client</text>
+<text x="510" y="146" text-anchor="middle" font-size="11" fill="#475569">Initialize via Streamable HTTP POST</text>
+<rect x="320" y="213" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="232" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Bearer authentication</text>
+<text x="510" y="249" text-anchor="middle" font-size="11" fill="#475569">Resolve owner, token status and allowed scope</text>
+<rect x="226" y="316" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="340" y="335" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">tools/list</text>
+<text x="340" y="352" text-anchor="middle" font-size="11" fill="#475569">Discover three read-only tools</text>
+<rect x="566" y="316" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="680" y="335" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">tools/call</text>
+<text x="680" y="352" text-anchor="middle" font-size="11" fill="#475569">Validate tool arguments</text>
+<rect x="141" y="419" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="255" y="438" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">list_sources</text>
+<text x="255" y="455" text-anchor="middle" font-size="11" fill="#475569">Authorized file names and</text>
+<text x="255" y="467" text-anchor="middle" font-size="11" fill="#475569">revisions</text>
+<rect x="396" y="419" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="438" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">search</text>
+<text x="510" y="455" text-anchor="middle" font-size="11" fill="#475569">Scope intersection before</text>
+<text x="510" y="467" text-anchor="middle" font-size="11" fill="#475569">retrieval</text>
+<rect x="651" y="419" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="765" y="438" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">fetch_evidence</text>
+<text x="765" y="455" text-anchor="middle" font-size="11" fill="#475569">Verify signed ID and current</text>
+<text x="765" y="467" text-anchor="middle" font-size="11" fill="#475569">scope</text>
+<rect x="320" y="522" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="541" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Tool response</text>
+<text x="510" y="558" text-anchor="middle" font-size="11" fill="#475569">Source metadata or evidence for the external agent</text>
+</g></svg>

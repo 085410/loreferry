@@ -1,0 +1,204 @@
+name: loreferry
+x-logging: &id001
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '3'
+services:
+  mongo:
+    image: mongo:8.0.20
+    restart: unless-stopped
+    logging: *id001
+    mem_limit: 1g
+    cpus: 1
+    command:
+    - mongod
+    - --wiredTigerCacheSizeGB
+    - '0.25'
+    - --bind_ip_all
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: loreferry
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?required}
+    volumes:
+    - mongo:/data/db
+    tmpfs:
+    - /data/configdb:size=16m
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - db.runCommand({ping:1}).ok
+      interval: 10s
+      timeout: 5s
+      retries: 18
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg15-trixie
+    restart: unless-stopped
+    logging: *id001
+    mem_limit: 512m
+    cpus: 1
+    command:
+    - postgres
+    - -c
+    - shared_buffers=128MB
+    - -c
+    - max_connections=40
+    environment:
+      POSTGRES_DB: loreferry
+      POSTGRES_USER: loreferry
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes:
+    - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U loreferry -d loreferry
+      interval: 5s
+      timeout: 3s
+      retries: 18
+  search:
+    image: getmeili/meilisearch:v1.35.1
+    restart: unless-stopped
+    logging: *id001
+    mem_limit: 1g
+    cpus: 1
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_KEY:?required}
+      MEILI_NO_ANALYTICS: 'true'
+      MEILI_MAX_INDEXING_MEMORY: 512MiB
+      MEILI_MAX_INDEXING_THREADS: '1'
+    volumes:
+    - search:/meili_data
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://127.0.0.1:7700/health
+      interval: 5s
+      timeout: 3s
+      retries: 18
+  parser:
+    image: loreferry-parser:0.1.0-beta.1
+    restart: unless-stopped
+    init: true
+    logging: *id001
+    read_only: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    mem_limit: 4g
+    cpus: 2
+    environment:
+      DATABASE_URL: postgresql://loreferry:${POSTGRES_PASSWORD}@postgres:5432/loreferry
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?required}
+      HF_HOME: /models
+      LOREFERRY_DOCLING_MODELS_PATH: /models/docling-artifacts
+      RAG_PDF_MAX_WORKERS: '1'
+      RAG_PDF_MAX_QUEUE: '8'
+      RAG_PDF_ADMISSION_TIMEOUT_SECONDS: ${RAG_PDF_ADMISSION_TIMEOUT_SECONDS:-60}
+      RAG_PDF_WORKER_THREADS: '2'
+      RAG_PDF_MEMORY_RESERVE_MB: '512'
+      RAG_PDF_WORKER_MEMORY_MB: '1536'
+      RAG_PDF_WORKER_MAX_RSS_MB: '2560'
+      RAG_PDF_RENDER_MAX_WORKERS: '1'
+      RAG_PDF_RENDER_MAX_QUEUE: '6'
+      RAG_PDF_RENDER_ADMISSION_TIMEOUT_SECONDS: ${RAG_PDF_RENDER_ADMISSION_TIMEOUT_SECONDS:-60}
+      RAG_PDF_RENDER_WORKER_THREADS: '1'
+    volumes:
+    - ./models:/models:ro
+    tmpfs:
+    - /tmp:size=1G,mode=1777
+    stop_grace_period: 60s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import json,urllib.request; h=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=8));
+        assert h['vectorsReady'] and h['parserReady'], h
+      start_period: 30s
+      interval: 10s
+      timeout: 10s
+      retries: 18
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.parser
+    user: 65534:65534
+  web:
+    image: loreferry-web:0.1.0-beta.1
+    restart: unless-stopped
+    init: true
+    logging: *id001
+    read_only: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    mem_limit: 1536m
+    cpus: 2
+    environment:
+      NODE_OPTIONS: --max-old-space-size=1024
+      LOREFERRY_HOST: 0.0.0.0
+      PORT: '4280'
+      DATA_DIRECTORY: /app/data
+      MONGO_DATABASE: loreferry
+      LEXICAL_INDEX_PREFIX: loreferry
+      MEILI_URL: http://search:7700
+      PARSER_URL: http://parser:8000
+      LOREFERRY_PARSE_CONCURRENCY: '2'
+      LOREFERRY_STRUCTURE_CONCURRENCY: '1'
+      LOREFERRY_EMBEDDING_CONCURRENCY: '1'
+      LOREFERRY_PUBLISH_CONCURRENCY: '1'
+      LOREFERRY_MAX_INTERMEDIATE_DOCUMENTS: '4'
+      LOREFERRY_MAX_INTERMEDIATE_MIB: '256'
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      ALL_PROXY: ${ALL_PROXY:-}
+      NO_PROXY: localhost,127.0.0.1,::1,mongo,postgres,search,parser,web,${NO_PROXY:-}
+      MEILI_KEY: ${MEILI_KEY:?required}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?required}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?required}
+      MONGO_URL: mongodb://loreferry:${MONGO_PASSWORD:?required}@mongo:27017/?authSource=admin
+      LOREFERRY_PUBLIC_URL: ${LOREFERRY_PUBLIC_URL:-http://127.0.0.1:4280}
+      REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-true}
+      LOREFERRY_ALLOW_PRIVATE_PROVIDERS: ${LOREFERRY_ALLOW_PRIVATE_PROVIDERS:-false}
+    volumes:
+    - app:/app/data
+    tmpfs:
+    - /tmp:size=256m,mode=1777
+    stop_grace_period: 60s
+    depends_on:
+      mongo:
+        condition: service_healthy
+      search:
+        condition: service_healthy
+      parser:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - --input-type=module
+      - -e
+      - const r=await fetch('http://127.0.0.1:4280/api/system',{signal:AbortSignal.timeout(4000)});const
+        j=await r.json();if(!r.ok||!Object.values(j.infrastructure).every(Boolean))process.exit(1)
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    ports:
+    - 127.0.0.1:${LOREFERRY_HTTP_PORT:-4280}:4280
+    build:
+      context: .
+volumes:
+  app: {}
+  mongo: {}
+  postgres: {}
+  search: {}

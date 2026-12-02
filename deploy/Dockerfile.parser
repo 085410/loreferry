@@ -1,0 +1,11 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /srv/loreferry
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 && rm -rf /var/lib/apt/lists/*
+COPY deploy/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY LICENSE NOTICE ./
+COPY services/parser/main.py services/parser/LICENSE.upstream ./
+COPY services/parser/app ./app
+ENV PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+USER 65534:65534
+CMD ["uvicorn","main:app","--host","0.0.0.0","--port","8000","--no-access-log"]

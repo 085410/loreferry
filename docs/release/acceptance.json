@@ -1,0 +1,126 @@
+{
+  "version": "0.1.0-beta.1",
+  "date": "2026-12-02",
+  "publication": "local-candidate",
+  "nodeIntegration": {
+    "pass": 228,
+    "fail": 0,
+    "skipped": 1,
+    "total": 229
+  },
+  "extendedBrowserRun": {
+    "pass": 1,
+    "fail": 0
+  },
+  "parserUnitTests": {
+    "pass": 50,
+    "fail": 0
+  },
+  "businessBrowser": [
+    "registration",
+    "sign-in",
+    "model setup",
+    "connection test",
+    "create library",
+    "create category",
+    "upload",
+    "OCR text",
+    "search",
+    "original PDF preview",
+    "MCP discovery and source listing",
+    "English and Chinese",
+    "light and dark",
+    "390px viewport",
+    "sign-out"
+  ],
+  "cleanStartupSeconds": 21,
+  "servicesHealthy": 5,
+  "publishedPort": "127.0.0.1:4280",
+  "restart": "account and session verified",
+  "restore": "3 libraries, 5 indexed files, SHA-256 of scanned original, scoped retrieval, preview, token metadata and MCP listing verified",
+  "modelCalls": "deterministic local protocol adapter",
+  "productionNpmAudit": {
+    "before": {
+      "high": 4,
+      "moderate": 1
+    },
+    "after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "unverified": [
+    "first-time model download",
+    "live commercial inference",
+    "live Ollama",
+    "ARM64",
+    "Claude Code",
+    "WorkBuddy",
+    "agent-initiated Cherry Studio calls",
+    "public-base parser build",
+    "runtime advisory reachability and remediation"
+  ],
+  "runtimeOSV": {
+    "records": 480,
+    "matchingRecords": 129,
+    "pythonRecords": 223,
+    "matchingPythonRecords": 22
+  },
+  "extendedEnglishBrowser": {
+    "checks": 11,
+    "toggle": "passed"
+  },
+  "license": "Apache-2.0 (owner-controlled materials), third-party grants retained",
+  "benchmark": [
+    {
+      "filename": "simple.pdf",
+      "bytes": 782,
+      "pages": 1,
+      "parser": "pdfjs",
+      "ocr": false,
+      "parseMs": 155,
+      "uploadToReadyMs": 316,
+      "observedPublishMs": 253,
+      "searchMs": 12
+    },
+    {
+      "filename": "table.pdf",
+      "bytes": 1313,
+      "pages": 1,
+      "parser": "docling",
+      "ocr": false,
+      "parseMs": 3245,
+      "uploadToReadyMs": 3631,
+      "observedPublishMs": 225,
+      "searchMs": 13
+    },
+    {
+      "filename": "scan.pdf",
+      "bytes": 36017,
+      "pages": 1,
+      "parser": "docling",
+      "ocr": true,
+      "parseMs": 9053,
+      "uploadToReadyMs": 8393,
+      "observedPublishMs": 237,
+      "searchMs": 16
+    }
+  ],
+  "imageAudit": {
+    "images": 5,
+    "distinctPathRulePairs": 36,
+    "byRule": {
+      "private-key": 25,
+      "jwt": 2,
+      "github-token": 6,
+      "cloud-access-id": 3
+    },
+    "deploymentSecrets": 0,
+    "formerIdentifiers": 0,
+    "postgresExampleKey": "present in upstream image, server SSL off"
+  }
+}

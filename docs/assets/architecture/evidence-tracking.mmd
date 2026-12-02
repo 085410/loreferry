@@ -1,0 +1,15 @@
+flowchart TB
+  hit["Retrieval hit<br/>Scoped document ID and current revision"]
+  manifest["Canonical manifest<br/>Resolve chunk, section or table"]
+  result["Signed evidence ID<br/>Bind source identity to the account"]
+  agent["Agent evidence read<br/>Revalidate token scope and revision"]
+  ui["Browser source preview<br/>Revalidate session, owner and revision"]
+  text["Original passage<br/>Filename, source text and available headings"]
+  pdf["PDF page rendering<br/>Physical page and reliable geometry when available"]
+  hit --> manifest
+  manifest --> result
+  result --> agent
+  result --> ui
+  agent --> text
+  ui --> text
+  ui --> pdf

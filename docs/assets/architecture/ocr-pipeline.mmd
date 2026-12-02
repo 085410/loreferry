@@ -1,0 +1,20 @@
+flowchart TB
+  input["PDF upload<br/>Size, type and page limits"]
+  quality["PDF.js quality assessment<br/>Inspect text, geometry, tables and image coverage"]
+  native["Simple native document<br/>Extract text and physical pages"]
+  complex["Complex or scanned document<br/>Bounded, reusable Docling worker"]
+  fast["Native text blocks<br/>Keep reliable source boxes"]
+  ocr["Selective RapidOCR<br/>Retain native text where available"]
+  table["Layout + TableFormer<br/>Recover reading order and rows"]
+  merge["Canonical document<br/>Text, sections, tables and available page provenance"]
+  save["Revision publication<br/>Publish after both indexes complete"]
+  input --> quality
+  quality --> native
+  quality --> complex
+  native --> fast
+  complex --> ocr
+  complex --> table
+  fast --> merge
+  ocr --> merge
+  table --> merge
+  merge --> save
