@@ -84,6 +84,15 @@ class PreviewApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.post(name="source.txt")).status_code, 415)
         self.assertEqual(self.calls, [])
 
+    async def test_private_routes_authenticate_before_reading_request_content(self):
+        async def content():
+            self.fail("An unauthorized request must be rejected before consuming its body")
+            yield b""
+
+        response = await self.client.post("/preview/pdf", content=content())
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.headers["www-authenticate"], "Bearer")
+
     async def test_preview_preserves_page_errors_and_queue_backpressure(self):
         from app.docling_workers import DoclingWorkerError
         for code, expected in (("PDF_PAGE_INVALID", 422), ("PDF_TOO_MANY_PAGES", 422),

@@ -18,7 +18,7 @@ The five-service installed runtime was also checked against OSV by ecosystem, pa
 
 Source, assets, build output and reachable Git history are checked by the release scanner. It also reads the configs and individual layers of a Docker save archive. Matching filenames and pattern types can be reviewed without printing key values. Gitleaks was unavailable. The five-image scan found 36 path/rule pairs, with zero former identifiers or literal deployment secrets. Other rules flagged credential-shaped examples and key-format markers in upstream dependencies, plus a packaged TLS example key in PostgreSQL. The running PostgreSQL server reported SSL off. Never select that sample key for TLS. Review the image findings and third-party license obligations before distributing binaries. [Scanner](../../scripts/release-audit.py) · [Runtime audit](../../scripts/audit-runtime.py)
 
-The web image was built from its public Alpine base and a clean npm install. The prepared parser image has a clean final stage, with the private application tree excluded. Infrastructure services are reachable only on the private Compose network in normal operation. No external distribution or public exposure occurred during acceptance.
+The web image was built from its public Alpine base and a clean npm install. The prepared parser image has a clean final stage, with the private application tree excluded. The parser validates private-route credentials before consuming a request body and checks each chunk against the remaining size budget. Infrastructure services are reachable only on the private Compose network in normal operation. No external distribution or public exposure occurred during acceptance.
 
 ## Repository and registry
 

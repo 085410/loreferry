@@ -21,12 +21,12 @@ os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["HF_DATASETS_OFFLINE"] = "1"
 
 import psycopg2
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from pgvector.psycopg2 import register_vector
 from psycopg2.extras import Json, execute_values
 from psycopg2.pool import ThreadedConnectionPool
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 
 from app.docling_models import check_docling_models
@@ -107,23 +107,25 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="LoreFerry private parser and vector service", lifespan=lifespan,
               docs_url=None, redoc_url=None, openapi_url=None)
-bearer = HTTPBearer(auto_error=False)
-
-
-def authorize(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
-    expected = os.getenv("INTERNAL_TOKEN", "")
-    if credentials is None or not expected or not hmac.compare_digest(credentials.credentials, expected):
-        raise HTTPException(401, detail="INTERNAL_AUTH_REQUIRED", headers={"WWW-Authenticate": "Bearer"})
 
 
 class BoundedRequestBody:
-    """Bound actual ASGI body bytes, including chunked multipart requests."""
+    """Authenticate private routes before buffering bounded request bodies."""
 
     def __init__(self, app):
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope["method"] in ("GET", "HEAD", "OPTIONS"):
+        if scope["type"] != "http" or (scope["path"] == "/health" and scope["method"] in ("GET", "HEAD")):
+            return await self.app(scope, receive, send)
+        authorization = Headers(scope=scope).getlist("authorization")
+        scheme, _, supplied = authorization[0].partition(" ") if len(authorization) == 1 else ("", "", "")
+        expected = os.getenv("INTERNAL_TOKEN", "").encode()
+        if scheme.lower() != "bearer" or not expected or not hmac.compare_digest(supplied.encode(), expected):
+            response = JSONResponse(status_code=401, content={"detail": "INTERNAL_AUTH_REQUIRED"},
+                                    headers={"WWW-Authenticate": "Bearer"})
+            return await response(scope, receive, send)
+        if scope["method"] in ("GET", "HEAD", "OPTIONS"):
             return await self.app(scope, receive, send)
         body = bytearray()
         try:
@@ -132,10 +134,11 @@ class BoundedRequestBody:
                     message = await receive()
                     if message["type"] == "http.disconnect":
                         return
-                    body.extend(message.get("body", b""))
-                    if len(body) > MAX_BODY_BYTES:
+                    chunk = message.get("body", b"")
+                    if len(body) + len(chunk) > MAX_BODY_BYTES:
                         response = JSONResponse(status_code=413, content={"detail": "REQUEST_TOO_LARGE"})
                         return await response(scope, receive, send)
+                    body.extend(chunk)
                     if not message.get("more_body", False):
                         break
         except TimeoutError:
@@ -300,7 +303,7 @@ async def health():
             "parserPool": parser_pool, "previewRenderPool": render_workers.health()}
 
 
-@app.post("/parse/pdf", dependencies=[Depends(authorize)])
+@app.post("/parse/pdf")
 async def parse_pdf(request: Request, file: Annotated[UploadFile, File()]):
     filename = Path(file.filename or "document.pdf").name
     if not filename.lower().endswith(".pdf"):
@@ -346,7 +349,7 @@ async def parse_pdf(request: Request, file: Annotated[UploadFile, File()]):
         await file.close()
 
 
-@app.post("/preview/pdf", dependencies=[Depends(authorize)])
+@app.post("/preview/pdf")
 async def preview_pdf(request: Request, file: Annotated[UploadFile, File()],
                       page: Annotated[int, Form(ge=1, le=500)],
                       locate: Annotated[bool, Form()] = True):
@@ -399,16 +402,16 @@ async def preview_pdf(request: Request, file: Annotated[UploadFile, File()],
         await file.close()
 
 
-@app.post("/vectors/upsert", dependencies=[Depends(authorize)])
+@app.post("/vectors/upsert")
 async def upsert(body: UpsertRequest):
     return await run_database(store_vectors, body)
 
 
-@app.post("/vectors/query", dependencies=[Depends(authorize)])
+@app.post("/vectors/query")
 async def query(body: QueryRequest):
     return await run_database(query_vectors, body)
 
 
-@app.post("/vectors/delete", dependencies=[Depends(authorize)])
+@app.post("/vectors/delete")
 async def delete(body: DeleteRequest):
     return await run_database(delete_vectors, body)
