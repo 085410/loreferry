@@ -1,0 +1,22 @@
+flowchart TB
+  file["Source documents<br/>PDF, DOCX, Markdown, text"]
+  parse["Parse & normalize<br/>Blocks, headings, tables, source pages"]
+  chunks["Structure-aware chunks<br/>Keep source text and row context"]
+  word["Keyword indexing<br/>Document and chunk indexes"]
+  embed["Embedding model<br/>Vectors grouped by model fingerprint"]
+  lex["Lexical retrieval<br/>Authorized documents and revisions"]
+  q["Scope & category routing<br/>Account + token + user selection"]
+  vec["Cosine retrieval<br/>pgvector with revision filter"]
+  fuse["Reciprocal rank fusion<br/>Combine lexical and semantic ranks"]
+  ev["Evidence selection<br/>Expand sections and tables within budget"]
+  file --> parse
+  parse --> chunks
+  chunks --> word
+  chunks --> embed
+  word --> lex
+  embed --> vec
+  q --> lex
+  q --> vec
+  lex --> fuse
+  vec --> fuse
+  fuse --> ev

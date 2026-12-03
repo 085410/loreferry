@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 639" role="img"><title>Evidence tracking</title><desc>The same document revision connects each result to its source</desc><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#71958e"/></marker></defs><rect width="100%" height="100%" rx="10" fill="#f8fafc"/><g font-family="DejaVu Sans,sans-serif"><rect x="32" y="28" width="4" height="43" fill="#0d9488"/><text x="51" y="45" font-size="22" font-weight="700" fill="#0f172a">Evidence tracking</text><text x="51" y="66" font-size="13" fill="#64748b">The same document revision connects each result to its source</text>
+<path d="M510 164 C510 193 510 183 510 211" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 267 C510 296 510 286 510 314" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 370 C510 399 340 389 340 417" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M510 370 C510 399 680 389 680 417" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M340 473 C340 502 340 492 340 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M680 473 C680 502 340 492 340 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M680 473 C680 502 680 492 680 520" fill="none" stroke="#71958e" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="320" y="110" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="129" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Retrieval hit</text>
+<text x="510" y="146" text-anchor="middle" font-size="11" fill="#475569">Scoped document ID and current revision</text>
+<rect x="320" y="213" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="232" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Canonical manifest</text>
+<text x="510" y="249" text-anchor="middle" font-size="11" fill="#475569">Resolve chunk, section or table</text>
+<rect x="320" y="316" width="380" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="510" y="335" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Signed evidence ID</text>
+<text x="510" y="352" text-anchor="middle" font-size="11" fill="#475569">Bind source identity to the account</text>
+<rect x="226" y="419" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="340" y="438" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Agent evidence read</text>
+<text x="340" y="455" text-anchor="middle" font-size="11" fill="#475569">Revalidate token scope and</text>
+<text x="340" y="467" text-anchor="middle" font-size="11" fill="#475569">revision</text>
+<rect x="566" y="419" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="680" y="438" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Browser source preview</text>
+<text x="680" y="455" text-anchor="middle" font-size="11" fill="#475569">Revalidate session, owner and</text>
+<text x="680" y="467" text-anchor="middle" font-size="11" fill="#475569">revision</text>
+<rect x="226" y="522" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="340" y="541" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">Original passage</text>
+<text x="340" y="558" text-anchor="middle" font-size="11" fill="#475569">Filename, source text and</text>
+<text x="340" y="570" text-anchor="middle" font-size="11" fill="#475569">available headings</text>
+<rect x="566" y="522" width="228" height="54" rx="5" fill="white" stroke="#b7d6cf"/>
+<text x="680" y="541" text-anchor="middle" font-size="14" font-weight="600" fill="#0a635b">PDF page rendering</text>
+<text x="680" y="558" text-anchor="middle" font-size="11" fill="#475569">Physical page and reliable</text>
+<text x="680" y="570" text-anchor="middle" font-size="11" fill="#475569">geometry when available</text>
+</g></svg>
