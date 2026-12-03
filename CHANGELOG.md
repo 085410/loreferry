@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Adds a Docker installer for source builds and digest-locked prebuilt images, with verified OCR model downloads and health checks. Adds a real-model demo, client acceptance notes and a binary distribution inventory. [P9 evidence](docs/release/p9-handoff.md)
+
 ## 0.1.0-beta.3 · 2026-12-03
 
 Adds evidence sufficiency checks for UI and MCP retrieval, a verified headless OpenCV build, and an internal parser/database network. The parser builds Psycopg against distro libpq. [Beta.3 notes](docs/en/beta.3.md)

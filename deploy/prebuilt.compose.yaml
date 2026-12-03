@@ -1,0 +1,13 @@
+services:
+  web:
+    build: !reset null
+    image: ${LOREFERRY_WEB_IMAGE:?Set the verified web image}
+  parser:
+    build: !reset null
+    image: ${LOREFERRY_PARSER_IMAGE:?Set the verified parser image}
+  postgres:
+    build: !reset null
+    image: ${LOREFERRY_POSTGRES_IMAGE:?Set the verified PostgreSQL image}
+  search:
+    build: !reset null
+    image: ${LOREFERRY_SEARCH_IMAGE:?Set the verified search image}

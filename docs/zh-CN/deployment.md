@@ -1,8 +1,24 @@
 # 部署 LoreFerry CE
 
-本本 Beta 面向 Linux x86-64。验收使用 Docker Engine 29.8.0、Compose 5.5.1 和 OpenSSL。宿主机有 Python 3 时直接准备模型，也支持使用已构建的解析镜像。最低硬件配置和 ARM64 仍待验证。
+本 Beta 面向 Linux x86-64。验收使用 Docker Engine 29.8.0、Compose 5.5.1。安装器在 Docker 中准备模型，宿主机需要 Docker 和 Linux 自带的命令行工具。最低硬件配置和 ARM64 仍待验证。
 
-## 首次安装
+## 一键安装
+
+在包含 `compose.yaml` 的发行版本目录执行。默认使用本机 4280 端口，请确保端口空闲。通过 Docker 从源码构建：
+
+```sh
+./scripts/install.sh --build
+```
+
+通过预构建镜像安装需要对应版本的 `deploy/images-linux-amd64.lock`，其中记录 SHA-256 镜像清单摘要。发行版本随附经审查的公开锁文件后，在对应源码目录运行 `./scripts/install.sh`。当前工作区尚无经批准的公开锁文件。自建可信镜像仓库的管理员可运行 `./scripts/install.sh --images /绝对路径/image.lock`。锁文件每行填写服务名（`web`、`parser`、`postgres` 或 `search`）、空格及完整的 `repository@sha256:…`。MongoDB 由 Compose 从 `compose.yaml` 固定的官方镜像直接拉取。
+
+脚本会检查 Linux amd64、Compose 和端口，首次运行生成凭据，校验下载的 OCR 模型并等待五个服务健康。一次性下载容器使用 HTTPS，运行时解析服务继续使用隔离网络。如需代理，请使用 Docker 容器可访问的地址。
+
+使用安装时相同的模式参数，追加 `status`、`stop`、`restart` 或 `down`。例如 `./scripts/install.sh --build restart` 使用已准备好的本地镜像重启并等待健康。`down` 移除容器和网络，保留数据卷和模型。更换本机端口时同时设置 `LOREFERRY_HTTP_PORT` 和 `LOREFERRY_PUBLIC_URL`。升级时沿用原来的 `COMPOSE_PROJECT_NAME` 和私密 `.env`。
+
+升级前先用当前 Compose 项目[做一次冷备份](backup-restore.md)，签出目标版本并用相同的项目名和 `.env` 执行其安装脚本。使用镜像时采用目标版本对应的锁文件。回滚请选择与备份匹配的版本和镜像，在新项目恢复。操作细节见[备份与恢复](backup-restore.md)。
+
+## 手动源码安装
 
 进入含 `compose.yaml` 的源码目录，执行以下命令。Web 默认使用宿主机回环端口 4280，该端口需可用。
 

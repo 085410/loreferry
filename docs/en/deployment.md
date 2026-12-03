@@ -1,8 +1,24 @@
 # Deploy LoreFerry CE
 
-This Beta targets Linux x86-64. Acceptance used Docker Engine 29.8.0, Compose 5.5.1 and OpenSSL. Python 3 on the host accelerates model preparation. Without host Python the script uses the built parser image. Minimum hardware and ARM64 remain unverified.
+This Beta targets Linux x86-64. Acceptance used Docker Engine 29.8.0 and Compose 5.5.1. The installer runs model preparation in Docker, so the host only needs Docker and the standard Linux shell tools. Minimum hardware and ARM64 remain unverified.
 
-## First installation
+## One-command installation
+
+From the checkout containing `compose.yaml`, select an unused loopback port. The default is 4280. Build locally using Docker:
+
+```sh
+./scripts/install.sh --build
+```
+
+The prebuilt path uses a release-specific `deploy/images-linux-amd64.lock` with SHA-256 manifest digests. When that file is shipped with an approved release, run `./scripts/install.sh` from the matching checkout. This checkout has no approved public image lock. Operators with their own reviewed registry may use `./scripts/install.sh --images /absolute/path/to/image.lock`. Each non-comment row contains the service name (`web`, `parser`, `postgres` or `search`), whitespace and a fully qualified `repository@sha256:…`. Compose pulls MongoDB directly from the pinned upstream image in `compose.yaml`.
+
+The installer checks Linux amd64, Compose and the selected port, creates credentials only on first use, verifies every downloaded OCR model and waits for the five services to become healthy. The download runs in a temporary container with outbound HTTPS. The running parser stays on its private network. If you use a proxy, select a proxy address reachable from Docker during the model download.
+
+Add `status`, `stop`, `restart` or `down` after the same mode options used for installation. For example, `./scripts/install.sh --build restart` checks health using the local images and saved data. The `down` command removes containers and networks and retains data volumes and models. Set `LOREFERRY_HTTP_PORT` and `LOREFERRY_PUBLIC_URL` together for another local port. Keep the same `COMPOSE_PROJECT_NAME` and private `.env` across upgrades.
+
+For an upgrade, [make a cold backup](backup-restore.md) using the current Compose project, check out the chosen version and run its installer using the same Compose project and `.env`. Use the new version’s image lock when using images. A rollback should use the matching backup and images in a fresh project. See [backup and restore](backup-restore.md) for commands.
+
+## Manual source installation
 
 From the checkout containing `compose.yaml`, run these commands. Reserve a free loopback port for the web UI. The default is 4280.
 
