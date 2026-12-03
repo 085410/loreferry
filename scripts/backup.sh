@@ -11,6 +11,6 @@ cp .env "$target/environment"
 for service in mongo postgres search app; do
   volume="${project}_${service}"
   docker volume inspect "$volume" >/dev/null
-  docker run --rm --pull never --network none --mount "type=volume,source=$volume,target=/snapshot,readonly,volume-nocopy" --entrypoint tar mongo:8.0.20 -C /snapshot -czf - . >"$target/$service.tgz"
+  docker run --rm --pull never --network none --mount "type=volume,source=$volume,target=/snapshot,readonly,volume-nocopy" --entrypoint tar mongo:8.0@sha256:9441accde1ef1963cd2c03f8b375d0e68fd0eec1ee087fb5735a4a688023e4f4 -C /snapshot -czf - . >"$target/$service.tgz"
 done
 (cd "$target" && sha256sum environment *.tgz > SHA256SUMS)

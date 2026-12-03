@@ -442,6 +442,7 @@ def _build_docling_converter(artifacts_path):
     options.table_structure_options.mode = TableFormerMode.ACCURATE
     options.artifacts_path = artifacts_path
     converter = DocumentConverter(
+        allowed_formats=[InputFormat.PDF],
         format_options={InputFormat.PDF: PdfFormatOption(
             pipeline_cls=LoreFerryPdfPipeline,
             pipeline_options=options,

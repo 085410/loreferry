@@ -6,7 +6,7 @@ x-logging: &id001
     max-file: '3'
 services:
   mongo:
-    image: mongo:8.0.20
+    image: mongo:8.0@sha256:9441accde1ef1963cd2c03f8b375d0e68fd0eec1ee087fb5735a4a688023e4f4
     restart: unless-stopped
     logging: *id001
     mem_limit: 1g
@@ -34,13 +34,24 @@ services:
       timeout: 5s
       retries: 18
   postgres:
-    image: pgvector/pgvector:0.8.0-pg15-trixie
+    image: loreferry-postgres:0.1.0-beta.2
+    build:
+      network: ${LOREFERRY_BUILD_NETWORK:-default}
+      args:
+      - HTTP_PROXY
+      - HTTPS_PROXY
+      - ALL_PROXY
+      - NO_PROXY
+      context: .
+      dockerfile: deploy/Dockerfile.postgres
     restart: unless-stopped
     logging: *id001
     mem_limit: 512m
     cpus: 1
     command:
     - postgres
+    - -c
+    - ssl=off
     - -c
     - shared_buffers=128MB
     - -c
@@ -59,7 +70,16 @@ services:
       timeout: 3s
       retries: 18
   search:
-    image: getmeili/meilisearch:v1.35.1
+    image: loreferry-search:0.1.0-beta.2
+    build:
+      network: ${LOREFERRY_BUILD_NETWORK:-default}
+      args:
+      - HTTP_PROXY
+      - HTTPS_PROXY
+      - ALL_PROXY
+      - NO_PROXY
+      context: .
+      dockerfile: deploy/Dockerfile.search
     restart: unless-stopped
     logging: *id001
     mem_limit: 1g
@@ -74,14 +94,16 @@ services:
     healthcheck:
       test:
       - CMD
-      - curl
-      - -fsS
+      - wget
+      - -q
+      - -O
+      - /dev/null
       - http://127.0.0.1:7700/health
       interval: 5s
       timeout: 3s
       retries: 18
   parser:
-    image: loreferry-parser:0.1.0-beta.1
+    image: loreferry-parser:0.1.0-beta.2
     restart: unless-stopped
     init: true
     logging: *id001
@@ -128,11 +150,17 @@ services:
       timeout: 10s
       retries: 18
     build:
+      network: ${LOREFERRY_BUILD_NETWORK:-default}
+      args:
+      - HTTP_PROXY
+      - HTTPS_PROXY
+      - ALL_PROXY
+      - NO_PROXY
       context: .
       dockerfile: deploy/Dockerfile.parser
     user: 65534:65534
   web:
-    image: loreferry-web:0.1.0-beta.1
+    image: loreferry-web:0.1.0-beta.2
     restart: unless-stopped
     init: true
     logging: *id001
@@ -196,6 +224,12 @@ services:
     ports:
     - 127.0.0.1:${LOREFERRY_HTTP_PORT:-4280}:4280
     build:
+      network: ${LOREFERRY_BUILD_NETWORK:-default}
+      args:
+      - HTTP_PROXY
+      - HTTPS_PROXY
+      - ALL_PROXY
+      - NO_PROXY
       context: .
 volumes:
   app: {}

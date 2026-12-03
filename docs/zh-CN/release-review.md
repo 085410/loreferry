@@ -1,4 +1,6 @@
-# 发布审查
+# 发布审查 · 0.1.0-beta.1
+
+本页保留首次本地候选版的审查记录。[本轮发布审查](release-notes.md)
 
 **公开状态**　本地候选版为 LoreFerry CE 0.1.0-beta.1。尚未创建 GitHub 仓库、公开 Release 或 GHCR 镜像，拟用仓库名为 `loreferry`。
 

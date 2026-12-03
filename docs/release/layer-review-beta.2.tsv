@@ -1,0 +1,20 @@
+service	layer_path	rule	review
+web	image app/node_modules/jose/dist/webapi/key/import.js	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+web	image app/node_modules/mongodb/lib/client-side-encryption/crypto_callbacks.js	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+web	image app/node_modules/mongodb/src/client-side-encryption/crypto_callbacks.ts	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+web	image app/node_modules/zod/src/v4/mini/tests/string.test.ts	jwt	Example value in Zod upstream unit test. No runtime credentials or deployment secrets matched.
+web	image usr/local/lib/node_modules/npm/docs/content/using-npm/config.md	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+web	image usr/local/lib/node_modules/npm/docs/output/using-npm/config.html	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+web	image usr/local/lib/node_modules/npm/man/man7/config.7	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+web	image usr/local/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+parser	image usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8400.4	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+parser	image usr/local/lib/python3.12/site-packages/docling/datamodel/service/__pycache__/sources.cpython-312.pyc	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+parser	image usr/local/lib/python3.12/site-packages/docling/datamodel/service/sources.py	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+parser	image usr/local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime.so.1.29.0	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+parser	image usr/local/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+parser	image usr/local/lib/python3.12/site-packages/scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so	github-token	HiGHS C++ mangled symbol names in the SHA-256-verified public SciPy wheel; matched substring starts inside highs_.
+mongo	image usr/bin/mongosh	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+mongo	image usr/lib/x86_64-linux-gnu/libgnutls.so.30.37.1	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+mongo	image usr/lib/x86_64-linux-gnu/libssh.so.4.9.6	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.
+postgres	image etc/ssl/private/ssl-cert-snakeoil.key	private-key	Public base example in historical layer. Removed in final filesystem. SHOW ssl = off.
+postgres	image usr/lib/x86_64-linux-gnu/libgnutls.so.30.40.3	private-key	Key-format delimiter in a public base, dependency parser, example or documentation; no deployment-secret match.

@@ -9,13 +9,13 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Local candidate 0.1.0-beta.1" src="https://img.shields.io/badge/local_candidate-0.1.0--beta.1-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Local candidate 0.1.0-beta.2" src="https://img.shields.io/badge/local_candidate-0.1.0--beta.2-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![真实工作台首页](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-本版本为私有发布候选，已完成本地部署验收。自有部分采用 Apache-2.0，第三方组件保留原许可。公开分发等待运行时安全问题处置。 [▶ 发布审查](docs/zh-CN/release-review.md)
+**本地候选版 0.1.0-beta.2。** 已完成公共源构建、全新部署和真实模型验收。解析镜像与数据库镜像仍有安全审查项，GitHub 和 GHCR 公开发布暂缓。[验收数据与发布决定](docs/zh-CN/release-notes.md)
 
 ## 为什么选择 LoreFerry？
 
@@ -49,10 +49,12 @@
 
 ## 快速启动
 
-在已备齐五个镜像和可读模型缓存的本地目录执行以下命令。新主机请先按部署指南构建镜像、准备模型。 [部署指南](docs/zh-CN/deployment.md)
+在 Linux x86-64 上进入候选版本源码目录。Docker Compose 从公开来源构建四个镜像并拉取 MongoDB。模型准备脚本逐个校验 OCR 文件。
 
 ```sh
 ./scripts/init-env.sh
+./scripts/build-images.sh
+./scripts/prepare-models.sh
 ./scripts/start.sh
 docker compose ps
 ```
@@ -76,7 +78,7 @@ docker compose ps
 
 结果包含已发布版本、原始片段或表格和签名证据 ID。打开原文时再次校验账号及版本。有可靠坐标的 PDF 可高亮片段；DOCX 和 Markdown 使用原文及标题定位。
 
-[![Source evidence](docs/assets/screenshots/08-evidence-tracking.png)](docs/assets/screenshots/08-evidence-tracking.png)
+[![Source evidence](docs/assets/screenshots/12-beta2-evidence.png)](docs/assets/screenshots/12-beta2-evidence.png)
 
 ## 系统总体架构
 
@@ -116,7 +118,7 @@ PDF.js 评估整份文档的页面质量。简单原生 PDF 走文本快速路�
 
 ## 单机实测
 
-单页合成样本的独立解析耗时分别为原生文字 155 ms、原生表格 3.245 秒、扫描表格 9.053 秒。小样本限定范围检索耗时 12–16 ms。实测 CPU 部署含五个服务，镜像未压缩合计约 14.23 GB，模型约 700 MiB。操作流程较轻，OCR 运行时仍占用较多空间。 [硬件、口径与复测方法](docs/zh-CN/benchmarks.md)
+Ubuntu 24.04.5、i9-13980HX、约 62.5 GiB 内存。空 Docker 引擎从公共源构建并准备模型至五服务健康共 563 秒。五个镜像共占 5.887 GB，模型文件合计 416,184,353 字节。单次样本中，文本首次入库 0.46 秒，一页表格 PDF 9.91 秒，一页扫描件 9.56 秒。真实 CPU 模型的七次端到端检索耗时中位数为 15.19 秒。无关问题也可能返回候选片段。[测量口径与失败样本](docs/zh-CN/release-notes.md)
 
 ## 文档与社区
 

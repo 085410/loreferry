@@ -1,0 +1,136 @@
+{
+  "models": [
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "documents": [
+    {
+      "name": "cold-chain.txt",
+      "bytes": 126,
+      "receiptMs": 16,
+      "status": "ready",
+      "error": null,
+      "uploadToIndexMs": 526
+    },
+    {
+      "name": "费用标准.md",
+      "bytes": 118,
+      "receiptMs": 10,
+      "status": "ready",
+      "error": null,
+      "uploadToIndexMs": 518
+    },
+    {
+      "name": "transport.md",
+      "bytes": 141,
+      "receiptMs": 10,
+      "status": "ready",
+      "error": null,
+      "uploadToIndexMs": 520
+    },
+    {
+      "name": "native.pdf",
+      "bytes": 782,
+      "receiptMs": 10,
+      "status": "ready",
+      "error": null,
+      "uploadToIndexMs": 519
+    },
+    {
+      "name": "limits-table.pdf",
+      "bytes": 1313,
+      "receiptMs": 10,
+      "status": "ready",
+      "error": null,
+      "uploadToIndexMs": 4064
+    },
+    {
+      "name": "scan.pdf",
+      "bytes": 36017,
+      "receiptMs": 11,
+      "status": "ready",
+      "error": null,
+      "uploadToIndexMs": 8614
+    }
+  ],
+  "queries": [
+    {
+      "test": "synonym",
+      "query": "How cold should the sample bottles be kept?",
+      "expected": [
+        "cold-chain.txt"
+      ],
+      "error": "/search HTTP 502 CATEGORY_ROUTING_INVALID"
+    },
+    {
+      "test": "cross-document",
+      "query": "How should we store and transport specimen vials?",
+      "expected": [
+        "cold-chain.txt",
+        "transport.md"
+      ],
+      "error": "/search HTTP 502 CATEGORY_ROUTING_INVALID"
+    },
+    {
+      "test": "zh",
+      "query": "差旅费最迟什么时候申请报销？",
+      "expected": [
+        "费用标准.md"
+      ],
+      "error": "/search HTTP 502 CATEGORY_ROUTING_INVALID"
+    },
+    {
+      "test": "en-to-zh",
+      "query": "How long after a work trip do I have to claim reimbursement?",
+      "expected": [
+        "费用标准.md"
+      ],
+      "error": "/search HTTP 502 CATEGORY_ROUTING_INVALID"
+    },
+    {
+      "test": "zh-to-en",
+      "query": "样品瓶需要冷藏在多少度？",
+      "expected": [
+        "cold-chain.txt"
+      ],
+      "error": "/search HTTP 502 CATEGORY_ROUTING_INVALID"
+    },
+    {
+      "test": "table",
+      "query": "What are the PM2.5 daily and annual average values?",
+      "expected": [
+        "limits-table.pdf",
+        "scan.pdf"
+      ],
+      "error": "/search HTTP 502 CATEGORY_ROUTING_INVALID"
+    },
+    {
+      "test": "no-evidence",
+      "query": "Which planet has the largest moon in the solar system?",
+      "expected": [],
+      "error": "/search HTTP 502 CATEGORY_ROUTING_INVALID"
+    }
+  ],
+  "mcp": {
+    "protocol": "2025-03-26",
+    "tools": [
+      "search",
+      "list_sources",
+      "fetch_evidence"
+    ],
+    "searchError": true,
+    "badTokenStatus": 401,
+    "outsideScope": false,
+    "scopeTestNote": "The original flag checks only an explicit RPC error; an empty result is also a valid scope response. The populated out-of-scope evidence check is documented in the 4B run."
+  },
+  "embedding": {
+    "ok": true,
+    "dimensions": 384,
+    "ms": 15
+  },
+  "chat": {
+    "ok": true,
+    "ms": 1310
+  },
+  "createMs": 10
+}

@@ -1,0 +1,11 @@
+FROM pgvector/pgvector:pg15-trixie@sha256:becac1db6f17dc1570335730f92a0c7670cf5b039722527c5850b8cae7670a3d
+RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade \
+      libzstd1=1.5.7+dfsg-1+deb13u1 \
+      passwd=1:4.17.4-2+deb13u1 \
+      libc6=2.41-12+deb13u5 \
+      libc-bin=2.41-12+deb13u5 \
+      libgssapi-krb5-2=1.21.3-5+deb13u2 \
+      libk5crypto3=1.21.3-5+deb13u2 \
+      libkrb5-3=1.21.3-5+deb13u2 \
+      libkrb5support0=1.21.3-5+deb13u2 \
+      zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 && rm -rf /var/lib/apt/lists/* /etc/ssl/private/ssl-cert-snakeoil.key /etc/ssl/certs/ssl-cert-snakeoil.pem

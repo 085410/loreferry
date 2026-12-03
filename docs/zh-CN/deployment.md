@@ -1,34 +1,24 @@
 # 部署 LoreFerry CE
 
-## 使用已准备的镜像
+本候选版面向 Linux x86-64。验收使用 Docker Engine 29.8.0、Compose 5.5.1 和 OpenSSL。宿主机有 Python 3 时直接准备模型，也支持使用已构建的解析镜像。最低硬件配置和 ARM64 仍待验证。
 
-实测环境为 Linux x86-64、Docker Engine 29.8.0、Compose 5.5.1 和 OpenSSL。尚未验证最低版本和 ARM64。默认五个服务部署在同一台主机，仅在回环地址开放 Web 端口。
+## 首次安装
 
-在项目根目录操作。离线部署前，Docker 中需要有应用镜像和 compose.yaml 所列的三个基础镜像，并将已获准使用的模型放在 `models/docling-artifacts/`。解析容器 UID 65534 需要读取权限，Web 以 UID 1000 运行。本次私有验收目录已准备好镜像与缓存。
-
-```sh
-./scripts/init-env.sh
-./scripts/start.sh
-docker compose ps
-docker compose logs --tail 100 web parser
-```
-
-打开 **http://127.0.0.1:4280**，创建账号，连接对话及向量模型，然后上传文档。初始化脚本使用随机密钥。完成所需账号注册后，可通过 `REGISTRATION_ENABLED=false` 关闭注册。
-
-## 从源码构建
-
-仓库提供基于公共基础镜像的构建配方。另一台裸机从互联网构建全栈仍待验收。本次运行使用本地已有的依赖和离线模型。当前没有公开 GHCR 标签。
+进入含 `compose.yaml` 的源码目录，执行以下命令。Web 默认使用宿主机回环端口 4280，该端口需可用。
 
 ```sh
 ./scripts/init-env.sh
-docker compose pull mongo postgres search
-docker compose build
-# 仅缺少模型缓存时显式联网准备模型
+./scripts/build-images.sh
 ./scripts/prepare-models.sh
 ./scripts/start.sh
+docker compose ps
 ```
 
-Web 使用 npm 锁文件与 Node 24.16，Python 构建固定了解析器及模型接口版本。模型准备脚本获取 Docling 布局、TableFormer 和支持中文的 ONNX OCR 文件。模型授权单独审查。正常解析进程只读挂载模型并禁用自动下载。镜像和模型下载需要相应的网络条件。容器无法通过自身的回环地址访问仅绑定在宿主机回环地址的代理。
+打开 **http://127.0.0.1:4280** 创建账号。配置并测试聊天和向量模型，然后建立知识库。初始化脚本在权限受限的 .env 文件中生成本次部署的凭据。可用 `docker compose logs --tail 100 web parser` 查看日志。
+
+构建会下载已锁定摘要的官方基础镜像、发行版签名包、带完整性校验的 npm 依赖和带哈希的 Python wheel，其中包括 CPU 版 PyTorch。模型准备脚本按清单下载固定修订，核对 SHA-256 后供解析器只读挂载。保持目录对 UID 65534 可读。首次构建需要联网。在 Linux 上，若代理仅监听宿主机回环地址，构建前在当前 shell 导出 `LOREFERRY_BUILD_NETWORK=host`。同机多套部署请使用不同的端口和 `COMPOSE_PROJECT_NAME`。[模型清单](../../deploy/models.lock.json)
+
+同一台机器后续启动执行 `./scripts/start.sh`。按需设置 `REGISTRATION_ENABLED=false` 关闭注册。冷安装及热启动口径见[验收记录](release-notes.md)。
 
 ## 源码开发
 
@@ -67,5 +57,3 @@ node scripts/showcase.mjs
 ```
 
 截图脚本需要项目开发依赖和 Chrome。它确认服务为演示模式，创建合成账号与文件，操作真实浏览器，并将十张图片写入文档目录。演示数据保留供查看。手动配置时，演示地址为 `http://models.example.test:8080/v1`，模型名称为 `fixture-chat` 和 `fixture-embedding`，托管服务表单填写一次性测试密钥。正式环境使用真实供应商。
-
-使用经审核的离线构建输入时，可执行 `scripts/build-images.sh --offline`，指定已有的 Web 生产依赖镜像以及 Debian 13 Python 依赖镜像。解析器最终阶段只复制系统运行时目录和 CE 解析源码。准备输入时须保留相应依赖清单和法律声明。

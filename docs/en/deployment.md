@@ -1,34 +1,24 @@
 # Deploy LoreFerry CE
 
-## Run the prepared images
+The candidate targets Linux x86-64. Acceptance used Docker Engine 29.8.0, Compose 5.5.1 and OpenSSL. Python 3 on the host accelerates model preparation. Without host Python the script uses the built parser image. Minimum hardware and ARM64 remain unverified.
 
-The tested installation uses Linux x86-64, Docker Engine 29.8.0, Compose 5.5.1 and OpenSSL. These are tested versions. Minimum versions and ARM64 remain unverified. The five services run on one host. Only the web port is published, on loopback.
+## First installation
 
-Start in the LoreFerry checkout. For an offline installation, load the locally supplied application images and the three infrastructure tags from `compose.yaml` into Docker. Supply the approved model cache at `models/docling-artifacts/`. Keep model directories readable by container UID 65534. The web image runs as UID 1000. The private review checkout already has its model cache and images.
-
-```sh
-./scripts/init-env.sh
-./scripts/start.sh
-docker compose ps
-docker compose logs --tail 100 web parser
-```
-
-Open **http://127.0.0.1:4280**. Create an account, connect chat and embedding models, and upload a document. No administrator password is embedded. Registration can be closed with `REGISTRATION_ENABLED=false` after provisioning the intended accounts.
-
-## Build from source
-
-These public-base recipes are provided for release validation. A completely clean Internet build on a second machine is outstanding. The measured deployment used the existing dependency runtime and offline model files. There is no published GHCR tag.
+From the checkout containing `compose.yaml`, run these commands. Reserve a free loopback port for the web UI. The default is 4280.
 
 ```sh
 ./scripts/init-env.sh
-docker compose pull mongo postgres search
-docker compose build
-# Explicit network download, required only without a prepared model cache.
+./scripts/build-images.sh
 ./scripts/prepare-models.sh
 ./scripts/start.sh
+docker compose ps
 ```
 
-The web build uses the npm lockfile and Node 24.16. The Python build pins the parser and model interfaces. Model preparation downloads Docling layout, TableFormer and Chinese/multilingual ONNX OCR artifacts. Model license review is separate from source licensing. The normal parser opens the cache read-only and disables automatic model downloads. Docker build and model download need access to their respective registries. A proxy bound only to host loopback is unreachable inside a container.
+Visit **http://127.0.0.1:4280** to create an account. Configure chat and embedding models, test the connection and create a library. Database credentials are generated locally in a private .env file. Use `docker compose logs --tail 100 web parser` for diagnostics.
+
+The build downloads official digest-pinned bases, signed distribution packages, integrity-checked npm packages and hash-locked Python wheels including CPU PyTorch. The preparation script downloads the fixed revisions named in the model manifest, verifies SHA-256 and mounts the resulting directory read-only. Normal parsing uses this local directory. Keep it readable by UID 65534. The build requires Internet access. If your configured HTTP proxy listens on host loopback, set `LOREFERRY_BUILD_NETWORK=host` in your shell before building on Linux. Reserve separate ports and use a unique `COMPOSE_PROJECT_NAME` for multiple installations. [Model manifest](../../deploy/models.lock.json)
+
+For later starts on the same machine, run `./scripts/start.sh`. Close registration with `REGISTRATION_ENABLED=false` after provisioning if needed. See the release evidence for cold and warm timings. [Acceptance](release-notes.md)
 
 ## Local development
 
@@ -67,5 +57,3 @@ node scripts/showcase.mjs
 ```
 
 The screenshot driver requires the project development dependencies and Chrome. It inspects the actual service, creates a synthetic account and files, exercises the browser and writes the ten screenshots to the documentation directory. It intentionally leaves the demo records available. For manual setup use `http://models.example.test:8080/v1`, `fixture-chat` and `fixture-embedding` in this optional deployment. Use a fresh arbitrary test key in the hosted-provider form. Select a real provider for production.
-
-For approved offline build inputs, `scripts/build-images.sh --offline` rebuilds the independent images using a local web production-dependency image and a Debian 13 parser dependency image. The parser final stage copies OS/runtime directories and the CE parser only. Keep the original dependency manifests and applicable license notices when preparing such inputs.

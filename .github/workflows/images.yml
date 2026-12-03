@@ -13,22 +13,43 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Verify release inputs
         env:
           AUDIT_FORBIDDEN: ${{ vars.AUDIT_FORBIDDEN }}
         run: |
           test -n "$AUDIT_FORBIDDEN"
+          version="${GITHUB_REF_NAME#v}"
+          receipt="docs/release/security-$version.json"
+          test "$(jq -r .publication "$receipt")" = approved
           python3 scripts/release-audit.py
           npm audit --omit=dev --audit-level=high
-      - name: Build both images before publication
+      - name: Build release images before publication
         run: |
           tag="${GITHUB_REF_NAME#v}"
           [[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]]
           test "$tag" = "$(node -p 'require("./package.json").version')"
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           docker build -t "ghcr.io/$owner/loreferry:$tag" .
-          docker build -f deploy/Dockerfile.parser -t "ghcr.io/$owner/loreferry-parser:$tag" .
+          for component in parser postgres search; do
+            docker build -f "deploy/Dockerfile.$component" -t "ghcr.io/$owner/loreferry-$component:$tag" .
+          done
+      - name: Scan release-built images
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#v}"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          matrix="docs/release/image-advisories-$tag.tsv"
+          tool="$(mktemp -d)"
+          curl --fail --location --silent --show-error https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz -o "$tool/grype.tar.gz"
+          echo "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538  $tool/grype.tar.gz" | sha256sum -c -
+          tar -xf "$tool/grype.tar.gz" -C "$tool" grype
+          for component in web parser postgres search; do
+            name="loreferry-$component"
+            if [[ "$component" == web ]]; then name=loreferry; fi
+            "$tool/grype" "docker:ghcr.io/$owner/$name:$tag" -o json > "$tool/$component.json"
+            python3 scripts/release/check-image-findings.py "$component" "$matrix" "$tool/$component.json"
+          done
       - name: Publish approved tag
         env:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -36,4 +57,4 @@ jobs:
           tag="${GITHUB_REF_NAME#v}"
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          for image in loreferry loreferry-parser; do docker push "ghcr.io/$owner/$image:$tag"; done
+          for image in loreferry loreferry-parser loreferry-postgres loreferry-search; do docker push "ghcr.io/$owner/$image:$tag"; done

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 
-DOCLING_EXPECTED_VERSION = "2.126.0"
+DOCLING_EXPECTED_VERSION = "2.142.0"
 DEFAULT_HF_HOME = Path("/app/.cache/huggingface")
 DEFAULT_ARTIFACTS_DIRECTORY = "docling-artifacts"
 TABLEFORMER_ACCURATE_FILENAME = "tableformer_accurate.safetensors"
@@ -96,7 +96,7 @@ def get_docling_artifacts_path() -> Path:
 def _installed_docling_version() -> Optional[str]:
     try:
         import_module("docling")
-        return version("docling")
+        return version("docling-slim")
     except (ImportError, PackageNotFoundError):
         return None
 
@@ -183,7 +183,7 @@ def _tableformer_ready(artifacts_path: Path) -> bool:
 
 
 def resolve_required_rapidocr_artifacts(artifacts_path: Path) -> tuple[Path, ...]:
-    """Resolve exactly the files Docling 2.126.0 opens for offline RapidOCR.
+    """Resolve exactly the files Docling 2.142.0 opens for offline RapidOCR.
 
     Docling's RapidOCR APIs are currently private.  Keep that compatibility
     boundary isolated here so preparation, maintenance checks, and runtime
@@ -196,14 +196,14 @@ def resolve_required_rapidocr_artifacts(artifacts_path: Path) -> tuple[Path, ...
     )
 
     resolved = _resolve_rapidocr(RAPIDOCR_LANGUAGE, RAPIDOCR_BACKEND)
-    if resolved.ppocr_version is None or resolved.rapidocr_lang_token is None:
+    if resolved.ppocr_version is None or resolved.rapidocr_code is None:
         raise RuntimeError("RapidOCR resolver returned an incomplete model spec")
     engine = _backend_to_engine_type(RAPIDOCR_BACKEND)
     artifacts = _rapidocr_artifacts(
         artifacts_path / RAPIDOCR_DIRECTORY,
         engine,
         resolved.ppocr_version,
-        resolved.rapidocr_lang_token,
+        resolved.rapidocr_code,
     )
     required_files = {
         Path(file_path)
@@ -360,7 +360,7 @@ def check_docling_models(
     missing = []
     installed_version = version_getter()
     if installed_version != DOCLING_EXPECTED_VERSION:
-        missing.append("docling==2.126.0")
+        missing.append(f"docling-slim=={DOCLING_EXPECTED_VERSION}")
     if not _layout_ready(resolved_artifacts):
         missing.append("layout")
     if not _tableformer_ready(resolved_artifacts):

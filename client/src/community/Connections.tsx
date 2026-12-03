@@ -322,7 +322,7 @@ export function Connections({
     );
     const client = new Client({
       name: 'loreferry-workspace',
-      version: '0.1.0-beta.1',
+      version: '0.1.0-beta.2',
     });
     try {
       const transport = new StreamableHTTPClientTransport(

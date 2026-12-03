@@ -1,4 +1,6 @@
-# Local performance measurements
+# Local performance measurements · 0.1.0-beta.1
+
+[Current CPU-model and cold-install measurements](release-notes.md)
 
 Measured on 2026-12-02 on an Intel Core i9-13980HX, 62 GiB host RAM, Ubuntu 24.04.5, x86-64, Docker Engine 29.8.0 and Compose 5.5.1. The parser had a two-CPU quota, a 4 GiB memory limit and one Docling worker. The web service had two CPUs and a 1.5 GiB limit. Other applications shared the host. These single-document measurements use synthetic inputs and a local deterministic model adapter. They do not measure a commercial provider, accuracy or sustained throughput.
 

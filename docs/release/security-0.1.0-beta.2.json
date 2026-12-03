@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-03",
+  "publication": "blocked",
+  "osv": {
+    "baselineDistinctIds": 1290,
+    "baselineInstalledPackageVersions": 480,
+    "baselineMatches": 129,
+    "candidateInstalledPackageVersions": 320,
+    "candidateMatches": 56,
+    "candidateDistinctIds": 336,
+    "pythonPackages": 88,
+    "pythonWithMatches": 0,
+    "matrixServicePackageAdvisoryRows": 1402,
+    "disposition": {
+      "documented scope": 312,
+      "closed for this inventory": 953,
+      "tracked": 110,
+      "review before release": 27
+    },
+    "openBySeverity": {
+      "UNKNOWN": 3,
+      "HIGH": 21,
+      "CRITICAL": 3
+    }
+  },
+  "grype": {
+    "version": "0.122.1",
+    "databaseBuilt": "2026-12-02T06:27:14Z",
+    "servicePackageAdvisoryRows": 1004,
+    "disposition": {
+      "tracked": 472,
+      "documented scope": 473,
+      "review before release": 59
+    },
+    "openBySeverity": {
+      "High": 52,
+      "Unknown": 6,
+      "Critical": 1
+    },
+    "images": {
+      "web": {
+        "Medium": 3
+      },
+      "parser": {
+        "Critical": 3,
+        "High": 141,
+        "Medium": 232,
+        "Negligible": 87,
+        "Low": 24,
+        "Unknown": 4
+      },
+      "mongo": {
+        "High": 3,
+        "Medium": 125,
+        "Low": 7,
+        "Negligible": 4
+      },
+      "postgres": {
+        "Negligible": 116,
+        "High": 109,
+        "Medium": 109,
+        "Critical": 1,
+        "Low": 32,
+        "Unknown": 7
+      },
+      "search": {
+        "Medium": 4
+      }
+    }
+  },
+  "images": {
+    "web": {
+      "localImageId": "sha256:b9089b0ef3af96d063cf172164dd2538acd141345ef5c86e039d988c0a7890b5",
+      "dockerReportedBytes": 551410827,
+      "layerRulePairs": 8
+    },
+    "parser": {
+      "localImageId": "sha256:a495a4be1fb3ef882a9ac15582fc3f9601ab9f26be8f211836fa8d3b94e60410",
+      "dockerReportedBytes": 3034163560,
+      "layerRulePairs": 6
+    },
+    "mongo": {
+      "localImageId": "sha256:9441accde1ef1963cd2c03f8b375d0e68fd0eec1ee087fb5735a4a688023e4f4",
+      "dockerReportedBytes": 1294272097,
+      "layerRulePairs": 3
+    },
+    "postgres": {
+      "localImageId": "sha256:0efb09f50d415287acb117f8235261a1ced624af767d3deea21d408dc402febc",
+      "dockerReportedBytes": 728650834,
+      "layerRulePairs": 2
+    },
+    "search": {
+      "localImageId": "sha256:8155a02d96dc3d2a50fd4f6d311d400c73486d253d1350189543377e602bc37c",
+      "dockerReportedBytes": 276228963,
+      "layerRulePairs": 0
+    }
+  },
+  "npmProductionAdvisories": 0
+}

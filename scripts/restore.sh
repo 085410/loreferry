@@ -18,6 +18,6 @@ umask 077
 for service in mongo postgres search app; do
   volume="${project}_${service}"
   docker volume create --label "com.docker.compose.project=$project" --label "com.docker.compose.volume=$service" "$volume" >/dev/null
-  docker run --rm -i --pull never --network none --mount "type=volume,source=$volume,target=/snapshot,volume-nocopy" --entrypoint tar mongo:8.0.20 -C /snapshot -xzf - <"$source_dir/$service.tgz"
+  docker run --rm -i --pull never --network none --mount "type=volume,source=$volume,target=/snapshot,volume-nocopy" --entrypoint tar mongo:8.0@sha256:9441accde1ef1963cd2c03f8b375d0e68fd0eec1ee087fb5735a4a688023e4f4 -C /snapshot -xzf - <"$source_dir/$service.tgz"
 done
 echo 'Restore complete. Set the public URL and port for the target before starting.'

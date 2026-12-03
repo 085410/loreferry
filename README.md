@@ -9,13 +9,13 @@ A lightweight, business-friendly knowledge base for AI agents.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Local candidate 0.1.0-beta.1" src="https://img.shields.io/badge/local_candidate-0.1.0--beta.1-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Local candidate 0.1.0-beta.2" src="https://img.shields.io/badge/local_candidate-0.1.0--beta.2-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![Live workspace overview](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-This private release candidate is available for local evaluation. The owner-controlled materials are licensed under Apache-2.0. Public deployment awaits remediation of runtime advisories. [▶ Publication review](docs/en/release-review.md)
+**Local candidate 0.1.0-beta.2.** A clean build, fresh deployment and real-model retrieval have been tested. Publication on GitHub and GHCR is on hold for native parser and database image review. [Evidence and release decision](docs/en/release-notes.md)
 
 ## Why LoreFerry?
 
@@ -49,10 +49,12 @@ Captured in Chrome at 1440 × 960 with synthetic field records. Documents, OCR, 
 
 ## Quick start
 
-From a prepared local checkout with the five listed images and a readable model cache, run the following commands. For a fresh machine, first follow the build and model preparation instructions. [Deployment guide](docs/en/deployment.md)
+Start in the candidate source checkout on Linux x86-64. Docker Compose builds four images from public sources and pulls MongoDB. The model preparation step verifies the locked OCR artifacts.
 
 ```sh
 ./scripts/init-env.sh
+./scripts/build-images.sh
+./scripts/prepare-models.sh
 ./scripts/start.sh
 docker compose ps
 ```
@@ -76,7 +78,7 @@ Upload limit is 15 MiB per file. Password-protected and over-limit PDFs can fail
 
 The result carries the published revision, the original chunk or table, and a signed evidence ID. The source viewer checks ownership and revision again. Available PDF geometry can highlight a passage. DOCX and Markdown use source text and headings.
 
-[![Source evidence](docs/assets/screenshots/08-evidence-tracking.png)](docs/assets/screenshots/08-evidence-tracking.png)
+[![Source evidence](docs/assets/screenshots/12-beta2-evidence.png)](docs/assets/screenshots/12-beta2-evidence.png)
 
 ## System architecture
 
@@ -116,7 +118,7 @@ Bring a provider URL, API key and model IDs. Adapters cover OpenAI-compatible en
 
 ## Measured on one host
 
-One-page synthetic PDFs took 155 ms for native text, 3.245 s for a structured table and 9.053 s for a scanned table in separate parse runs. Scoped searches measured 12–16 ms on the small fixture corpus. The tested CPU deployment used five services, roughly 14.23 GB of uncompressed images and 700 MiB of model files. This is an interaction-light product with a substantial OCR runtime. [Hardware, timings and procedure](docs/en/benchmarks.md)
+Ubuntu 24.04.5, Core i9-13980HX, 62.5 GiB RAM. An empty Docker engine reached five healthy services in 563 s, including public downloads and builds. Images used 5.887 GB and the parser models totalled 416,184,353 bytes. From upload to indexed, one text sample took 0.46 s, a one-page PDF table 9.91 s and a one-page scan 9.56 s. Median end-to-end retrieval time was 15.19 s across seven questions with local CPU models. An unrelated question also returned candidate passages. [Method and failures](docs/en/release-notes.md)
 
 ## Documentation and community
 

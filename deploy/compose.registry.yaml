@@ -1,0 +1,9 @@
+services:
+  web:
+    image: ghcr.io/${LOREFERRY_GHCR_OWNER:?Set the GitHub owner}/loreferry:${LOREFERRY_VERSION:?Set the release version}
+  parser:
+    image: ghcr.io/${LOREFERRY_GHCR_OWNER}/loreferry-parser:${LOREFERRY_VERSION}
+  postgres:
+    image: ghcr.io/${LOREFERRY_GHCR_OWNER}/loreferry-postgres:${LOREFERRY_VERSION}
+  search:
+    image: ghcr.io/${LOREFERRY_GHCR_OWNER}/loreferry-search:${LOREFERRY_VERSION}

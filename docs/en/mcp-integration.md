@@ -2,6 +2,8 @@
 
 Create a token in **MCP access**, select the library and copy the one-time secret into the client's secret storage. Each client can have its own token. The extended scope editor also supports categories and documents. The endpoint is the configured public origin plus `/mcp`. Use stateless Streamable HTTP and a Bearer header. A remote client needs a route to the deployment. A loopback URL works only on the server host.
 
+The current candidate was tested with a raw HTTP client and Codex CLI against real models. Cherry Studio and the SDK 1.29 row below describe the preceding candidate. The current project uses SDK 1.32.2. [Current results](release-notes.md)
+
 | Client | Tested transport and authentication | Observed result |
 | --- | --- | --- |
 | TypeScript MCP SDK 1.29.0 | Streamable HTTP, scoped Bearer | Initialized, listed all three tools, called search and retrieved evidence. Invalid/revoked tokens denied. Outside-scope reads returned an error or no results. |

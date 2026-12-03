@@ -1,0 +1,95 @@
+{
+  "scope": "Five application containers. Auxiliary model server, host and builder excluded from memory/CPU.",
+  "platform": "x86_64",
+  "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+  "hostOS": "Ubuntu 24.04.5 LTS",
+  "kernel": "7.0.0-44-generic",
+  "memTotalKiB": 65527688,
+  "docker": "29.8.0",
+  "compose": "5.5.1",
+  "initialImages": 0,
+  "initialVolumes": 0,
+  "services": 5,
+  "volumes": 4,
+  "ports": [
+    "127.0.0.1:4288 (test override), default 4280"
+  ],
+  "buildIncludingPullSeconds": 451.06,
+  "modelDownloadAndHashSeconds": 91.16,
+  "modelBytes": 416184353,
+  "firstStartToHealthySeconds": 20.04,
+  "emptyEngineToHealthySeconds": 563,
+  "existingContainersStartToHealthySeconds": 20.1,
+  "idle": {
+    "samples": 3,
+    "interval": "Docker stats snapshots approximately every 2 seconds",
+    "peakMemoryMiB": 642.0,
+    "medianMemoryMiB": 533.8,
+    "peakParserMiB": 302.2,
+    "medianCpuPercent": 26.55,
+    "peakCpuPercent": 57.14
+  },
+  "ingestion": {
+    "samples": 10,
+    "interval": "Docker stats snapshots approximately every 2 seconds",
+    "peakMemoryMiB": 1823.6,
+    "medianMemoryMiB": 1682.6,
+    "peakParserMiB": 1454.1,
+    "medianCpuPercent": 195.16,
+    "peakCpuPercent": 229.28
+  },
+  "disk": [
+    "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE",
+    "Images          5         5         5.887GB   0B (0%)",
+    "Containers      6         6         69.63kB   0B (0%)",
+    "Local Volumes   4         4         260.2MB   0B (0%)",
+    "Build Cache     60        0         5.001GB   3.445GB"
+  ],
+  "firstUse": {
+    "documents": [
+      {
+        "name": "handbook.txt",
+        "bytes": 48,
+        "receiptMs": 23,
+        "readyMs": 460,
+        "status": "ready"
+      },
+      {
+        "name": "reference.pdf",
+        "bytes": 1313,
+        "receiptMs": 15,
+        "readyMs": 9912,
+        "status": "ready"
+      },
+      {
+        "name": "scan.pdf",
+        "bytes": 36017,
+        "receiptMs": 13,
+        "readyMs": 9561,
+        "status": "ready"
+      }
+    ],
+    "firstKbMs": 10,
+    "afterRestart": [
+      [
+        "scan.pdf",
+        "ready"
+      ],
+      [
+        "reference.pdf",
+        "ready"
+      ],
+      [
+        "handbook.txt",
+        "ready"
+      ]
+    ]
+  },
+  "publicBasePullsSecondsInSeparateEmptyEngine": {
+    "node": 118.72,
+    "python": 125.96,
+    "mongo": 155.92,
+    "meilisearch": 133.98,
+    "pgvector": 76.18
+  }
+}

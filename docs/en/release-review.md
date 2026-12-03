@@ -1,4 +1,6 @@
-# Publication review
+# Publication review · 0.1.0-beta.1
+
+Historical review of the first local candidate. [Current release review](release-notes.md)
 
 **Candidate status.** LoreFerry CE 0.1.0-beta.1 is available for local evaluation. No GitHub repository, hosted Release or GHCR image has been published. The requested repository name is `loreferry`.
 

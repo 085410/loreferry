@@ -1,0 +1,3351 @@
+[
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "alpine-base",
+    "version": "3.22.3-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "alpine-baselayout",
+    "version": "3.7.0-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "alpine-keys",
+    "version": "2.5-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "apk-tools",
+    "version": "2.14.9-r3",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "busybox",
+    "version": "1.37.0-r21",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "c-ares",
+    "version": "1.34.9-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "ca-certificates",
+    "version": "20250911-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "gcc",
+    "version": "14.2.0-r6",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "musl",
+    "version": "1.2.5-r13",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "nghttp2",
+    "version": "1.69.0-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "openssl",
+    "version": "3.5.10-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "pax-utils",
+    "version": "1.3.8-r1",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "tini",
+    "version": "0.19.0-r3",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.22",
+    "package": "zlib",
+    "version": "1.4-r0",
+    "services": [
+      "search"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "alpine-base",
+    "version": "3.24.4-r0",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "alpine-baselayout",
+    "version": "3.7.2-r1",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "alpine-keys",
+    "version": "2.6-r0",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "apk-tools",
+    "version": "3.0.9-r0",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "busybox",
+    "version": "1.37.0-r32",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "ca-certificates",
+    "version": "20261020-r0",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "gcc",
+    "version": "15.2.0-r5",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "musl",
+    "version": "1.2.6-r3",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "openssl",
+    "version": "3.5.10-r0",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "pax-utils",
+    "version": "1.3.9-r1",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Alpine:v3.24",
+    "package": "zlib",
+    "version": "1.4-r0",
+    "services": [
+      "web"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "acl",
+    "version": "2.3.2-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-54369",
+      "DEBIAN-CVE-2026-54370"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "adduser",
+    "version": "3.152",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "apparmor",
+    "version": "4.1.0-1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "apt",
+    "version": "3.0.4",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2011-3374"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "attr",
+    "version": "1:2.5.2-3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-54371"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "audit",
+    "version": "1:4.0.2-2+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "base-files",
+    "version": "13.8+deb13u7",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "base-files",
+    "version": "13.8+deb13u8",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "base-passwd",
+    "version": "3.6.7",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "bash",
+    "version": "5.2.37-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "binutils",
+    "version": "2.44-3",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2017-13716",
+      "DEBIAN-CVE-2018-20673",
+      "DEBIAN-CVE-2018-20712",
+      "DEBIAN-CVE-2018-9996",
+      "DEBIAN-CVE-2021-32256",
+      "DEBIAN-CVE-2025-11081",
+      "DEBIAN-CVE-2025-11082",
+      "DEBIAN-CVE-2025-11083",
+      "DEBIAN-CVE-2025-11412",
+      "DEBIAN-CVE-2025-11413",
+      "DEBIAN-CVE-2025-11414",
+      "DEBIAN-CVE-2025-1147",
+      "DEBIAN-CVE-2025-1148",
+      "DEBIAN-CVE-2025-1149",
+      "DEBIAN-CVE-2025-11494",
+      "DEBIAN-CVE-2025-11495",
+      "DEBIAN-CVE-2025-1150",
+      "DEBIAN-CVE-2025-1151",
+      "DEBIAN-CVE-2025-1152",
+      "DEBIAN-CVE-2025-1153",
+      "DEBIAN-CVE-2025-1176",
+      "DEBIAN-CVE-2025-1178",
+      "DEBIAN-CVE-2025-1180",
+      "DEBIAN-CVE-2025-1181",
+      "DEBIAN-CVE-2025-1182",
+      "DEBIAN-CVE-2025-11839",
+      "DEBIAN-CVE-2025-11840",
+      "DEBIAN-CVE-2025-3198",
+      "DEBIAN-CVE-2025-5244",
+      "DEBIAN-CVE-2025-5245",
+      "DEBIAN-CVE-2025-66861",
+      "DEBIAN-CVE-2025-66862",
+      "DEBIAN-CVE-2025-66863",
+      "DEBIAN-CVE-2025-66864",
+      "DEBIAN-CVE-2025-66865",
+      "DEBIAN-CVE-2025-66866",
+      "DEBIAN-CVE-2025-69644",
+      "DEBIAN-CVE-2025-69645",
+      "DEBIAN-CVE-2025-69646",
+      "DEBIAN-CVE-2025-69647",
+      "DEBIAN-CVE-2025-69648",
+      "DEBIAN-CVE-2025-69649",
+      "DEBIAN-CVE-2025-69650",
+      "DEBIAN-CVE-2025-69651",
+      "DEBIAN-CVE-2025-69652",
+      "DEBIAN-CVE-2025-7545",
+      "DEBIAN-CVE-2025-7546",
+      "DEBIAN-CVE-2025-8225",
+      "DEBIAN-CVE-2026-140038",
+      "DEBIAN-CVE-2026-15003",
+      "DEBIAN-CVE-2026-18220",
+      "DEBIAN-CVE-2026-19548",
+      "DEBIAN-CVE-2026-3441",
+      "DEBIAN-CVE-2026-3442",
+      "DEBIAN-CVE-2026-4647",
+      "DEBIAN-CVE-2026-6844",
+      "DEBIAN-CVE-2026-6845",
+      "DEBIAN-CVE-2026-6846",
+      "DEBIAN-CVE-2026-90801",
+      "DEBIAN-CVE-2026-90802",
+      "DEBIAN-CVE-2026-90803",
+      "DEBIAN-CVE-2026-90804",
+      "DEBIAN-CVE-2026-90828",
+      "DEBIAN-CVE-2026-90829",
+      "DEBIAN-CVE-2026-90830",
+      "DEBIAN-CVE-2026-90831",
+      "DEBIAN-CVE-2026-91779",
+      "DEBIAN-CVE-2026-91780",
+      "DEBIAN-CVE-2026-91781",
+      "DEBIAN-CVE-2026-91782"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "bzip2",
+    "version": "1.0.8-6",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-42250"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "ca-certificates",
+    "version": "20250419+deb13u1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "cdebconf",
+    "version": "0.280",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "coreutils",
+    "version": "9.7-3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2017-18018",
+      "DEBIAN-CVE-2025-5278",
+      "DEBIAN-CVE-2026-56391",
+      "DEBIAN-CVE-2026-56392"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "cyrus-sasl2",
+    "version": "2.1.28+dfsg1-9",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-107161",
+      "DEBIAN-CVE-2026-129483"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "dash",
+    "version": "0.5.12-12",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-102473",
+      "DEBIAN-CVE-2026-102474"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "db5.3",
+    "version": "5.3.28+dfsg2-9",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "debconf",
+    "version": "1.5.91",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "debian-archive-keyring",
+    "version": "2025.1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "debianutils",
+    "version": "5.23.2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "diffutils",
+    "version": "1:3.10-4",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-53910"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "dpkg",
+    "version": "1.22.22",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-91094"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "e2fsprogs",
+    "version": "1.47.2-3",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "elfutils",
+    "version": "0.192-4",
+    "services": [
+      "parser"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2024-25260",
+      "DEBIAN-CVE-2025-1352",
+      "DEBIAN-CVE-2025-1365",
+      "DEBIAN-CVE-2025-1371",
+      "DEBIAN-CVE-2025-1372",
+      "DEBIAN-CVE-2025-1376",
+      "DEBIAN-CVE-2025-1377"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "expat",
+    "version": "2.9.0-1~deb13u1",
+    "services": [
+      "parser"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2025-66382",
+      "DEBIAN-CVE-2026-113351",
+      "DEBIAN-CVE-2026-115506",
+      "DEBIAN-CVE-2026-117610",
+      "DEBIAN-CVE-2026-118370",
+      "DEBIAN-CVE-2026-124317",
+      "DEBIAN-CVE-2026-128241",
+      "DEBIAN-CVE-2026-134703",
+      "DEBIAN-CVE-2026-137951",
+      "DEBIAN-CVE-2026-137992",
+      "DEBIAN-CVE-2026-139881",
+      "DEBIAN-CVE-2026-141595",
+      "DEBIAN-CVE-2026-141596"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "findutils",
+    "version": "4.10.0-3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "gcc-14",
+    "version": "14.2.0-19",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-102010",
+      "DEBIAN-CVE-2026-114690",
+      "DEBIAN-CVE-2026-114691",
+      "DEBIAN-CVE-2026-115455",
+      "DEBIAN-CVE-2026-115456",
+      "DEBIAN-CVE-2026-125709",
+      "DEBIAN-CVE-2026-95619"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "gcc-defaults",
+    "version": "1.220",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "gdbm",
+    "version": "1.24-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "glib2.0",
+    "version": "2.84.4-3~deb13u5",
+    "services": [
+      "parser"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2012-0039",
+      "DEBIAN-CVE-2026-139844",
+      "DEBIAN-CVE-2026-140063",
+      "DEBIAN-CVE-2026-140124",
+      "DEBIAN-CVE-2026-86469"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "glibc",
+    "version": "2.41-12+deb13u5",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2010-4756",
+      "DEBIAN-CVE-2018-20796",
+      "DEBIAN-CVE-2019-1010022",
+      "DEBIAN-CVE-2019-1010023",
+      "DEBIAN-CVE-2019-1010024",
+      "DEBIAN-CVE-2019-1010025",
+      "DEBIAN-CVE-2019-9192",
+      "DEBIAN-CVE-2026-100290",
+      "DEBIAN-CVE-2026-115819",
+      "DEBIAN-CVE-2026-121757",
+      "DEBIAN-CVE-2026-121758",
+      "DEBIAN-CVE-2026-124024",
+      "DEBIAN-CVE-2026-126765",
+      "DEBIAN-CVE-2026-84243"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "gmp",
+    "version": "2:6.3.0+dfsg-3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "gnupg2",
+    "version": "2.4.7-21+deb13u1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2022-3219",
+      "DEBIAN-CVE-2025-68972",
+      "DEBIAN-CVE-2026-105712",
+      "DEBIAN-CVE-2026-24882",
+      "DEBIAN-CVE-2026-57062"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "gnutls28",
+    "version": "3.8.9-3+deb13u4",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2011-3389",
+      "DEBIAN-CVE-2026-127039",
+      "DEBIAN-CVE-2026-127040",
+      "DEBIAN-CVE-2026-127231",
+      "DEBIAN-CVE-2026-67693",
+      "DEBIAN-CVE-2026-88647",
+      "DEBIAN-CVE-2026-88648",
+      "DEBIAN-CVE-2026-95184",
+      "DEBIAN-CVE-2026-95210"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "grep",
+    "version": "3.11-4",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "gzip",
+    "version": "1.13-1+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "hostname",
+    "version": "3.25",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "icu",
+    "version": "76.1-4",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "init-system-helpers",
+    "version": "1.69~deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "keyutils",
+    "version": "1.6.3-6",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "krb5",
+    "version": "1.21.3-5+deb13u2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2018-5709",
+      "DEBIAN-CVE-2024-26458",
+      "DEBIAN-CVE-2024-26461",
+      "DEBIAN-CVE-2026-107708",
+      "DEBIAN-CVE-2026-107778"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "less",
+    "version": "668-1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libassuan",
+    "version": "3.0.2-2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libbsd",
+    "version": "0.12.2-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libcap-ng",
+    "version": "0.8.5-4",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libcap2",
+    "version": "1:2.75-10+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libdrm",
+    "version": "2.4.124-2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libedit",
+    "version": "3.1-20250104-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libffi",
+    "version": "3.4.8-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libgcrypt20",
+    "version": "1.11.0-7+deb13u1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2018-6829",
+      "DEBIAN-CVE-2024-2236"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libglvnd",
+    "version": "1.7.0-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2023-45924"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libgpg-error",
+    "version": "1.51-4",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libidn2",
+    "version": "2.3.8-2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libjson-perl",
+    "version": "4.10000-1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libksba",
+    "version": "1.6.7-2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libmd",
+    "version": "1.1.0-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libpciaccess",
+    "version": "0.17-3",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libseccomp",
+    "version": "2.6.0-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libselinux",
+    "version": "3.8.1-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libsemanage",
+    "version": "3.8.1-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libsepol",
+    "version": "3.8.1-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libtasn1-6",
+    "version": "4.20.0-2+deb13u1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libtext-charwidth-perl",
+    "version": "0.04-11",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libtext-wrapi18n-perl",
+    "version": "0.06-10",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libunistring",
+    "version": "1.3-2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libx11",
+    "version": "2:1.8.12-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-88806",
+      "DEBIAN-CVE-2026-94283",
+      "DEBIAN-CVE-2026-94284",
+      "DEBIAN-CVE-2026-94285"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxau",
+    "version": "1:1.0.11-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxcb",
+    "version": "1.17.0-2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxcrypt",
+    "version": "1:4.4.38-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxdmcp",
+    "version": "1:1.1.5-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxext",
+    "version": "2:1.3.4-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxml2",
+    "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-11979",
+      "DEBIAN-CVE-2026-137067",
+      "DEBIAN-CVE-2026-137068",
+      "DEBIAN-CVE-2026-137069",
+      "DEBIAN-CVE-2026-137072",
+      "DEBIAN-CVE-2026-137073",
+      "DEBIAN-CVE-2026-137074",
+      "DEBIAN-CVE-2026-137075",
+      "DEBIAN-CVE-2026-137082",
+      "DEBIAN-CVE-2026-6653",
+      "DEBIAN-CVE-2026-74860",
+      "DEBIAN-CVE-2026-76781",
+      "DEBIAN-CVE-2026-86138",
+      "DEBIAN-CVE-2026-86140",
+      "DEBIAN-CVE-2026-86141",
+      "DEBIAN-CVE-2026-86142",
+      "DEBIAN-CVE-2026-86143",
+      "DEBIAN-CVE-2026-86144"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxshmfence",
+    "version": "1.3.3-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxslt",
+    "version": "1.1.35-1.2+deb13u3",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2015-9019",
+      "DEBIAN-CVE-2025-10911",
+      "DEBIAN-CVE-2025-11731"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libxxf86vm",
+    "version": "1:1.1.4-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "libzstd",
+    "version": "1.5.7+dfsg-1+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "llvm-toolchain-19",
+    "version": "1:19.1.7-3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2024-7883",
+      "DEBIAN-CVE-2026-13573",
+      "DEBIAN-CVE-2026-13574"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "lm-sensors",
+    "version": "1:3.6.2-2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "lz4",
+    "version": "1.10.0-4",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "mawk",
+    "version": "1.3.4.20250131-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "media-types",
+    "version": "13.0.0",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "mesa",
+    "version": "25.0.7-2+deb13u1",
+    "services": [
+      "parser"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2023-45913",
+      "DEBIAN-CVE-2023-45919",
+      "DEBIAN-CVE-2023-45922",
+      "DEBIAN-CVE-2023-45931"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "ncurses",
+    "version": "6.5+20250216-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2025-6141",
+      "DEBIAN-CVE-2025-69720"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "netbase",
+    "version": "6.5",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "nettle",
+    "version": "3.10.1-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "npth",
+    "version": "1.8-3",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "nss-wrapper",
+    "version": "1.1.16-1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "openldap",
+    "version": "2.6.10+dfsg-1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2015-3276",
+      "DEBIAN-CVE-2017-14159",
+      "DEBIAN-CVE-2017-17740",
+      "DEBIAN-CVE-2020-15719",
+      "DEBIAN-CVE-2026-22185"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "openssl",
+    "version": "3.5.7-1~deb13u3",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-107493",
+      "DEBIAN-CVE-2026-107494",
+      "DEBIAN-CVE-2026-107496",
+      "DEBIAN-CVE-2026-120666",
+      "DEBIAN-CVE-2026-121481",
+      "DEBIAN-CVE-2026-121482",
+      "DEBIAN-CVE-2026-124709",
+      "DEBIAN-CVE-2026-35190",
+      "DEBIAN-CVE-2026-84785",
+      "DEBIAN-CVE-2026-84786",
+      "DEBIAN-CVE-2026-88822",
+      "DEBIAN-CVE-2026-88823",
+      "DEBIAN-CVE-2026-95690",
+      "DEBIAN-CVE-2026-95691",
+      "DEBIAN-CVE-2026-95692"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "openssl",
+    "version": "3.5.9-1~deb13u1",
+    "services": [
+      "parser"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-107493",
+      "DEBIAN-CVE-2026-107494",
+      "DEBIAN-CVE-2026-107496",
+      "DEBIAN-CVE-2026-120666",
+      "DEBIAN-CVE-2026-121481",
+      "DEBIAN-CVE-2026-121482",
+      "DEBIAN-CVE-2026-124709",
+      "DEBIAN-CVE-2026-35190",
+      "DEBIAN-CVE-2026-84785",
+      "DEBIAN-CVE-2026-84786",
+      "DEBIAN-CVE-2026-88822",
+      "DEBIAN-CVE-2026-88823",
+      "DEBIAN-CVE-2026-95690",
+      "DEBIAN-CVE-2026-95691",
+      "DEBIAN-CVE-2026-95692"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "p11-kit",
+    "version": "0.25.5-3",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2026-13757",
+      "DEBIAN-CVE-2026-18938"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "pam",
+    "version": "1.7.0-5",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2025-8941",
+      "DEBIAN-CVE-2026-137898",
+      "DEBIAN-CVE-2026-54411"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "pcre2",
+    "version": "10.46-1~deb13u3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "perl",
+    "version": "5.40.1-6+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2011-4116",
+      "DEBIAN-CVE-2026-15534",
+      "DEBIAN-CVE-2026-40558",
+      "DEBIAN-CVE-2026-82560",
+      "DEBIAN-CVE-2026-9538"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "pinentry",
+    "version": "1.3.1-2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "postgresql-15",
+    "version": "15.20-1.pgdg13+1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "postgresql-18",
+    "version": "18.7-1.pgdg13+2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "postgresql-common",
+    "version": "294.pgdg13+2",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "procps",
+    "version": "2:4.0.4-9",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "python3-defaults",
+    "version": "3.13.5-1",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "python3.13",
+    "version": "3.13.5-2+deb13u5",
+    "services": [
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2025-12781",
+      "DEBIAN-CVE-2025-15366",
+      "DEBIAN-CVE-2025-15367",
+      "DEBIAN-CVE-2026-103995",
+      "DEBIAN-CVE-2026-114583",
+      "DEBIAN-CVE-2026-115557",
+      "DEBIAN-CVE-2026-115559",
+      "DEBIAN-CVE-2026-115791",
+      "DEBIAN-CVE-2026-116566",
+      "DEBIAN-CVE-2026-12003",
+      "DEBIAN-CVE-2026-12345",
+      "DEBIAN-CVE-2026-124249",
+      "DEBIAN-CVE-2026-15308",
+      "DEBIAN-CVE-2026-15310",
+      "DEBIAN-CVE-2026-15806",
+      "DEBIAN-CVE-2026-16052",
+      "DEBIAN-CVE-2026-17084",
+      "DEBIAN-CVE-2026-18503",
+      "DEBIAN-CVE-2026-19445",
+      "DEBIAN-CVE-2026-19552",
+      "DEBIAN-CVE-2026-19553",
+      "DEBIAN-CVE-2026-19672",
+      "DEBIAN-CVE-2026-3479",
+      "DEBIAN-CVE-2026-7210",
+      "DEBIAN-CVE-2026-82049",
+      "DEBIAN-CVE-2026-87910"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "readline",
+    "version": "8.2-6",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "rust-sequoia-sqv",
+    "version": "1.3.0-3",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "sed",
+    "version": "4.9-2+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "sensible-utils",
+    "version": "0.0.25",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "shadow",
+    "version": "1:4.17.4-2+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2007-5686",
+      "DEBIAN-CVE-2024-56433"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "sqlite3",
+    "version": "3.46.1-7+deb13u2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2021-45346",
+      "DEBIAN-CVE-2025-70873",
+      "DEBIAN-CVE-2026-119371",
+      "DEBIAN-CVE-2026-119372",
+      "DEBIAN-CVE-2026-119373",
+      "DEBIAN-CVE-2026-119374",
+      "DEBIAN-CVE-2026-119375",
+      "DEBIAN-CVE-2026-119376",
+      "DEBIAN-CVE-2026-119377",
+      "DEBIAN-CVE-2026-119378",
+      "DEBIAN-CVE-2026-119379",
+      "DEBIAN-CVE-2026-119586",
+      "DEBIAN-CVE-2026-119591",
+      "DEBIAN-CVE-2026-50812",
+      "DEBIAN-CVE-2026-50813"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "ssl-cert",
+    "version": "1.1.3",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "systemd",
+    "version": "257.13-1~deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2013-4392",
+      "DEBIAN-CVE-2023-31437",
+      "DEBIAN-CVE-2023-31438",
+      "DEBIAN-CVE-2023-31439",
+      "DEBIAN-CVE-2026-15059",
+      "DEBIAN-CVE-2026-16742"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "sysvinit",
+    "version": "3.14-4",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "tar",
+    "version": "1.35+dfsg-3.1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2005-2541",
+      "DEBIAN-CVE-2026-18477",
+      "DEBIAN-CVE-2026-18508",
+      "DEBIAN-CVE-2026-5704"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "tzdata",
+    "version": "2026f-0+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "ucf",
+    "version": "3.0052",
+    "services": [
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "util-linux",
+    "version": "2.41.5-0+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": [
+      "DEBIAN-CVE-2022-0563",
+      "DEBIAN-CVE-2026-3184",
+      "DEBIAN-CVE-2026-76642",
+      "DEBIAN-CVE-2026-78408",
+      "DEBIAN-CVE-2026-78409",
+      "DEBIAN-CVE-2026-78410"
+    ]
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "vulkan-loader",
+    "version": "1.4.309.0-1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "wayland",
+    "version": "1.23.1-3",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "xxhash",
+    "version": "0.8.3-2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "xz-utils",
+    "version": "5.8.1-1+deb13u2",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "z3",
+    "version": "4.13.3-1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Debian:13",
+    "package": "zlib",
+    "version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "services": [
+      "parser",
+      "postgres"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "Jinja2",
+    "version": "3.1.6",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "MarkupSafe",
+    "version": "3.0.4",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "PyYAML",
+    "version": "6.0.4",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "Pygments",
+    "version": "2.21.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "accelerate",
+    "version": "1.16.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "annotated-doc",
+    "version": "0.0.7",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "annotated-types",
+    "version": "0.8.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "anyio",
+    "version": "4.16.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "attrs",
+    "version": "26.1.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "certifi",
+    "version": "2026.11.20",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "charset-normalizer",
+    "version": "3.5.3",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "click",
+    "version": "8.5.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "colorlog",
+    "version": "6.12.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "defusedxml",
+    "version": "0.7.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "doclang",
+    "version": "0.10.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "docling-core",
+    "version": "2.109.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "docling-ibm-models",
+    "version": "4.0.5",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "docling-parse",
+    "version": "7.28.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "docling-slim",
+    "version": "2.142.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "fastapi",
+    "version": "0.135.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "filelock",
+    "version": "4.3.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "filetype",
+    "version": "1.2.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "flatbuffers",
+    "version": "25.12.19",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "fsspec",
+    "version": "2026.9.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "h11",
+    "version": "0.16.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "hf-xet",
+    "version": "1.8.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "httpcore",
+    "version": "1.0.9",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "httpx",
+    "version": "0.29.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "huggingface_hub",
+    "version": "1.33.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "idna",
+    "version": "3.20",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "jsonref",
+    "version": "1.1.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "jsonschema",
+    "version": "4.26.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "langcodes",
+    "version": "3.5.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "latex2mathml",
+    "version": "3.81.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "lxml",
+    "version": "6.2.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "markdown-it-py",
+    "version": "4.3.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "mdurl",
+    "version": "0.1.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "mpmath",
+    "version": "1.3.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "networkx",
+    "version": "3.7",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "numpy",
+    "version": "2.5.5",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "omegaconf",
+    "version": "2.4.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "onnxruntime",
+    "version": "1.29.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "opencv-python",
+    "version": "5.1.0.95",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "packaging",
+    "version": "26.4",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pandas",
+    "version": "3.1.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pgvector",
+    "version": "0.2.5",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pillow",
+    "version": "13.0.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pluggy",
+    "version": "1.7.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "protobuf",
+    "version": "7.36.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "psutil",
+    "version": "7.2.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "psycopg2-binary",
+    "version": "2.9.9",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pyclipper",
+    "version": "1.4.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pydantic",
+    "version": "2.13.5",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pydantic-settings",
+    "version": "2.16.3",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pydantic_core",
+    "version": "2.46.5",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pypdf",
+    "version": "6.21.4",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "pypdfium2",
+    "version": "5.13.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "python-dateutil",
+    "version": "4.0.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "python-dotenv",
+    "version": "1.2.4",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "python-multipart",
+    "version": "0.0.32",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "rapidocr",
+    "version": "3.9.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "referencing",
+    "version": "0.37.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "regex",
+    "version": "2026.12.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "requests",
+    "version": "2.34.2",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "rich",
+    "version": "15.0.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "rpds-py",
+    "version": "2026.9.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "rtree",
+    "version": "1.4.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "safetensors",
+    "version": "0.8.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "scipy",
+    "version": "1.18.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "setuptools",
+    "version": "84.2.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "shapely",
+    "version": "2.2.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "shellingham",
+    "version": "1.5.4",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "six",
+    "version": "1.17.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "starlette",
+    "version": "1.3.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "sympy",
+    "version": "1.14.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "tabulate",
+    "version": "0.10.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "tokenizers",
+    "version": "0.23.3",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "torch",
+    "version": "2.14.0+cpu",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "torchvision",
+    "version": "0.29.0+cpu",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "tqdm",
+    "version": "4.70.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "transformers",
+    "version": "5.16.1",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "typer",
+    "version": "0.27.3",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "typing-inspection",
+    "version": "0.4.5",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "typing_extensions",
+    "version": "4.16.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "tzdata",
+    "version": "2026.6",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "urllib3",
+    "version": "2.8.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "PyPI",
+    "package": "uvicorn",
+    "version": "0.28.0",
+    "services": [
+      "parser"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "acl",
+    "version": "2.3.2-1build1.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-54369",
+      "UBUNTU-CVE-2026-54370"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "adduser",
+    "version": "3.137ubuntu1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "apt",
+    "version": "2.8.4ubuntu0.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "attr",
+    "version": "1:2.5.2-1ubuntu0.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "audit",
+    "version": "1:3.1.2-2.1ubuntu0.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "base-files",
+    "version": "13ubuntu10.5",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "base-passwd",
+    "version": "3.6.3build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "bash",
+    "version": "5.2.21-2ubuntu4",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "brotli",
+    "version": "1.1.0-2ubuntu0.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "bzip2",
+    "version": "1.0.8-5.1ubuntu0.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "ca-certificates",
+    "version": "20261130ubuntu0.24.04.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "cdebconf",
+    "version": "0.271ubuntu3",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "coreutils",
+    "version": "9.4-3ubuntu6.3",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2016-2781"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "curl",
+    "version": "8.5.0-2ubuntu10.16",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "cyrus-sasl2",
+    "version": "2.1.28+dfsg1-5ubuntu3.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "dash",
+    "version": "0.5.12-6ubuntu5",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-102473",
+      "UBUNTU-CVE-2026-102474"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "db5.3",
+    "version": "5.3.28+dfsg2-7",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "debconf",
+    "version": "1.5.86ubuntu1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "debianutils",
+    "version": "5.17build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "diffutils",
+    "version": "1:3.10-1ubuntu0.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "dpkg",
+    "version": "1.22.6ubuntu6.6",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-91094"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "e2fsprogs",
+    "version": "1.47.0-2.4~exp1ubuntu4.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "findutils",
+    "version": "4.9.0-5build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "gcc-14",
+    "version": "14.2.0-4ubuntu2~24.04.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "glibc",
+    "version": "2.39-0ubuntu8.12",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2016-20013",
+      "UBUNTU-CVE-2026-100290",
+      "UBUNTU-CVE-2026-115819",
+      "UBUNTU-CVE-2026-121757",
+      "UBUNTU-CVE-2026-121758",
+      "UBUNTU-CVE-2026-124024",
+      "UBUNTU-CVE-2026-126765"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "gmp",
+    "version": "2:6.3.0+dfsg-2ubuntu6.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "gnupg2",
+    "version": "2.4.4-2ubuntu17.6",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2022-3219",
+      "UBUNTU-CVE-2026-105712"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "gnutls28",
+    "version": "3.8.3-1.1ubuntu3.6",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-127039",
+      "UBUNTU-CVE-2026-127040",
+      "UBUNTU-CVE-2026-127231",
+      "UBUNTU-CVE-2026-67693",
+      "UBUNTU-CVE-2026-88647",
+      "UBUNTU-CVE-2026-88648",
+      "UBUNTU-CVE-2026-95184",
+      "UBUNTU-CVE-2026-95209",
+      "UBUNTU-CVE-2026-95210"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "grep",
+    "version": "3.11-4build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "gzip",
+    "version": "1.12-1ubuntu3.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "hostname",
+    "version": "3.23+nmu2ubuntu2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "init-system-helpers",
+    "version": "1.66ubuntu1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "jq",
+    "version": "1.7.1-3ubuntu0.24.04.3",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2025-9403",
+      "UBUNTU-CVE-2026-40612",
+      "UBUNTU-CVE-2026-43894",
+      "UBUNTU-CVE-2026-47770",
+      "UBUNTU-CVE-2026-54679"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "keyutils",
+    "version": "1.6.3-3build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "krb5",
+    "version": "1.20.1-6ubuntu2.12",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libassuan",
+    "version": "2.5.6-1build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libcap-ng",
+    "version": "0.8.4-2build2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libcap2",
+    "version": "1:2.66-5ubuntu2.4",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libffi",
+    "version": "3.4.6-1build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libgcrypt20",
+    "version": "1.10.3-2ubuntu0.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libgpg-error",
+    "version": "1.47-3build2.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libidn2",
+    "version": "2.3.7-2build1.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libmd",
+    "version": "1.1.0-2build1.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libonig",
+    "version": "6.9.9-1build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libpsl",
+    "version": "0.21.2-1.1build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libseccomp",
+    "version": "2.5.5-1ubuntu3.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libselinux",
+    "version": "3.5-2ubuntu2.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libsemanage",
+    "version": "3.5-1build5",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libsepol",
+    "version": "3.5-2build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libssh",
+    "version": "0.10.6-2ubuntu0.6",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libtasn1-6",
+    "version": "4.19.0-3ubuntu0.24.04.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libunistring",
+    "version": "1.1-2build1.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libxcrypt",
+    "version": "1:4.4.36-4build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "libzstd",
+    "version": "1.5.5+dfsg2-2build1.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-124851"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "lz4",
+    "version": "1.9.4-1build1.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2025-62813"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "mawk",
+    "version": "1.3.4.20240123-1build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "mongodb-database-tools",
+    "version": "100.20.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "mongodb-mongosh",
+    "version": "2.14.3",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "mongodb-org",
+    "version": "8.0.38",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "ncurses",
+    "version": "6.4+20240113-1ubuntu2.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "nettle",
+    "version": "3.9.1-2.2build1.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "nghttp2",
+    "version": "1.59.0-1ubuntu0.4",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "npth",
+    "version": "1.6-3.1build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "numactl",
+    "version": "2.0.18-1ubuntu0.24.04.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "openldap",
+    "version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "openssl",
+    "version": "3.0.13-0ubuntu3.17",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-107493",
+      "UBUNTU-CVE-2026-107494",
+      "UBUNTU-CVE-2026-107496",
+      "UBUNTU-CVE-2026-120665",
+      "UBUNTU-CVE-2026-120666",
+      "UBUNTU-CVE-2026-120667",
+      "UBUNTU-CVE-2026-121481",
+      "UBUNTU-CVE-2026-121482",
+      "UBUNTU-CVE-2026-123780",
+      "UBUNTU-CVE-2026-124709",
+      "UBUNTU-CVE-2026-35190",
+      "UBUNTU-CVE-2026-84785",
+      "UBUNTU-CVE-2026-84786",
+      "UBUNTU-CVE-2026-88822",
+      "UBUNTU-CVE-2026-88823",
+      "UBUNTU-CVE-2026-95690",
+      "UBUNTU-CVE-2026-95691",
+      "UBUNTU-CVE-2026-95692"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "p11-kit",
+    "version": "0.25.3-4ubuntu2.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "pam",
+    "version": "1.5.3-5ubuntu5.7",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2024-10041"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "pcre2",
+    "version": "10.42-4ubuntu2.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "perl",
+    "version": "5.38.2-3.2ubuntu0.7",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-40558"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "procps",
+    "version": "2:4.0.4-4ubuntu3.3",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "publicsuffix",
+    "version": "20231001.0357-0.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "rtmpdump",
+    "version": "2.4+20151223.gitfa8646d.1-2build7",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-112060",
+      "UBUNTU-CVE-2026-112061"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "sed",
+    "version": "4.9-2ubuntu0.24.04.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "sensible-utils",
+    "version": "0.0.22",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "shadow",
+    "version": "1:4.13+dfsg1-4ubuntu3.2",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2024-56433"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "systemd",
+    "version": "255.4-1ubuntu8.19",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-121876",
+      "UBUNTU-CVE-2026-40228"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "sysvinit",
+    "version": "3.08-6ubuntu3",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "tar",
+    "version": "1.35+dfsg-3ubuntu0.4",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-18477",
+      "UBUNTU-CVE-2026-18508"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "tzdata",
+    "version": "2026f-0ubuntu0.24.04.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "ubuntu-keyring",
+    "version": "2023.11.28.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "unminimize",
+    "version": "0.2.1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "util-linux",
+    "version": "2.39.3-9ubuntu6.6",
+    "services": [
+      "mongo"
+    ],
+    "advisories": [
+      "UBUNTU-CVE-2026-76642",
+      "UBUNTU-CVE-2026-78410"
+    ]
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "xxhash",
+    "version": "0.8.2-2build1",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "xz-utils",
+    "version": "5.6.1+really5.4.5-1ubuntu0.4",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  },
+  {
+    "ecosystem": "Ubuntu:24.04:LTS",
+    "package": "zlib",
+    "version": "1:1.3.dfsg-3.1ubuntu2.3",
+    "services": [
+      "mongo"
+    ],
+    "advisories": []
+  }
+]
