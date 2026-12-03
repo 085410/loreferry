@@ -9,29 +9,25 @@ A lightweight, business-friendly knowledge base for AI agents.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.3" src="https://img.shields.io/badge/beta-0.1.0--beta.3-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.4" src="https://img.shields.io/badge/beta-0.1.0--beta.4-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![Live workspace overview](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-**Beta.3 source installation.** Build the images locally. GHCR publication is pending the corresponding-source and notices bundle. [Beta.3 notes](docs/en/beta.3.md)
+**Beta.4 installs from source.** Docker builds the images locally. The public GHCR images and their prebuilt install path are pending the binary distribution review. [Release notes](docs/en/beta.4.md)
 
 ## Quick start
 
-On Linux x86-64, install Docker Engine and Compose v2, then run the following commands. Docker Compose builds four images from public sources and pulls MongoDB. The model preparation step verifies the locked OCR artifacts.
+On Linux x86-64 with Docker Engine and Compose, run the source-build installer from the release checkout. It builds four images, pulls MongoDB and verifies the pinned OCR model files.
 
 ```sh
-git clone --branch v0.1.0-beta.3 https://github.com/085410/loreferry.git
+git clone --branch v0.1.0-beta.4 https://github.com/085410/loreferry.git
 cd loreferry
-./scripts/init-env.sh
-./scripts/build-images.sh
-./scripts/prepare-models.sh
-./scripts/start.sh
-docker compose ps
+./scripts/install.sh --build
 ```
 
-Open **http://127.0.0.1:4280**. Create an account → connect and test chat and embedding models → create a library → upload a file → search → open the original evidence. Use `docker compose logs --tail 100 web parser` for logs and `docker compose stop` to stop services.
+Open **http://127.0.0.1:4280**. Create an account, connect chat and embedding models, create a library and upload a file. Search and open the original evidence. See the [Docker guide](docs/en/deployment.md) for logs, ports, updates and backups.
 
 ## Why LoreFerry?
 
@@ -108,7 +104,7 @@ A signed identifier is bound to owner, source and revision. The browser can requ
 
 ## MCP integration
 
-Share knowledge through three scoped tools. The SDK and Codex CLI completed search and evidence calls. Cherry Studio connected and discovered tools. Claude Code and WorkBuddy remain unverified.
+Share knowledge through three scoped tools. Codex CLI completed connection, discovery, search and evidence reading. Claude Code and Cherry Studio passed parts of their workflows. WorkBuddy awaits a supported test environment. [Client compatibility](docs/en/p9-mcp-validation.md)
 
 ![MCP integration](docs/assets/architecture/mcp-architecture.svg)
 
@@ -116,11 +112,11 @@ Share knowledge through three scoped tools. The SDK and Codex CLI completed sear
 
 ## Models and privacy
 
-Bring a provider URL, API key and model IDs. Adapters cover OpenAI-compatible endpoints, Qwen, Zhipu and Ollama. The operator pays the provider. Queries, document passages or selected evidence can leave the host according to model configuration. No commercial endpoint was tested in this release run. [Model settings](docs/en/model-configuration.md) · [Screenshot](docs/assets/screenshots/10-model-settings.png)
+Bring a provider URL, API key and model IDs. Adapters cover OpenAI-compatible endpoints, Qwen, Zhipu and Ollama. The operator pays the provider. Queries, document passages or selected evidence can leave the host according to model configuration. [Model settings](docs/en/model-configuration.md) · [Screenshot](docs/assets/screenshots/10-model-settings.png)
 
 ## Measured on one host
 
-Ubuntu 24.04.5, Core i9-13980HX, 62.5 GiB RAM. An empty Docker engine reached five healthy services in 563 s, including public downloads and builds. Images used 5.887 GB and the parser models totalled 416,184,353 bytes. From upload to indexed, one text sample took 0.46 s, a one-page PDF table 9.91 s and a one-page scan 9.56 s. In Beta.3, 13 local CPU retrieval measurements had a 16.60 s end-to-end median. All four unsupported questions returned an empty evidence list. [Beta.3 measurements](docs/en/beta.3-validation.md)
+The release report lists the tested build, host, fixtures, retrieval stages and installation path. [Beta.4 validation](docs/release/p9-final-validation.md)
 
 ## Documentation and community
 
@@ -128,6 +124,7 @@ Ubuntu 24.04.5, Core i9-13980HX, 62.5 GiB RAM. An empty Docker engine reached fi
 - [Configuration reference](docs/en/configuration.md)
 - [Back up and restore](docs/en/backup-restore.md)
 - [Connect a client](docs/en/mcp-integration.md)
+- [Real-model screenshots, product copy and video scripts](docs/en/product-demo.md)
 - [Troubleshooting](docs/en/troubleshooting.md)
 - [Candidate release notes](docs/en/release-notes.md)
 - [Acceptance results](docs/release/acceptance.json)

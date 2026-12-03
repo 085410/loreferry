@@ -38,7 +38,8 @@ jobs:
           set -euo pipefail
           tag="${GITHUB_REF_NAME#v}"
           owner="${GITHUB_REPOSITORY_OWNER,,}"
-          matrix="docs/release/image-advisories-$tag.tsv"
+          receipt="docs/release/security-$tag.json"
+          matrix="docs/release/$(jq -er '.advisoryBaseline | select(test("^image-advisories-[A-Za-z0-9.-]+[.]tsv$"))' "$receipt")"
           tool="$(mktemp -d)"
           curl --fail --location --silent --show-error https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz -o "$tool/grype.tar.gz"
           echo "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538  $tool/grype.tar.gz" | sha256sum -c -
@@ -46,7 +47,12 @@ jobs:
           for component in web parser postgres search; do
             name="loreferry-$component"
             if [[ "$component" == web ]]; then name=loreferry; fi
-            "$tool/grype" "docker:ghcr.io/$owner/$name:$tag" -o json > "$tool/$component.json"
+            image="ghcr.io/$owner/$name:$tag"
+            approved="$(jq -er --arg component "$component" '.imageDigests[$component] | select(test("^sha256:[a-f0-9]{64}$"))' "$receipt")"
+            docker image save --platform linux/amd64 -o "$tool/image.tar" "$image"
+            python3 scripts/release/review-image.py "$tool/image.tar" --expect "$approved"
+            rm "$tool/image.tar"
+            "$tool/grype" "docker:$image" -o json > "$tool/$component.json"
             python3 scripts/release/check-image-findings.py "$component" "$matrix" "$tool/$component.json"
           done
       - name: Publish approved tag

@@ -8,9 +8,36 @@ const origin = process.env.LOREFERRY_PUBLIC_URL;
 const output = process.env.REAL_RAG_REPORT;
 if (!origin || new URL(origin).hostname !== '127.0.0.1' || !output || !process.env.REAL_RAG_PRIVATE_DIR)
   throw new Error('Supply a loopback URL, an output filename and a disposable private directory.');
-const mini = 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2';
-const qwen = process.env.TEST_CHAT_MODEL || 'Qwen/Qwen2.5-0.5B-Instruct';
-const report = { models: [mini, qwen], documents: [], queries: [], mcp: {} };
+const providerFile = process.env.REAL_RAG_PROVIDER_FILE;
+const localConfig = {
+  baseUrl: process.env.REAL_RAG_LOCAL_MODEL_URL || 'http://real-model:8080/v1',
+  apiKey: randomBytes(32).toString('hex'),
+  embeddingModel: 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2',
+  embeddingDimensions: 384,
+  chatModel: process.env.TEST_CHAT_MODEL || 'Qwen/Qwen2.5-0.5B-Instruct',
+};
+function readProvider(file, modelField) {
+  const stat = fs.statSync(file);
+  if (!stat.isFile() || (stat.mode & 0o077) !== 0) throw new Error('Commercial model credentials must be in a private file.');
+  const settings = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const endpoint = new URL(settings.baseUrl);
+  if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash ||
+      ![settings.apiKey, settings[modelField]].every(value => typeof value === 'string' && value.trim()) ||
+      (settings.embeddingDimensions !== undefined &&
+        (!Number.isInteger(settings.embeddingDimensions) || settings.embeddingDimensions < 1))) {
+    throw new Error('Supply an authorized OpenAI-compatible HTTPS endpoint, API key, and model ID.');
+  }
+  return settings;
+}
+const modelConfig = providerFile ? readProvider(providerFile, 'chatModel') : localConfig;
+const embeddingFile = process.env.REAL_RAG_EMBEDDING_PROVIDER_FILE;
+const embeddingConfig = embeddingFile ? readProvider(embeddingFile, 'embeddingModel')
+  : modelConfig.embeddingModel ? modelConfig : localConfig;
+const separateEmbedding = embeddingConfig !== modelConfig;
+const mini = embeddingConfig.embeddingModel;
+const qwen = modelConfig.chatModel;
+const report = { execution: providerFile ? 'commercial-api' : 'local-cpu', models: [mini, qwen],
+  embeddingExecution: embeddingConfig === localConfig ? 'local-cpu' : 'commercial-api', documents: [], queries: [], mcp: {} };
 const save = () => fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
 let lastResponse = null;
 const privateFile = process.env.REAL_RAG_PRIVATE_DIR + '/session.json';
@@ -42,15 +69,19 @@ const ident = {name:'Release acceptance', email:'release-'+randomBytes(8).toStri
 try {
   await api('/auth/register','POST',ident);
   await api('/auth/login','POST',{email:ident.email,password:ident.password});
-  const provider = await api('/providers','POST',{kind:'openai',name:'Local CPU evaluation',
-    baseUrl:'http://real-model:8080/v1',apiKey:randomBytes(32).toString('hex'),
-    models:[{id:mini,kind:'embedding',dimensions:384},{id:qwen,kind:'chat'}]});
-  await api('/settings','PUT',{chatModel:{providerId:provider.id,modelId:qwen},embeddingModel:{providerId:provider.id,modelId:mini}});
-  for (const [kind,modelId] of [['embedding',mini],['chat',qwen]]) {
-    const t=await timed(()=>api('/providers/'+provider.id+'/test','POST',{kind,modelId}));
+  const embedding = { id: mini, kind: 'embedding', dimensions: embeddingConfig.embeddingDimensions };
+  const chat = await api('/providers','POST',{kind:'openai',name:'Release model evaluation',
+    baseUrl:modelConfig.baseUrl,apiKey:modelConfig.apiKey,
+    models: separateEmbedding ? [{id:qwen,kind:'chat'}] : [embedding,{id:qwen,kind:'chat'}]});
+  const embeddings = separateEmbedding ? await api('/providers','POST',{kind:'openai',name:'Matched embedding evaluation',
+    baseUrl:embeddingConfig.baseUrl,apiKey:embeddingConfig.apiKey,models:[embedding]}) : chat;
+  await api('/settings','PUT',{chatModel:{providerId:chat.id,modelId:qwen},embeddingModel:{providerId:embeddings.id,modelId:mini}});
+  for (const [kind,modelId,providerId] of [['embedding',mini,embeddings.id],['chat',qwen,chat.id]]) {
+    const t=await timed(()=>api('/providers/'+providerId+'/test','POST',{kind,modelId}));
     report[kind]={ok:t.value.ok,dimensions:t.value.dimensions,ms:t.ms};save();
+    if (!t.value.ok) throw new Error(kind + ' provider probe did not pass.');
   }
-  const kb=await timed(()=>api('/knowledge-bases','POST',{name:'Release evaluation',description:'Warehouse, expenses and air monitoring procedures.'}));
+  const kb=await timed(()=>api('/knowledge-bases','POST',{name:'Field operations handbook',description:'Warehouse, expenses and air monitoring procedures.'}));
   const id=kb.value.id, docs='/knowledge-bases/'+id+'/documents';
   fs.writeFileSync(privateFile,JSON.stringify({cookie,id}),{mode:0o600});
   report.createMs=kb.ms;
@@ -94,6 +125,19 @@ try {
     report.queries.push({test,query,expected,ms:t.ms,mode:t.value.retrievalMode,degraded:t.value.degraded,
       status:t.value.evidenceStatus,candidateCount:t.value.candidateCount,elapsedMs:t.value.elapsedMs,
       timings:t.value.timings,transport:lastResponse,hits});
+    save();
+  }
+  const table = (await api(docs)).find(item => item.filename === 'limits-table.pdf' && item.status === 'ready');
+  if (table) {
+    const question = queries.find(([label]) => label === 'table')[1];
+    try {
+      const restricted = await timed(() => api('/search','POST',{query:question,knowledgeBaseIds:[id],documentIds:[table.id],topK:6}));
+      report.explicitDocument = { source: table.filename, ms: restricted.ms, status: restricted.value.evidenceStatus,
+        candidateCategories: restricted.value.routing?.candidateCategories, timings: restricted.value.timings,
+        hits: restricted.value.results.map(item => ({ source:item.filename,page:item.pageStart })) };
+    } catch (error) {
+      report.explicitDocument = { source: table.filename, error:error.message };
+    }
     save();
   }
   const token=(await api('/tokens','POST',{name:'Protocol acceptance',scope:{knowledgeBaseIds:[id]}})).token;

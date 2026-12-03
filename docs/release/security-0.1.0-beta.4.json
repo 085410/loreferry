@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0-beta.4",
+  "platform": "linux/amd64",
+  "source": "approved",
+  "publication": "withheld",
+  "advisoryBaseline": "image-advisories-0.1.0-beta.3.tsv",
+  "imageDigests": {
+    "web": "sha256:55976fd5209c2c37d0e5bc63dbadf1f89166be04279e1309251f3877e8d11208",
+    "parser": "sha256:d9124189bfdc4d96db62e684ac593839691f1f53524a8ba7158b38d5bb46a84f",
+    "postgres": "sha256:9cbf2d607a1745ed94d6522674be61a3726f1c5f13d5c31a4efc71d679313453",
+    "search": "sha256:7edf91c068ab4c18bb8c4937799960b9cec4e789c75e9b4a6ebf52971b3fed10"
+  },
+  "publicImageBlockers": [
+    "Exact source and packaging patches for the remaining two GNU runtime libraries bundled by the SciPy OpenBLAS wheel are pending.",
+    "The digest-bound corresponding source and notices for applicable Debian, Alpine and statically linked wheel components, including PDFium, remain incomplete.",
+    "The binary verifier still requires explicit reconciliation of 49 existing scanner records across nine advisories. The release review records default deployment reachability and isolation."
+  ],
+  "sourceValidation": "docs/release/p9-final-validation.md",
+  "binaryReview": "docs/release/p9-final-distribution.md",
+  "imageReceipts": "docs/release/p9-final-image-receipts.json"
+}

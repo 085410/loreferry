@@ -1,5 +1,7 @@
 # Connect an MCP client
 
+[P9 client acceptance](p9-mcp-validation.md) records the latest actual client checks.
+
 Beta.3 adds an optional `evidenceStatus` field to search replies. A successfully processed request can return an empty `results` array and `insufficient` when the candidates do not support the question. `unverified` indicates that relevance could not be checked. Existing tool names and input schemas are unchanged. [Beta.3 protocol checks](beta.3-validation.md)
 
 Create a token in **MCP access**, select the library and copy the one-time secret into the client's secret storage. Each client can have its own token. The extended scope editor also supports categories and documents. The endpoint is the configured public origin plus `/mcp`. Use stateless Streamable HTTP and a Bearer header. A remote client needs a route to the deployment. A loopback URL works only on the server host.

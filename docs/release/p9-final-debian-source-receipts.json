@@ -1,0 +1,430 @@
+[
+  {
+    "name": "apt",
+    "version": "3.0.4",
+    "release": "trixie-security",
+    "state": "verified",
+    "files": [
+      {
+        "name": "apt_3.0.4.dsc",
+        "sha256": "efc029dbfb0e264dfb38a8bf34398a8d3709cd35a463c270153b59e2e4ffb404",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/a/apt/apt_3.0.4.dsc"
+      },
+      {
+        "name": "apt_3.0.4.tar.xz",
+        "sha256": "e853aec49afbe520ebcd4dbcbc98e1c55262c6bf1c119cf43e6aec69752443c6",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/a/apt/apt_3.0.4.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "bash",
+    "version": "5.2.37-2",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "bash_5.2.37-2.dsc",
+        "sha256": "7e5f6d5a26093e812f8841d5cf3245054102e86986017d8edd859417b03707f9",
+        "url": "https://deb.debian.org/debian/pool/main/b/bash/bash_5.2.37-2.dsc"
+      },
+      {
+        "name": "bash_5.2.37.orig.tar.xz",
+        "sha256": "370704c9c859f4060b7df19055e43bb9b5fa09d887699cf6ba87885c5485d36a",
+        "url": "https://deb.debian.org/debian/pool/main/b/bash/bash_5.2.37.orig.tar.xz"
+      },
+      {
+        "name": "bash_5.2.37-2.debian.tar.xz",
+        "sha256": "42e03ef523258b61fa765b8c9719d7bf461f2a274260d07fbe45ca7e4627923a",
+        "url": "https://deb.debian.org/debian/pool/main/b/bash/bash_5.2.37-2.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "coreutils",
+    "version": "9.7-3",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "coreutils_9.7-3.dsc",
+        "sha256": "c3a207e3aaad165765c7a6fab89045f5fd20035fea6830b9f9ebbb92ebfbff89",
+        "url": "https://deb.debian.org/debian/pool/main/c/coreutils/coreutils_9.7-3.dsc"
+      },
+      {
+        "name": "coreutils_9.7.orig.tar.xz",
+        "sha256": "e8bb26ad0293f9b5a1fc43fb42ba970e312c66ce92c1b0b16713d7500db251bf",
+        "url": "https://deb.debian.org/debian/pool/main/c/coreutils/coreutils_9.7.orig.tar.xz"
+      },
+      {
+        "name": "coreutils_9.7.orig.tar.xz.asc",
+        "sha256": "5070e9428bd372a7fa1f66b395b81092bb40c98f9f56a2e2bc55c47fd387e901",
+        "url": "https://deb.debian.org/debian/pool/main/c/coreutils/coreutils_9.7.orig.tar.xz.asc"
+      },
+      {
+        "name": "coreutils_9.7-3.debian.tar.xz",
+        "sha256": "483f77876a080577f63da1d004cc1cf17d16df65d6925aefdd3294c6101eccfb",
+        "url": "https://deb.debian.org/debian/pool/main/c/coreutils/coreutils_9.7-3.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "diffutils",
+    "version": "1:3.10-4",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "diffutils_3.10-4.dsc",
+        "sha256": "087b414ddfc92161a30186926bc4b4ac02c7cba589b0323561cacd54c8b48392",
+        "url": "https://deb.debian.org/debian/pool/main/d/diffutils/diffutils_3.10-4.dsc"
+      },
+      {
+        "name": "diffutils_3.10.orig.tar.xz",
+        "sha256": "90e5e93cc724e4ebe12ede80df1634063c7a855692685919bfe60b556c9bd09e",
+        "url": "https://deb.debian.org/debian/pool/main/d/diffutils/diffutils_3.10.orig.tar.xz"
+      },
+      {
+        "name": "diffutils_3.10.orig.tar.xz.asc",
+        "sha256": "a94faf8f1baa04ff220f7b2ccb137c16337284e023ebc4a1d5df475c08d810f7",
+        "url": "https://deb.debian.org/debian/pool/main/d/diffutils/diffutils_3.10.orig.tar.xz.asc"
+      },
+      {
+        "name": "diffutils_3.10-4.debian.tar.xz",
+        "sha256": "8588b6ffb897ccff46c583e58ef50500b2511eee41949b21e8afa5439712c2c7",
+        "url": "https://deb.debian.org/debian/pool/main/d/diffutils/diffutils_3.10-4.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "dpkg",
+    "version": "1.22.22",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "dpkg_1.22.22.dsc",
+        "sha256": "fc481d9b87cd4416cd55673cc1fa716b57480a6b23253ac0d87c1abbfad4c964",
+        "url": "https://deb.debian.org/debian/pool/main/d/dpkg/dpkg_1.22.22.dsc"
+      },
+      {
+        "name": "dpkg_1.22.22.tar.xz",
+        "sha256": "d5ea9f132deec8030b50ab2a02ade2b49f0c7a195805a302c8301156fe833a57",
+        "url": "https://deb.debian.org/debian/pool/main/d/dpkg/dpkg_1.22.22.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "findutils",
+    "version": "4.10.0-3",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "findutils_4.10.0-3.dsc",
+        "sha256": "fa6b67056d9e5b4d8edbfc8ab95ac15ac769b140284426973f6a1ef07a4594ec",
+        "url": "https://deb.debian.org/debian/pool/main/f/findutils/findutils_4.10.0-3.dsc"
+      },
+      {
+        "name": "findutils_4.10.0.orig.tar.xz",
+        "sha256": "1387e0b67ff247d2abde998f90dfbf70c1491391a59ddfecb8ae698789f0a4f5",
+        "url": "https://deb.debian.org/debian/pool/main/f/findutils/findutils_4.10.0.orig.tar.xz"
+      },
+      {
+        "name": "findutils_4.10.0.orig.tar.xz.asc",
+        "sha256": "7f53670eea6bd114e014571221eb652855c1129a3ed99f2a9257c2a313cc216f",
+        "url": "https://deb.debian.org/debian/pool/main/f/findutils/findutils_4.10.0.orig.tar.xz.asc"
+      },
+      {
+        "name": "findutils_4.10.0-3.debian.tar.xz",
+        "sha256": "7d19668508523a6fcfb7731f5646305a8b1a00a3105ee3f0a5f167adf93a8a46",
+        "url": "https://deb.debian.org/debian/pool/main/f/findutils/findutils_4.10.0-3.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "gcc-14",
+    "version": "14.2.0-19",
+    "release": "trixie-security",
+    "state": "verified",
+    "files": [
+      {
+        "name": "gcc-14_14.2.0-19.dsc",
+        "sha256": "7db1e202cce66617e9134a662c877a3a773de5b612fd52179815877e0ecfb847",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gcc-14/gcc-14_14.2.0-19.dsc"
+      },
+      {
+        "name": "gcc-14_14.2.0.orig.tar.gz",
+        "sha256": "e162a5ef3f0077ecae598c6556908d2ab80841532df3398072a96a6df6e6aa29",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gcc-14/gcc-14_14.2.0.orig.tar.gz"
+      },
+      {
+        "name": "gcc-14_14.2.0-19.debian.tar.xz",
+        "sha256": "31cbab4bafa48aa1c540497bd8098cbcf98e673778f927651ed944709f687781",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gcc-14/gcc-14_14.2.0-19.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "glibc",
+    "version": "2.41-12+deb13u5",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "glibc_2.41-12+deb13u5.dsc",
+        "sha256": "eba607a62d96947f8b7dbef8606d2e0c87f115393105bcf0f5bc1cee882a1e63",
+        "url": "https://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41-12%2Bdeb13u5.dsc"
+      },
+      {
+        "name": "glibc_2.41.orig.tar.xz",
+        "sha256": "f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998",
+        "url": "https://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41.orig.tar.xz"
+      },
+      {
+        "name": "glibc_2.41-12+deb13u5.debian.tar.xz",
+        "sha256": "9f2cc9eaafec40954c7120e593376d6c964f531d596005529409dbaffdba16a6",
+        "url": "https://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41-12%2Bdeb13u5.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "grep",
+    "version": "3.11-4",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "grep_3.11-4.dsc",
+        "sha256": "dd6f8eb933bc05446e483f7792c8bf0a1aba9d498e65c6ccafe64e9bf27ac054",
+        "url": "https://deb.debian.org/debian/pool/main/g/grep/grep_3.11-4.dsc"
+      },
+      {
+        "name": "grep_3.11.orig.tar.xz",
+        "sha256": "1db2aedde89d0dea42b16d9528f894c8d15dae4e190b59aecc78f5a951276eab",
+        "url": "https://deb.debian.org/debian/pool/main/g/grep/grep_3.11.orig.tar.xz"
+      },
+      {
+        "name": "grep_3.11.orig.tar.xz.asc",
+        "sha256": "89ec23ffd59b68822732dc8204fc89883c3af30a90ae390feb94346d9d09a589",
+        "url": "https://deb.debian.org/debian/pool/main/g/grep/grep_3.11.orig.tar.xz.asc"
+      },
+      {
+        "name": "grep_3.11-4.debian.tar.xz",
+        "sha256": "f10394b7589c58ca7de4b580692b1b59431f898cb2068e86222c174e093fdf49",
+        "url": "https://deb.debian.org/debian/pool/main/g/grep/grep_3.11-4.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "gzip",
+    "version": "1.13-1+deb13u1",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "gzip_1.13-1+deb13u1.dsc",
+        "sha256": "0c25763da4f7242fbe7e9185b69bcb3f986011b04446b66a84c52bbdf731d308",
+        "url": "https://deb.debian.org/debian/pool/main/g/gzip/gzip_1.13-1%2Bdeb13u1.dsc"
+      },
+      {
+        "name": "gzip_1.13.orig.tar.xz",
+        "sha256": "7454eb6935db17c6655576c2e1b0fabefd38b4d0936e0f87f48cd062ce91a057",
+        "url": "https://deb.debian.org/debian/pool/main/g/gzip/gzip_1.13.orig.tar.xz"
+      },
+      {
+        "name": "gzip_1.13-1+deb13u1.debian.tar.xz",
+        "sha256": "ffc69d13290009f42dbb4d10a34839350eff3fdaf4be1fda03d10b238ba2f77d",
+        "url": "https://deb.debian.org/debian/pool/main/g/gzip/gzip_1.13-1%2Bdeb13u1.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "libxml2",
+    "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3.dsc",
+        "sha256": "04b1da890535b11e3db231f39114ee09e643badceff79441d749d0ca78efaaa5",
+        "url": "https://deb.debian.org/debian/pool/main/libx/libxml2/libxml2_2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3.dsc"
+      },
+      {
+        "name": "libxml2_2.12.7+dfsg+really2.9.14.orig.tar.xz",
+        "sha256": "4fe913dec8b1ab89d13b489b419a8203176ea39e931eaa0d25b17eafb9c279e9",
+        "url": "https://deb.debian.org/debian/pool/main/libx/libxml2/libxml2_2.12.7%2Bdfsg%2Breally2.9.14.orig.tar.xz"
+      },
+      {
+        "name": "libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3.debian.tar.xz",
+        "sha256": "3b6d265f482d6a8fbe3c056d2006fb3b563b4a838f7258b388ac5f0b29206921",
+        "url": "https://deb.debian.org/debian/pool/main/libx/libxml2/libxml2_2.12.7%2Bdfsg%2Breally2.9.14-2.1%2Bdeb13u3.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "ncurses",
+    "version": "6.5+20250216-2",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "ncurses_6.5+20250216-2.dsc",
+        "sha256": "00539cc2bc6bb84be1b8a8a5decf606682e14b6f39b76b9aa090e65d2c2d4580",
+        "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5%2B20250216-2.dsc"
+      },
+      {
+        "name": "ncurses_6.5+20250216.orig.tar.gz",
+        "sha256": "b37baafa436e7133bb12a185cb8f60e1599b1947e9f0181c76f3190acf28b6eb",
+        "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5%2B20250216.orig.tar.gz"
+      },
+      {
+        "name": "ncurses_6.5+20250216.orig.tar.gz.asc",
+        "sha256": "64f4d17923322176c44079f18f170e2164a59d551d7e4e9c1a6e4eebedc5dd6f",
+        "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5%2B20250216.orig.tar.gz.asc"
+      },
+      {
+        "name": "ncurses_6.5+20250216-2.debian.tar.xz",
+        "sha256": "546930a8992ae3325d8c38378f290265d969cf6333cfae9648ac6d69e1e8a8a6",
+        "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5%2B20250216-2.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "sed",
+    "version": "4.9-2+deb13u1",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "sed_4.9-2+deb13u1.dsc",
+        "sha256": "9fcc5dffe5e712b4631757c057228ae57919aec1cca1c91a80e76719167f443b",
+        "url": "https://deb.debian.org/debian/pool/main/s/sed/sed_4.9-2%2Bdeb13u1.dsc"
+      },
+      {
+        "name": "sed_4.9.orig.tar.xz",
+        "sha256": "6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181",
+        "url": "https://deb.debian.org/debian/pool/main/s/sed/sed_4.9.orig.tar.xz"
+      },
+      {
+        "name": "sed_4.9-2+deb13u1.debian.tar.xz",
+        "sha256": "9c9aacda91e02802f33fb6a1a6e86f80be1bc67b92a4dae009e78f77e26e130a",
+        "url": "https://deb.debian.org/debian/pool/main/s/sed/sed_4.9-2%2Bdeb13u1.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "shadow",
+    "version": "1:4.17.4-2+deb13u1",
+    "release": "trixie-security",
+    "state": "verified",
+    "files": [
+      {
+        "name": "shadow_4.17.4-2+deb13u1.dsc",
+        "sha256": "6d5eea95be34edcbeb34369bee37d4961ec325c486efaf4d5a7463ee66e7626a",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.4-2%2Bdeb13u1.dsc"
+      },
+      {
+        "name": "shadow_4.17.4.orig.tar.xz",
+        "sha256": "554801054694ff7d8a7abdf0d6ece34e2f16e111673cc01b8c9ee1278451181e",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.4.orig.tar.xz"
+      },
+      {
+        "name": "shadow_4.17.4.orig.tar.xz.asc",
+        "sha256": "82437d2b54790b3a6734c526b757e693cd0c734ec6afd69f9a9cf0eb1dad8dc4",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.4.orig.tar.xz.asc"
+      },
+      {
+        "name": "shadow_4.17.4-2+deb13u1.debian.tar.xz",
+        "sha256": "765f5e4b0fff4f0aaf9dec140d620330ece7db5e2b0a595b8a7a5066ce738bd1",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.4-2%2Bdeb13u1.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "tar",
+    "version": "1.35+dfsg-3.1",
+    "release": "trixie",
+    "state": "verified",
+    "files": [
+      {
+        "name": "tar_1.35+dfsg-3.1.dsc",
+        "sha256": "5bb58d4966d94c99a9f1b182676089ecc05058d62fdb927f5c07539d9cda4077",
+        "url": "https://deb.debian.org/debian/pool/main/t/tar/tar_1.35%2Bdfsg-3.1.dsc"
+      },
+      {
+        "name": "tar_1.35+dfsg.orig.tar.xz",
+        "sha256": "9ae57e981c1e73c0eebc2b26c9b0c4497fe310ef1d516ea430efb5470b71f7a8",
+        "url": "https://deb.debian.org/debian/pool/main/t/tar/tar_1.35%2Bdfsg.orig.tar.xz"
+      },
+      {
+        "name": "tar_1.35+dfsg-3.1.debian.tar.xz",
+        "sha256": "0d0278034b82ed84dce04a461879b6e1871e4cb416a0ff04d3d35ff05fc30a53",
+        "url": "https://deb.debian.org/debian/pool/main/t/tar/tar_1.35%2Bdfsg-3.1.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "util-linux",
+    "version": "2.41.5-0+deb13u1",
+    "release": "trixie-security",
+    "state": "verified",
+    "files": [
+      {
+        "name": "util-linux_2.41.5-0+deb13u1.dsc",
+        "sha256": "43e9b2cbebd10fdc598c4ad10217c8202c28de53af6eafc892c8e9b5cbf3a3a5",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux_2.41.5-0%2Bdeb13u1.dsc"
+      },
+      {
+        "name": "util-linux_2.41.5.orig.tar.xz",
+        "sha256": "f586e35d320ff537aab3ffeca37e9ecd482ccbe013590db4429a414d8aa6a728",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux_2.41.5.orig.tar.xz"
+      },
+      {
+        "name": "util-linux_2.41.5-0+deb13u1.debian.tar.xz",
+        "sha256": "5b327ccd22f0f4ed28a389870aa51d04ecedb8693e52a1d122850f2b3188cbf6",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux_2.41.5-0%2Bdeb13u1.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "zlib",
+    "version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "release": "trixie-security",
+    "state": "verified",
+    "files": [
+      {
+        "name": "zlib_1.3.dfsg+really1.3.1-1+deb13u1.dsc",
+        "sha256": "7954224611bd043d62c094abf81cefcf9d97276479fc495767fcbc92cc6552f2",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/z/zlib/zlib_1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1.dsc"
+      },
+      {
+        "name": "zlib_1.3.dfsg+really1.3.1.orig.tar.gz",
+        "sha256": "60dd315c07f616887caa029408308a018ace66e3d142726a97db164b3b8f69fb",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/z/zlib/zlib_1.3.dfsg%2Breally1.3.1.orig.tar.gz"
+      },
+      {
+        "name": "zlib_1.3.dfsg+really1.3.1-1+deb13u1.debian.tar.xz",
+        "sha256": "4e99de80447700cf16ecf8ed3e77fabb39f085a5fffc66713466ccf07397cc04",
+        "url": "https://deb.debian.org/debian-security/pool/updates/main/z/zlib/zlib_1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1.debian.tar.xz"
+      }
+    ],
+    "errors": []
+  }
+]

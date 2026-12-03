@@ -9,29 +9,25 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.3" src="https://img.shields.io/badge/beta-0.1.0--beta.3-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.4" src="https://img.shields.io/badge/beta-0.1.0--beta.4-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![真实工作台首页](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-**Beta.3 源码安装。** 本版本在本机构建镜像。GHCR 发布仍需完成对应源码和许可声明的归档。 [Beta.3 发布说明](docs/zh-CN/beta.3.md)
+**Beta.4 从源码安装。** Docker 在本机构建镜像。公开 GHCR 镜像和预构建安装方式仍待二进制分发审查完成。[发布说明](docs/zh-CN/beta.4.md)
 
-## 快速启动
+## 快速开始
 
-在 Linux x86-64 上安装 Docker Engine 和 Compose v2 后，执行以下命令。Docker Compose 从公开来源构建四个镜像并拉取 MongoDB。模型准备脚本逐个校验 OCR 文件。
+在装有 Docker Engine 和 Compose 的 Linux x86-64 环境执行。源码安装器构建四个镜像，拉取 MongoDB，并校验固定版本的 OCR 模型文件。
 
 ```sh
-git clone --branch v0.1.0-beta.3 https://github.com/085410/loreferry.git
+git clone --branch v0.1.0-beta.4 https://github.com/085410/loreferry.git
 cd loreferry
-./scripts/init-env.sh
-./scripts/build-images.sh
-./scripts/prepare-models.sh
-./scripts/start.sh
-docker compose ps
+./scripts/install.sh --build
 ```
 
-打开 **http://127.0.0.1:4280**。创建账号 → 配置并测试对话及向量模型 → 创建知识库 → 上传文件 → 检索 → 核对原文。查看日志使用 `docker compose logs --tail 100 web parser`，停止服务使用 `docker compose stop`。
+打开 **http://127.0.0.1:4280**。注册后配置聊天和嵌入模型，创建知识库并上传文件。检索结果可打开原文证据。日志、端口、升级和备份见 [Docker 部署指南](docs/zh-CN/deployment.md)。
 
 ## 为什么选择 LoreFerry？
 
@@ -108,7 +104,7 @@ PDF.js 评估整份文档的页面质量。简单原生 PDF 走文本快速路�
 
 ## MCP 接入
 
-通过三个限域工具共享知识。SDK 与 Codex CLI 实测检索及证据读取成功；Cherry Studio 已实测连接和工具发现。Claude Code、WorkBuddy 待验证。
+通过原生 MCP 工具提供按范围授权的检索。Codex CLI 已完成连接、发现、检索和原文读取。Claude Code 和 Cherry Studio 部分通过，WorkBuddy 待人工环境验证。[客户端兼容性](docs/zh-CN/p9-mcp-validation.md)
 
 ![MCP 接入](docs/assets/architecture/mcp-architecture.svg)
 
@@ -116,11 +112,11 @@ PDF.js 评估整份文档的页面质量。简单原生 PDF 走文本快速路�
 
 ## 模型服务与隐私
 
-自带模型服务地址、API Key 和模型名称。适配器覆盖 OpenAI 兼容协议、通义千问、智谱及 Ollama。用户自行承担模型费用。配置外部模型时，查询、文档片段或命中证据可能离开本机。本轮未连接商业端点。 [模型配置](docs/zh-CN/model-configuration.md) · [真实截图](docs/assets/screenshots/10-model-settings.png)
+自带模型服务地址、API Key 和模型名称。适配器覆盖 OpenAI 兼容协议、通义千问、智谱及 Ollama。用户自行承担模型费用。配置外部模型时，查询、文档片段或命中证据可能离开本机。[模型配置](docs/zh-CN/model-configuration.md) · [真实截图](docs/assets/screenshots/10-model-settings.png)
 
 ## 单机实测
 
-Ubuntu 24.04.5、i9-13980HX、约 62.5 GiB 内存。Beta.2 单次冷安装用时 563 秒。Beta.3 用本地 CPU 模型测量了 13 次检索，端到端中位数为 16.60 秒，4 个无答案问题均返回空证据。 [Beta.3 实测](docs/zh-CN/beta.3-validation.md)
+验收报告按版本记录实际运行的镜像、测试机器、测试样本以及检索和安装耗时。[Beta.4 验收](docs/release/p9-final-validation.md)
 
 ## 文档与社区
 
@@ -128,6 +124,7 @@ Ubuntu 24.04.5、i9-13980HX、约 62.5 GiB 内存。Beta.2 单次冷安装用时
 - [环境变量](docs/zh-CN/configuration.md)
 - [备份与恢复](docs/zh-CN/backup-restore.md)
 - [连接 MCP 客户端](docs/zh-CN/mcp-integration.md)
+- [真实模型截图、宣传文案与视频分镜](docs/zh-CN/product-demo.md)
 - [故障排查](docs/zh-CN/troubleshooting.md)
 - [候选版本说明](docs/zh-CN/release-notes.md)
 - [本地交付与验收报告](docs/zh-CN/delivery.md)

@@ -4,7 +4,7 @@
 
 **Less configuration. More knowledge.** LoreFerry Community Edition is a self-hosted knowledge base for teams and researchers. Create a library, upload your documents and search using everyday language. Inspect the original passage or PDF page, including text extracted from supported scans and tables. A scoped, read-only MCP token gives an AI client access to selected documents. Use your own compatible model provider.
 
-Browse the [public source and releases](https://github.com/085410/loreferry) or follow the [Docker deployment guide](deployment.md). The released Beta.3 uses a local Docker build. Cite examples as synthetic. Use the [MCP test matrix](p9-mcp-validation.md) for any client-specific claim.
+Browse the [public source and releases](https://github.com/085410/loreferry) or follow the [Docker deployment guide](deployment.md). Beta.4 uses a local Docker build from the tagged source. [Beta.4 setup](beta.4.md) Cite examples as synthetic. Use the [MCP test matrix](p9-mcp-validation.md) for any client-specific claim.
 
 ## Screenshot set
 

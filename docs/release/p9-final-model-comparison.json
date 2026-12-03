@@ -1,0 +1,1987 @@
+{
+  "fixture": "Field operations handbook (six synthetic files)",
+  "runs": {
+    "cpu-rag": {
+      "execution": "local-cpu",
+      "models": [
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "documents": [
+        {
+          "name": "cold-chain.txt",
+          "bytes": 126,
+          "receiptMs": 31,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 553
+        },
+        {
+          "name": "费用标准.md",
+          "bytes": 118,
+          "receiptMs": 17,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 534
+        },
+        {
+          "name": "transport.md",
+          "bytes": 141,
+          "receiptMs": 16,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 531
+        },
+        {
+          "name": "native.pdf",
+          "bytes": 782,
+          "receiptMs": 16,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1037
+        },
+        {
+          "name": "limits-table.pdf",
+          "bytes": 1313,
+          "receiptMs": 13,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 8668
+        },
+        {
+          "name": "scan.pdf",
+          "bytes": 36017,
+          "receiptMs": 21,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 22371
+        }
+      ],
+      "queries": [
+        {
+          "test": "synonym",
+          "query": "How cold should the sample bottles be kept?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 47468,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 47456,
+          "timings": {
+            "routingModelMs": 26024,
+            "embeddingMs": 20,
+            "vectorStoreMs": 7,
+            "fusionMs": 0,
+            "verificationMs": 21350,
+            "routingMs": 26038,
+            "lexicalMs": 40,
+            "semanticMs": 27,
+            "evidenceMs": 20
+          },
+          "transport": {
+            "toHeadersMs": 47467,
+            "bodyMs": 0,
+            "clientJsonMs": 0.09,
+            "bytes": 1486
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "cross-document",
+          "query": "How should we store and transport specimen vials?",
+          "expected": [
+            "cold-chain.txt",
+            "transport.md"
+          ],
+          "ms": 46857,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 46852,
+          "timings": {
+            "routingModelMs": 23928,
+            "embeddingMs": 77,
+            "vectorStoreMs": 9,
+            "fusionMs": 0,
+            "verificationMs": 22814,
+            "routingMs": 23935,
+            "lexicalMs": 14,
+            "semanticMs": 86,
+            "evidenceMs": 9
+          },
+          "transport": {
+            "toHeadersMs": 46856,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 2325
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03252247488101534,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            },
+            {
+              "source": "transport.md",
+              "score": 0.01639344262295082,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "Shipping\n\nDuring transit, pack specimen vials in an insulated carrier with chilled gel packs. Log the temperature at departure and arrival."
+            }
+          ]
+        },
+        {
+          "test": "zh",
+          "query": "差旅费最迟什么时候申请报销？",
+          "expected": [
+            "费用标准.md"
+          ],
+          "ms": 43404,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 43398,
+          "timings": {
+            "routingModelMs": 23263,
+            "embeddingMs": 24,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 20088,
+            "routingMs": 23268,
+            "lexicalMs": 7,
+            "semanticMs": 30,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 43404,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1494
+          },
+          "hits": [
+            {
+              "source": "费用标准.md",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "差旅报销\n\n员工出差结束后应在十五个工作日内提交报销申请，附上行程单和有效发票。"
+            }
+          ]
+        },
+        {
+          "test": "en-to-zh",
+          "query": "How long after a work trip do I have to claim reimbursement?",
+          "expected": [
+            "费用标准.md"
+          ],
+          "ms": 46673,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 46668,
+          "timings": {
+            "routingModelMs": 25080,
+            "embeddingMs": 29,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 21526,
+            "routingMs": 25088,
+            "lexicalMs": 14,
+            "semanticMs": 35,
+            "evidenceMs": 8
+          },
+          "transport": {
+            "toHeadersMs": 46673,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1503
+          },
+          "hits": [
+            {
+              "source": "费用标准.md",
+              "score": 0.01639344262295082,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "差旅报销\n\n员工出差结束后应在十五个工作日内提交报销申请，附上行程单和有效发票。"
+            }
+          ]
+        },
+        {
+          "test": "zh-to-en",
+          "query": "样品瓶需要冷藏在多少度？",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 44651,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 44646,
+          "timings": {
+            "routingModelMs": 23473,
+            "embeddingMs": 21,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 21135,
+            "routingMs": 23476,
+            "lexicalMs": 4,
+            "semanticMs": 26,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 44651,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1467
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.01639344262295082,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "table",
+          "query": "What are the PM2.5 daily and annual average values?",
+          "expected": [
+            "limits-table.pdf",
+            "scan.pdf"
+          ],
+          "ms": 56060,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 56053,
+          "timings": {
+            "routingModelMs": 31355,
+            "embeddingMs": 80,
+            "vectorStoreMs": 7,
+            "fusionMs": 20,
+            "verificationMs": 24570,
+            "routingMs": 31359,
+            "lexicalMs": 9,
+            "semanticMs": 87,
+            "evidenceMs": 29
+          },
+          "transport": {
+            "toHeadersMs": 56059,
+            "bodyMs": 0,
+            "clientJsonMs": 0.08,
+            "bytes": 1515
+          },
+          "hits": [
+            {
+              "source": "limits-table.pdf",
+              "score": 0.03252247488101534,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "TABLE",
+              "page": 1,
+              "text": "Pollutant | Daily average | Annual average\nPM2.5 | 75 | 35\nSO2 | 150 | 60"
+            }
+          ]
+        },
+        {
+          "test": "no-evidence",
+          "query": "Which planet has the largest moon in the solar system?",
+          "expected": [],
+          "ms": 44758,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 44750,
+          "timings": {
+            "routingModelMs": 25661,
+            "embeddingMs": 31,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 19038,
+            "routingMs": 25665,
+            "lexicalMs": 7,
+            "semanticMs": 36,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 44758,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 682
+          },
+          "hits": []
+        },
+        {
+          "test": "missing-fact",
+          "query": "What is the purchase price of the refrigerator used to store specimen vials?",
+          "expected": [],
+          "ms": 47341,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 47333,
+          "timings": {
+            "routingModelMs": 27861,
+            "embeddingMs": 25,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 19413,
+            "routingMs": 27865,
+            "lexicalMs": 46,
+            "semanticMs": 30,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 47341,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 705
+          },
+          "hits": []
+        },
+        {
+          "test": "similar-no-answer",
+          "query": "Which temperature sensor model is installed in the insulated shipping carrier?",
+          "expected": [],
+          "ms": 42533,
+          "resumed": true,
+          "status": "insufficient",
+          "mode": "hybrid",
+          "degraded": false,
+          "candidateCount": 6,
+          "elapsedMs": 42467,
+          "timings": {
+            "routingModelMs": 24313,
+            "embeddingMs": 18,
+            "vectorStoreMs": 8,
+            "fusionMs": 0,
+            "verificationMs": 18078,
+            "routingMs": 24329,
+            "lexicalMs": 18,
+            "semanticMs": 27,
+            "evidenceMs": 20
+          },
+          "hits": []
+        },
+        {
+          "test": "chinese-no-answer",
+          "query": "差旅报销需要哪家银行提供的信用证明？",
+          "expected": [],
+          "ms": 40162,
+          "resumed": true,
+          "status": "insufficient",
+          "mode": "hybrid",
+          "degraded": false,
+          "candidateCount": 6,
+          "elapsedMs": 40146,
+          "timings": {
+            "routingModelMs": 24421,
+            "embeddingMs": 29,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 15677,
+            "routingMs": 24426,
+            "lexicalMs": 6,
+            "semanticMs": 34,
+            "evidenceMs": 4
+          },
+          "hits": []
+        },
+        {
+          "test": "scan",
+          "query": "How frequently are air samples collected?",
+          "expected": [
+            "native.pdf",
+            "scan.pdf"
+          ],
+          "ms": 42436,
+          "resumed": true,
+          "status": "supported",
+          "mode": "hybrid",
+          "degraded": false,
+          "candidateCount": 6,
+          "elapsedMs": 42405,
+          "timings": {
+            "routingModelMs": 19693,
+            "embeddingMs": 19,
+            "vectorStoreMs": 3,
+            "fusionMs": 0,
+            "verificationMs": 22672,
+            "routingMs": 19700,
+            "lexicalMs": 6,
+            "semanticMs": 22,
+            "evidenceMs": 4
+          },
+          "hits": [
+            {
+              "source": "scan.pdf",
+              "score": 0.03252247488101534,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "page": 1,
+              "text": "LoreFerry Air Monitoring\n\nTest fixture only. Unit: mg/m3.\n\nMonitoring frequency: once per quarter."
+            },
+            {
+              "source": "limits-table.pdf",
+              "score": 0.03252247488101534,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "page": 1,
+              "text": "1. Air emission limits\n\nTest fixture only. Unit: mg/m3.\n\nMonitoring frequency: once per quarter."
+            },
+            {
+              "source": "native.pdf",
+              "score": 0.015873015873015872,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "page": 1,
+              "text": "Air monitoring report.\nTest fixture only. Samples are collected once every quarter.\nThis document has a single text column and no tables."
+            }
+          ]
+        },
+        {
+          "test": "storage-threshold",
+          "query": "What is the highest allowed refrigerator temperature for the vials?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 26127,
+          "resumed": true,
+          "status": "supported",
+          "mode": "hybrid",
+          "degraded": false,
+          "candidateCount": 6,
+          "elapsedMs": 26112,
+          "timings": {
+            "routingModelMs": 17874,
+            "embeddingMs": 44,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 8178,
+            "routingMs": 17877,
+            "lexicalMs": 6,
+            "semanticMs": 48,
+            "evidenceMs": 4
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.01639344262295082,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "warm-repeat",
+          "query": "How cold should the sample bottles be kept?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 26956,
+          "resumed": true,
+          "status": "supported",
+          "mode": "hybrid",
+          "degraded": false,
+          "candidateCount": 6,
+          "elapsedMs": 26951,
+          "timings": {
+            "routingModelMs": 11989,
+            "embeddingMs": 20,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 14926,
+            "routingMs": 11992,
+            "lexicalMs": 6,
+            "semanticMs": 24,
+            "evidenceMs": 4
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        }
+      ],
+      "mcp": {
+        "protocol": "2025-03-26",
+        "tools": [
+          "search",
+          "list_sources",
+          "fetch_evidence"
+        ],
+        "searchError": false,
+        "evidence": {
+          "source": "limits-table.pdf",
+          "page": 1,
+          "read": true,
+          "sourceMatches": true
+        },
+        "badTokenStatus": 401,
+        "populatedOutsideScope": {
+          "document": "appendix.txt",
+          "ownerCanRetrieve": true,
+          "scopedSearchHits": 0,
+          "scopedEvidenceToolError": true
+        }
+      },
+      "embedding": {
+        "ok": true,
+        "dimensions": 384,
+        "ms": 91
+      },
+      "chat": {
+        "ok": true,
+        "ms": 1994
+      },
+      "createMs": 16,
+      "explicitDocument": {
+        "source": "limits-table.pdf",
+        "ms": 15937,
+        "status": "supported",
+        "candidateCategories": 0,
+        "timings": {
+          "routingModelMs": 11401,
+          "embeddingMs": 17,
+          "vectorStoreMs": 4,
+          "fusionMs": 0,
+          "verificationMs": 4499,
+          "routingMs": 11404,
+          "lexicalMs": 4,
+          "semanticMs": 22,
+          "evidenceMs": 3
+        },
+        "hits": [
+          {
+            "source": "limits-table.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    "deepseek-rag": {
+      "execution": "commercial-api",
+      "models": [
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "deepseek-flash"
+      ],
+      "embeddingExecution": "local-cpu",
+      "documents": [
+        {
+          "name": "cold-chain.txt",
+          "bytes": 126,
+          "receiptMs": 33,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1063
+        },
+        {
+          "name": "费用标准.md",
+          "bytes": 118,
+          "receiptMs": 20,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1554
+        },
+        {
+          "name": "transport.md",
+          "bytes": 141,
+          "receiptMs": 18,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 533
+        },
+        {
+          "name": "native.pdf",
+          "bytes": 782,
+          "receiptMs": 17,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1037
+        },
+        {
+          "name": "limits-table.pdf",
+          "bytes": 1313,
+          "receiptMs": 18,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 17316
+        },
+        {
+          "name": "scan.pdf",
+          "bytes": 36017,
+          "receiptMs": 30,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 20865
+        }
+      ],
+      "queries": [
+        {
+          "test": "synonym",
+          "query": "How cold should the sample bottles be kept?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 2980,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2975,
+          "timings": {
+            "routingModelMs": 1072,
+            "embeddingMs": 16,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 1862,
+            "routingMs": 1076,
+            "lexicalMs": 9,
+            "semanticMs": 22,
+            "evidenceMs": 7
+          },
+          "transport": {
+            "toHeadersMs": 2980,
+            "bodyMs": 0,
+            "clientJsonMs": 0.06,
+            "bytes": 1480
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "cross-document",
+          "query": "How should we store and transport specimen vials?",
+          "expected": [
+            "cold-chain.txt",
+            "transport.md"
+          ],
+          "ms": 1669,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 1663,
+          "timings": {
+            "routingModelMs": 929,
+            "embeddingMs": 18,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 697,
+            "routingMs": 933,
+            "lexicalMs": 5,
+            "semanticMs": 22,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 1669,
+            "bodyMs": 0,
+            "clientJsonMs": 0.04,
+            "bytes": 2317
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03252247488101534,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            },
+            {
+              "source": "transport.md",
+              "score": 0.01639344262295082,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "Shipping\n\nDuring transit, pack specimen vials in an insulated carrier with chilled gel packs. Log the temperature at departure and arrival."
+            }
+          ]
+        },
+        {
+          "test": "zh",
+          "query": "差旅费最迟什么时候申请报销？",
+          "expected": [
+            "费用标准.md"
+          ],
+          "ms": 2468,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2461,
+          "timings": {
+            "routingModelMs": 1394,
+            "embeddingMs": 17,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 1028,
+            "routingMs": 1399,
+            "lexicalMs": 7,
+            "semanticMs": 22,
+            "evidenceMs": 7
+          },
+          "transport": {
+            "toHeadersMs": 2468,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1490
+          },
+          "hits": [
+            {
+              "source": "费用标准.md",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "差旅报销\n\n员工出差结束后应在十五个工作日内提交报销申请，附上行程单和有效发票。"
+            }
+          ]
+        },
+        {
+          "test": "en-to-zh",
+          "query": "How long after a work trip do I have to claim reimbursement?",
+          "expected": [
+            "费用标准.md"
+          ],
+          "ms": 2314,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2308,
+          "timings": {
+            "routingModelMs": 1278,
+            "embeddingMs": 27,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 978,
+            "routingMs": 1284,
+            "lexicalMs": 4,
+            "semanticMs": 33,
+            "evidenceMs": 6
+          },
+          "transport": {
+            "toHeadersMs": 2314,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1507
+          },
+          "hits": [
+            {
+              "source": "费用标准.md",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "差旅报销\n\n员工出差结束后应在十五个工作日内提交报销申请，附上行程单和有效发票。"
+            }
+          ]
+        },
+        {
+          "test": "zh-to-en",
+          "query": "样品瓶需要冷藏在多少度？",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 2456,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2450,
+          "timings": {
+            "routingModelMs": 1366,
+            "embeddingMs": 18,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 1044,
+            "routingMs": 1371,
+            "lexicalMs": 5,
+            "semanticMs": 23,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2456,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1473
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "table",
+          "query": "What are the PM2.5 daily and annual average values?",
+          "expected": [
+            "limits-table.pdf",
+            "scan.pdf"
+          ],
+          "ms": 5696,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 5689,
+          "timings": {
+            "routingModelMs": 2343,
+            "embeddingMs": 24,
+            "vectorStoreMs": 5,
+            "fusionMs": 16,
+            "verificationMs": 3281,
+            "routingMs": 2347,
+            "lexicalMs": 4,
+            "semanticMs": 28,
+            "evidenceMs": 24
+          },
+          "transport": {
+            "toHeadersMs": 5696,
+            "bodyMs": 0,
+            "clientJsonMs": 0.05,
+            "bytes": 2588
+          },
+          "hits": [
+            {
+              "source": "scan.pdf",
+              "score": 0.03252247488101534,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "TABLE",
+              "page": 1,
+              "text": "【检索注解】表格摘录（仅包含选中行列，数值沿用原文）。\n【检索注解】请求覆盖：完整；1/1；不补推缺失值，未解析的表头不作推断。空单元格标记为检索占位说明。\n【检索注解】原表第2行；行标签：PM2.5\nPollutant = PM2.5\nAnnual average = 35"
+            },
+            {
+              "source": "limits-table.pdf",
+              "score": 0.03252247488101534,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "TABLE",
+              "page": 1,
+              "text": "Pollutant | Daily average | Annual average\nPM2.5 | 75 | 35\nSO2 | 150 | 60"
+            }
+          ]
+        },
+        {
+          "test": "no-evidence",
+          "query": "Which planet has the largest moon in the solar system?",
+          "expected": [],
+          "ms": 2876,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 2870,
+          "timings": {
+            "routingModelMs": 1742,
+            "embeddingMs": 26,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 1082,
+            "routingMs": 1746,
+            "lexicalMs": 8,
+            "semanticMs": 32,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2876,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 678
+          },
+          "hits": []
+        },
+        {
+          "test": "missing-fact",
+          "query": "What is the purchase price of the refrigerator used to store specimen vials?",
+          "expected": [],
+          "ms": 2420,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 2413,
+          "timings": {
+            "routingModelMs": 1265,
+            "embeddingMs": 23,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 1104,
+            "routingMs": 1270,
+            "lexicalMs": 5,
+            "semanticMs": 28,
+            "evidenceMs": 6
+          },
+          "transport": {
+            "toHeadersMs": 2419,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 700
+          },
+          "hits": []
+        },
+        {
+          "test": "similar-no-answer",
+          "query": "Which temperature sensor model is installed in the insulated shipping carrier?",
+          "expected": [],
+          "ms": 2021,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 2015,
+          "timings": {
+            "routingModelMs": 1180,
+            "embeddingMs": 21,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 796,
+            "routingMs": 1184,
+            "lexicalMs": 6,
+            "semanticMs": 25,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2021,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 701
+          },
+          "hits": []
+        },
+        {
+          "test": "chinese-no-answer",
+          "query": "差旅报销需要哪家银行提供的信用证明？",
+          "expected": [],
+          "ms": 2006,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 2000,
+          "timings": {
+            "routingModelMs": 973,
+            "embeddingMs": 22,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 985,
+            "routingMs": 978,
+            "lexicalMs": 8,
+            "semanticMs": 27,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2006,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 675
+          },
+          "hits": []
+        },
+        {
+          "test": "scan",
+          "query": "How frequently are air samples collected?",
+          "expected": [
+            "native.pdf",
+            "scan.pdf"
+          ],
+          "ms": 4528,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 4523,
+          "timings": {
+            "routingModelMs": 889,
+            "embeddingMs": 16,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 3594,
+            "routingMs": 893,
+            "lexicalMs": 5,
+            "semanticMs": 21,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 4528,
+            "bodyMs": 0,
+            "clientJsonMs": 0.04,
+            "bytes": 1502
+          },
+          "hits": [
+            {
+              "source": "native.pdf",
+              "score": 0.015873015873015872,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "page": 1,
+              "text": "Air monitoring report.\nTest fixture only. Samples are collected once every quarter.\nThis document has a single text column and no tables."
+            }
+          ]
+        },
+        {
+          "test": "storage-threshold",
+          "query": "What is the highest allowed refrigerator temperature for the vials?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 2367,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2361,
+          "timings": {
+            "routingModelMs": 1013,
+            "embeddingMs": 17,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 1311,
+            "routingMs": 1017,
+            "lexicalMs": 7,
+            "semanticMs": 23,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2367,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1494
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.01639344262295082,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "warm-repeat",
+          "query": "How cold should the sample bottles be kept?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 2970,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2964,
+          "timings": {
+            "routingModelMs": 1196,
+            "embeddingMs": 18,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 1734,
+            "routingMs": 1199,
+            "lexicalMs": 20,
+            "semanticMs": 22,
+            "evidenceMs": 3
+          },
+          "transport": {
+            "toHeadersMs": 2970,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1481
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        }
+      ],
+      "mcp": {
+        "protocol": "2025-03-26",
+        "tools": [
+          "search",
+          "list_sources",
+          "fetch_evidence"
+        ],
+        "searchError": false,
+        "evidence": {
+          "source": "scan.pdf",
+          "page": 1,
+          "read": true,
+          "sourceMatches": true
+        },
+        "unrelated": {
+          "status": "insufficient",
+          "hits": 0,
+          "toolError": false
+        },
+        "badTokenStatus": 401,
+        "outsideScope": {
+          "http": 200,
+          "toolError": false,
+          "returnedDocuments": 0,
+          "returnedEvidence": 0
+        },
+        "populatedOutsideScope": {
+          "document": "scope-table.pdf",
+          "ownerCanRetrieve": true,
+          "scopedSearchHits": 0,
+          "scopedEvidenceToolError": true
+        }
+      },
+      "embedding": {
+        "ok": true,
+        "dimensions": 384,
+        "ms": 93
+      },
+      "chat": {
+        "ok": true,
+        "ms": 591
+      },
+      "createMs": 14,
+      "explicitDocument": {
+        "source": "limits-table.pdf",
+        "ms": 2532,
+        "status": "supported",
+        "candidateCategories": 0,
+        "timings": {
+          "routingModelMs": 1464,
+          "embeddingMs": 89,
+          "vectorStoreMs": 7,
+          "fusionMs": 0,
+          "verificationMs": 950,
+          "routingMs": 1469,
+          "lexicalMs": 30,
+          "semanticMs": 96,
+          "evidenceMs": 4
+        },
+        "hits": [
+          {
+            "source": "limits-table.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    "deepseek-zhipu-rag": {
+      "execution": "commercial-api",
+      "models": [
+        "embedding-3",
+        "deepseek-flash"
+      ],
+      "embeddingExecution": "commercial-api",
+      "documents": [
+        {
+          "name": "cold-chain.txt",
+          "bytes": 126,
+          "receiptMs": 30,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1090
+        },
+        {
+          "name": "费用标准.md",
+          "bytes": 118,
+          "receiptMs": 17,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1037
+        },
+        {
+          "name": "transport.md",
+          "bytes": 141,
+          "receiptMs": 16,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1037
+        },
+        {
+          "name": "native.pdf",
+          "bytes": 782,
+          "receiptMs": 17,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 1038
+        },
+        {
+          "name": "limits-table.pdf",
+          "bytes": 1313,
+          "receiptMs": 20,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 28994
+        },
+        {
+          "name": "scan.pdf",
+          "bytes": 36017,
+          "receiptMs": 30,
+          "status": "ready",
+          "error": null,
+          "uploadToIndexMs": 34639
+        }
+      ],
+      "queries": [
+        {
+          "test": "synonym",
+          "query": "How cold should the sample bottles be kept?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 2769,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2763,
+          "timings": {
+            "routingModelMs": 1062,
+            "embeddingMs": 331,
+            "vectorStoreMs": 7,
+            "fusionMs": 0,
+            "verificationMs": 1345,
+            "routingMs": 1067,
+            "lexicalMs": 15,
+            "semanticMs": 338,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 2769,
+            "bodyMs": 0,
+            "clientJsonMs": 0.07,
+            "bytes": 1483
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "cross-document",
+          "query": "How should we store and transport specimen vials?",
+          "expected": [
+            "cold-chain.txt",
+            "transport.md"
+          ],
+          "ms": 2717,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2710,
+          "timings": {
+            "routingModelMs": 1437,
+            "embeddingMs": 523,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 726,
+            "routingMs": 1443,
+            "lexicalMs": 10,
+            "semanticMs": 529,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2717,
+            "bodyMs": 0,
+            "clientJsonMs": 0.05,
+            "bytes": 2323
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            },
+            {
+              "source": "transport.md",
+              "score": 0.016129032258064516,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "Shipping\n\nDuring transit, pack specimen vials in an insulated carrier with chilled gel packs. Log the temperature at departure and arrival."
+            }
+          ]
+        },
+        {
+          "test": "zh",
+          "query": "差旅费最迟什么时候申请报销？",
+          "expected": [
+            "费用标准.md"
+          ],
+          "ms": 2828,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2821,
+          "timings": {
+            "routingModelMs": 1369,
+            "embeddingMs": 386,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 1043,
+            "routingMs": 1374,
+            "lexicalMs": 7,
+            "semanticMs": 392,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 2828,
+            "bodyMs": 0,
+            "clientJsonMs": 0.04,
+            "bytes": 1492
+          },
+          "hits": [
+            {
+              "source": "费用标准.md",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "差旅报销\n\n员工出差结束后应在十五个工作日内提交报销申请，附上行程单和有效发票。"
+            }
+          ]
+        },
+        {
+          "test": "en-to-zh",
+          "query": "How long after a work trip do I have to claim reimbursement?",
+          "expected": [
+            "费用标准.md"
+          ],
+          "ms": 2180,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2174,
+          "timings": {
+            "routingModelMs": 783,
+            "embeddingMs": 292,
+            "vectorStoreMs": 5,
+            "fusionMs": 0,
+            "verificationMs": 1082,
+            "routingMs": 786,
+            "lexicalMs": 6,
+            "semanticMs": 296,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2179,
+            "bodyMs": 0,
+            "clientJsonMs": 0.04,
+            "bytes": 1508
+          },
+          "hits": [
+            {
+              "source": "费用标准.md",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "text": "差旅报销\n\n员工出差结束后应在十五个工作日内提交报销申请，附上行程单和有效发票。"
+            }
+          ]
+        },
+        {
+          "test": "zh-to-en",
+          "query": "样品瓶需要冷藏在多少度？",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 3554,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 3547,
+          "timings": {
+            "routingModelMs": 2291,
+            "embeddingMs": 277,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 953,
+            "routingMs": 2295,
+            "lexicalMs": 7,
+            "semanticMs": 283,
+            "evidenceMs": 7
+          },
+          "transport": {
+            "toHeadersMs": 3554,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 1474
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "table",
+          "query": "What are the PM2.5 daily and annual average values?",
+          "expected": [
+            "limits-table.pdf",
+            "scan.pdf"
+          ],
+          "ms": 2747,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2739,
+          "timings": {
+            "routingModelMs": 1081,
+            "embeddingMs": 270,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 1363,
+            "routingMs": 1086,
+            "lexicalMs": 6,
+            "semanticMs": 276,
+            "evidenceMs": 6
+          },
+          "transport": {
+            "toHeadersMs": 2746,
+            "bodyMs": 0,
+            "clientJsonMs": 0.06,
+            "bytes": 2588
+          },
+          "hits": [
+            {
+              "source": "scan.pdf",
+              "score": 0.03225806451612903,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "TABLE",
+              "page": 1,
+              "text": "【检索注解】表格摘录（仅包含选中行列，数值沿用原文）。\n【检索注解】请求覆盖：完整；1/1；不补推缺失值，未解析的表头不作推断。空单元格标记为检索占位说明。\n【检索注解】原表第2行；行标签：PM2.5\nPollutant = PM2.5\nAnnual average = 35"
+            },
+            {
+              "source": "limits-table.pdf",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "TABLE",
+              "page": 1,
+              "text": "Pollutant | Daily average | Annual average\nPM2.5 | 75 | 35\nSO2 | 150 | 60"
+            }
+          ]
+        },
+        {
+          "test": "no-evidence",
+          "query": "Which planet has the largest moon in the solar system?",
+          "expected": [],
+          "ms": 2497,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 2489,
+          "timings": {
+            "routingModelMs": 1464,
+            "embeddingMs": 250,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 756,
+            "routingMs": 1468,
+            "lexicalMs": 8,
+            "semanticMs": 256,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2496,
+            "bodyMs": 0,
+            "clientJsonMs": 0.03,
+            "bytes": 679
+          },
+          "hits": []
+        },
+        {
+          "test": "missing-fact",
+          "query": "What is the purchase price of the refrigerator used to store specimen vials?",
+          "expected": [],
+          "ms": 2802,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 2789,
+          "timings": {
+            "routingModelMs": 970,
+            "embeddingMs": 359,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 1436,
+            "routingMs": 976,
+            "lexicalMs": 15,
+            "semanticMs": 365,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 2801,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 701
+          },
+          "hits": []
+        },
+        {
+          "test": "similar-no-answer",
+          "query": "Which temperature sensor model is installed in the insulated shipping carrier?",
+          "expected": [],
+          "ms": 3205,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 3199,
+          "timings": {
+            "routingModelMs": 1422,
+            "embeddingMs": 890,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 867,
+            "routingMs": 1426,
+            "lexicalMs": 6,
+            "semanticMs": 896,
+            "evidenceMs": 5
+          },
+          "transport": {
+            "toHeadersMs": 3205,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 703
+          },
+          "hits": []
+        },
+        {
+          "test": "chinese-no-answer",
+          "query": "差旅报销需要哪家银行提供的信用证明？",
+          "expected": [],
+          "ms": 2348,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "insufficient",
+          "candidateCount": 6,
+          "elapsedMs": 2342,
+          "timings": {
+            "routingModelMs": 952,
+            "embeddingMs": 322,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 1048,
+            "routingMs": 956,
+            "lexicalMs": 11,
+            "semanticMs": 327,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2347,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 679
+          },
+          "hits": []
+        },
+        {
+          "test": "scan",
+          "query": "How frequently are air samples collected?",
+          "expected": [
+            "native.pdf",
+            "scan.pdf"
+          ],
+          "ms": 2126,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2119,
+          "timings": {
+            "routingModelMs": 1071,
+            "embeddingMs": 270,
+            "vectorStoreMs": 6,
+            "fusionMs": 0,
+            "verificationMs": 752,
+            "routingMs": 1075,
+            "lexicalMs": 6,
+            "semanticMs": 276,
+            "evidenceMs": 4
+          },
+          "transport": {
+            "toHeadersMs": 2126,
+            "bodyMs": 0,
+            "clientJsonMs": 0.06,
+            "bytes": 3183
+          },
+          "hits": [
+            {
+              "source": "scan.pdf",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "page": 1,
+              "text": "LoreFerry Air Monitoring\n\nTest fixture only. Unit: mg/m3.\n\nMonitoring frequency: once per quarter."
+            },
+            {
+              "source": "limits-table.pdf",
+              "score": 0.03225806451612903,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "SECTION",
+              "page": 1,
+              "text": "1. Air emission limits\n\nTest fixture only. Unit: mg/m3.\n\nMonitoring frequency: once per quarter."
+            },
+            {
+              "source": "native.pdf",
+              "score": 0.015625,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "page": 1,
+              "text": "Air monitoring report.\nTest fixture only. Samples are collected once every quarter.\nThis document has a single text column and no tables."
+            }
+          ]
+        },
+        {
+          "test": "storage-threshold",
+          "query": "What is the highest allowed refrigerator temperature for the vials?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 2570,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2565,
+          "timings": {
+            "routingModelMs": 1349,
+            "embeddingMs": 340,
+            "vectorStoreMs": 4,
+            "fusionMs": 0,
+            "verificationMs": 858,
+            "routingMs": 1353,
+            "lexicalMs": 8,
+            "semanticMs": 345,
+            "evidenceMs": 3
+          },
+          "transport": {
+            "toHeadersMs": 2570,
+            "bodyMs": 0,
+            "clientJsonMs": 0.04,
+            "bytes": 1495
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.01639344262295082,
+              "scoreType": "rrf",
+              "methods": [
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        },
+        {
+          "test": "warm-repeat",
+          "query": "How cold should the sample bottles be kept?",
+          "expected": [
+            "cold-chain.txt"
+          ],
+          "ms": 2825,
+          "mode": "hybrid",
+          "degraded": false,
+          "status": "supported",
+          "candidateCount": 6,
+          "elapsedMs": 2817,
+          "timings": {
+            "routingModelMs": 1209,
+            "embeddingMs": 285,
+            "vectorStoreMs": 7,
+            "fusionMs": 0,
+            "verificationMs": 1295,
+            "routingMs": 1214,
+            "lexicalMs": 11,
+            "semanticMs": 292,
+            "evidenceMs": 6
+          },
+          "transport": {
+            "toHeadersMs": 2825,
+            "bodyMs": 0,
+            "clientJsonMs": 0.02,
+            "bytes": 1483
+          },
+          "hits": [
+            {
+              "source": "cold-chain.txt",
+              "score": 0.03278688524590164,
+              "scoreType": "rrf",
+              "methods": [
+                "KEYWORD",
+                "SEMANTIC"
+              ],
+              "mode": "CHUNK",
+              "text": "Store sealed specimen vials in a refrigerator between two and eight degrees Celsius. The storage unit has a temperature alarm."
+            }
+          ]
+        }
+      ],
+      "mcp": {
+        "protocol": "2025-03-26",
+        "tools": [
+          "search",
+          "list_sources",
+          "fetch_evidence"
+        ],
+        "searchError": false,
+        "evidence": {
+          "source": "limits-table.pdf",
+          "page": 1,
+          "read": true,
+          "sourceMatches": true
+        },
+        "badTokenStatus": 401,
+        "populatedOutsideScope": {
+          "document": "scope-table.pdf",
+          "ownerCanRetrieve": true,
+          "scopedSearchHits": 0,
+          "scopedEvidenceToolError": true
+        }
+      },
+      "embedding": {
+        "ok": true,
+        "dimensions": 1024,
+        "ms": 360
+      },
+      "chat": {
+        "ok": true,
+        "ms": 511
+      },
+      "createMs": 12,
+      "explicitDocument": {
+        "source": "limits-table.pdf",
+        "ms": 2807,
+        "status": "supported",
+        "candidateCategories": 0,
+        "timings": {
+          "routingModelMs": 1847,
+          "embeddingMs": 304,
+          "vectorStoreMs": 5,
+          "fusionMs": 0,
+          "verificationMs": 627,
+          "routingMs": 1851,
+          "lexicalMs": 9,
+          "semanticMs": 310,
+          "evidenceMs": 3
+        },
+        "hits": [
+          {
+            "source": "limits-table.pdf",
+            "page": 1
+          }
+        ]
+      }
+    }
+  },
+  "independentDeepSeekRoutingProbes": [
+    {
+      "question": "What are the PM2.5 daily and annual average values?",
+      "mode": "default",
+      "http": 200,
+      "validPlan": true,
+      "translationAccepted": true,
+      "ms": 1137
+    },
+    {
+      "question": "What are the PM2.5 daily and annual average values?",
+      "mode": "disabled",
+      "http": 200,
+      "validPlan": true,
+      "translationAccepted": true,
+      "ms": 429
+    },
+    {
+      "question": "员工最迟什么时候申请差旅报销？",
+      "mode": "disabled",
+      "http": 200,
+      "validPlan": true,
+      "translationAccepted": true,
+      "ms": 380
+    },
+    {
+      "question": "员工最迟什么时候申请差旅报销？",
+      "mode": "default",
+      "http": 200,
+      "validPlan": true,
+      "translationAccepted": true,
+      "ms": 1205
+    }
+  ]
+}

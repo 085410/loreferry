@@ -1,0 +1,97 @@
+{
+  "version": "0.1.0-beta.4",
+  "platform": "linux/amd64",
+  "sbomTool": "Syft 1.57.2",
+  "advisoryTool": "Grype 0.122.1",
+  "advisoryDatabaseBuiltAt": "2026-12-02T06:27:14Z",
+  "advisoryIdentityFields": [
+    "package",
+    "installed version",
+    "advisory"
+  ],
+  "advisoryBaseline": "image-advisories-0.1.0-beta.3.tsv",
+  "publicDistribution": "withheld",
+  "images": {
+    "web": {
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:55976fd5209c2c37d0e5bc63dbadf1f89166be04279e1309251f3877e8d11208",
+      "archiveSHA256": "38fee69d8433e80fab22731d2a4ee2dfa31615d4a32a2911c3398f0d116bad4e",
+      "spdxSHA256": "fe5bf5dd618b477a09301e2bd16566bb93711b0c872c6307ab460f41581505af",
+      "licenseInventorySHA256": "dd77f9a0728eeb558dfac61c4b67406fdae4430f2ca561fa3fa38783fcee54c5",
+      "packages": 398,
+      "rootfsSHA256": "76b4916906c954910ee3d00ecc8e11af0c35a7a15c3224dc248b962596f35a56",
+      "noticeArchiveSHA256": "68ad0fc306ba96bf784a097d039d9addb084920577fd8daa0ddcbd1119022d80",
+      "noticeInventorySHA256": "2461849068f2a8b3fb3b1f44b22609385fc296aeeb9f9583a6b613cfd996af5a",
+      "noticeEntries": 355,
+      "grypeSHA256": "4b69d9c37b77fb2b0b20b920cabd01109187b7f362fc8d0859fd86934c7192c2",
+      "advisoryIdentitiesBySeverity": {
+        "Medium": 3
+      },
+      "newAdvisoryIdentities": 0,
+      "existingBinaryGateFindings": 0
+    },
+    "parser": {
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:d9124189bfdc4d96db62e684ac593839691f1f53524a8ba7158b38d5bb46a84f",
+      "archiveSHA256": "4a88da175fb0511d44943102a447c304a621fc2cc01078e232ceb09bea200cc9",
+      "spdxSHA256": "80330911851287094add5c0a50bb20dd07b3edadd17db9bfc55b035ec03e8425",
+      "licenseInventorySHA256": "d505bdcfa6562a49fd6e3d98fd247da8e192575d068b3dcdc369a79461c6f9a2",
+      "packages": 210,
+      "rootfsSHA256": "54758c2d840aad5e48a9186b94b2af4c1cec82c073d258b89699cd6d538a0dcf",
+      "noticeArchiveSHA256": "2f6e633d0310111af3c88de77d87d4766cbb231a128031a33199855de12b27c2",
+      "noticeInventorySHA256": "a81fffd31a52368bf238e067ab2c2ad106b90de3d6c812a779184a10aa20726c",
+      "noticeEntries": 392,
+      "grypeSHA256": "fce9d164ee3694a2c5094e7b32316a6271875f50c5c4035e3f90a5e06dfc7014",
+      "advisoryIdentitiesBySeverity": {
+        "High": 90,
+        "Low": 13,
+        "Medium": 85,
+        "Negligible": 77,
+        "Unknown": 4
+      },
+      "newAdvisoryIdentities": 0,
+      "existingBinaryGateFindings": 21
+    },
+    "postgres": {
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:9cbf2d607a1745ed94d6522674be61a3726f1c5f13d5c31a4efc71d679313453",
+      "archiveSHA256": "07721088eeaa4a5fcdb87180077d28e087efa61c21d85a8278214074ff9092ca",
+      "spdxSHA256": "10620c27fe876fe3bd54f1b28bb0644dd8c7e41adbca5ffeae3e7639e197b3ed",
+      "licenseInventorySHA256": "aad64b3c01531319504ddbec5c98c45dde8be5c4702f6f72f5a27c4e81ce7150",
+      "packages": 150,
+      "rootfsSHA256": "190f846d7cfd5ba023c2b314ef803f0fbc2408336d2d2000f23a732e60be4fa8",
+      "noticeArchiveSHA256": "5cad3a121f25392b11221ba1449ad2b5b3df2d9cfcbc390cfa5da0f2cffb808e",
+      "noticeInventorySHA256": "ad46c0d96ae0fb285e4f4323298a8d792eecc1e7050462855b1904ba2ce25193",
+      "noticeEntries": 169,
+      "grypeSHA256": "0ac8b7da69e969ba2c64ea16b23c4b4fadaa4fa898f94b3f23c26659bbb513fc",
+      "advisoryIdentitiesBySeverity": {
+        "Critical": 1,
+        "High": 109,
+        "Low": 32,
+        "Medium": 109,
+        "Negligible": 116,
+        "Unknown": 7
+      },
+      "newAdvisoryIdentities": 0,
+      "existingBinaryGateFindings": 28
+    },
+    "search": {
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:7edf91c068ab4c18bb8c4937799960b9cec4e789c75e9b4a6ebf52971b3fed10",
+      "archiveSHA256": "fff368875eca6ea3e5427e643bcb205dc7a7c4ba07feede5acb2716893a7e965",
+      "spdxSHA256": "52b2034400cc3ef6fed755274692475d010b32f9e557f5ce87e2bd2479e9cf9c",
+      "licenseInventorySHA256": "65c10cad4f2b8c20ee75e2a0581a02d6183562a5a4a2379d23d3684eeb493145",
+      "packages": 21,
+      "rootfsSHA256": "be5fb190b75415ace95ff5bde464f3c7cf4fdc50e5f88fae6d5abcbe64f1bde4",
+      "noticeArchiveSHA256": "d5107ee87a3f847801ed7d99f2092736377283f9fe51736b7f1b5815d3802d6f",
+      "noticeInventorySHA256": "eab7f7f1ea17df9bb695c6e3df6859a0f65e6e4c0fe78b6f9a475000b8fc9062",
+      "noticeEntries": 0,
+      "grypeSHA256": "47415b87a7a35e5a4be0ec66c76d99db4b7e3acd09cd465aebca61f38033b1f4",
+      "advisoryIdentitiesBySeverity": {
+        "Medium": 4
+      },
+      "newAdvisoryIdentities": 0,
+      "existingBinaryGateFindings": 0
+    }
+  }
+}

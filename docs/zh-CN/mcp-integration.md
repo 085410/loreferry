@@ -1,5 +1,7 @@
 # 连接 MCP 客户端
 
+[P9 客户端验收矩阵](p9-mcp-validation.md)记录了本轮实测客户端及完成范围。
+
 Beta.3 检索返回新增可选字段 `evidenceStatus`。候选片段无法支撑问题时，调用可以成功并返回空 `results` 及 `insufficient` 状态。核验暂不可用时返回 `unverified`。现有工具名称和输入格式保持兼容。 [Beta.3 协议验收](beta.3-validation.md)
 
 在“MCP 接入”创建令牌并选择知识库，将仅显示一次的密钥保存在客户端。不同客户端可使用独立令牌。扩展范围编辑器还可细分到分类及文档。端点为配置的公开来源加 `/mcp`，使用无会话 Streamable HTTP 和 Bearer 请求头。远程客户端需能访问部署地址；回环地址仅适用于部署所在主机。
