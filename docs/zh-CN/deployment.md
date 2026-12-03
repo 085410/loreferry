@@ -4,6 +4,8 @@
 
 ## 一键安装
 
+公开 Beta 通过源码构建安装，GHCR 镜像仍在审查中。[推荐商业模型配置](model-configuration.md)
+
 在包含 `compose.yaml` 的发行版本目录执行。默认使用本机 4280 端口，请确保端口空闲。通过 Docker 从源码构建：
 
 ```sh

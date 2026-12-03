@@ -69,10 +69,12 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
   let waterEvidence: Evidence;
   let chatRequests = 0;
   let routingRequests = 0;
+  let evidenceChecks = 0;
   let embeddingRequests = 0;
   let failQueryEmbeddings = false;
   const answerInputs: Array<{ role: string; content: string }[]> = [];
   let nextRoutingOutput: string | null = null;
+  const routingReplies: string[] = [];
   let holdRouting = false;
   let onRoutingStarted: (() => void) | undefined;
   let onRoutingClosed: (() => void) | undefined;
@@ -187,6 +189,7 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
         const prompt = input.messages.at(-1).content as string;
         const data = prompt.startsWith('{') ? JSON.parse(prompt) : {};
         if (Array.isArray(data.passages)) {
+          evidenceChecks++;
           const indices = /unrelated sentinel/i.test(data.query) ? [] : data.passages.map((passage: { index: number }) => passage.index);
           response.writeHead(200, { 'content-type': 'text/event-stream' });
           response.write(`data: ${JSON.stringify({ model: input.model, choices: [{ delta: { content: JSON.stringify(indices) } }] })}\n\n`);
@@ -203,7 +206,7 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
             return;
           }
           const ids = catalog.candidates.filter(candidate => /水处理|废水/.test(catalog.query) ? candidate.name.includes('水处理') : !candidate.name.includes('水处理')).slice(0, 10).map(candidate => candidate.id);
-          const output = nextRoutingOutput ?? JSON.stringify({ categoryIds: ids });
+          const output = routingReplies.shift() ?? nextRoutingOutput ?? JSON.stringify({ categoryIds: ids });
           nextRoutingOutput = null;
           response.writeHead(200, { 'content-type': 'text/event-stream' });
           response.write(`data: ${JSON.stringify({ model: input.model, choices: [{ index: 0, delta: { content: output } }] })}\n\n`);
@@ -966,6 +969,37 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
         assert.equal(categoryOnly.data.scope.documents, 1);
         assert.equal(categoryOnly.data.routing.includedUnclassifiedDocuments ?? 0, 0);
         assert.ok(categoryOnly.data.results.length && categoryOnly.data.results.every((item: Evidence) => item.documentId === selected.id));
+
+        const beforeChecks = evidenceChecks;
+        const beforeRetry = routingRequests;
+        routingReplies.push(' ', JSON.stringify({ categoryIds: [selectedCategory] }));
+        const recovered = await call('/v1/search', { token: categoryToken, value: { query: '监测频次', topK: 20 } });
+        assert.equal(recovered.response.status, 200, recovered.text);
+        assert.equal(routingRequests - beforeRetry, 2);
+        assert.deepEqual(new Set(recovered.data.results.map((item: Evidence) => item.documentId)), new Set([selected.id]));
+        assert.equal(recovered.data.evidenceStatus, 'supported');
+        assert.ok(evidenceChecks > beforeChecks);
+
+        const beforeFallback = evidenceChecks;
+        routingReplies.push('not JSON', '{"categoryIds":null}');
+        const narrow = await call('/v1/search', { token: unrestrictedToken, value: { query: '监测频次', topK: 20 } });
+        assert.equal(narrow.response.status, 200, narrow.text);
+        assert.equal(narrow.data.routing.fallbackToUnclassified, true);
+        assert.deepEqual(new Set(narrow.data.results.map((item: Evidence) => item.documentId)), expectedDefault);
+        assert.equal(narrow.data.evidenceStatus, 'supported');
+        assert.ok(evidenceChecks > beforeFallback);
+
+        routingReplies.push('not JSON', '{"categoryIds":null}');
+        const unsupportedFallback = await call('/v1/search', { token: unrestrictedToken, value: { query: '监测频次 unrelated sentinel', topK: 20 } });
+        assert.equal(unsupportedFallback.response.status, 200, unsupportedFallback.text);
+        assert.equal(unsupportedFallback.data.routing.fallbackToUnclassified, true);
+        assert.equal(unsupportedFallback.data.evidenceStatus, 'insufficient');
+        assert.deepEqual(unsupportedFallback.data.results, []);
+
+        routingReplies.push('not JSON', '{"categoryIds":null}');
+        const narrowedDenial = await call('/v1/search', { token: categoryToken, value: { query: '监测频次', topK: 20 } });
+        assert.equal(narrowedDenial.response.status, 502, narrowedDenial.text);
+        assert.equal(narrowedDenial.data.code, 'CATEGORY_ROUTING_INVALID');
         const fileOnly = await call('/v1/search', { token: fileToken, value: { query: '监测频次', topK: 20 } });
         assert.equal(fileOnly.response.status, 200, fileOnly.text);
         assert.equal(fileOnly.data.scope.documents, 1);
@@ -1017,6 +1051,7 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
         assert.ok((defaultSource.text as string).includes('DEFAULT_UNCLASSIFIED_SENTINEL'));
         assert.ok(!JSON.stringify(remote).includes('FOREIGN_DEFAULT_SENTINEL'));
       } finally {
+        routingReplies.length = 0;
         nextRoutingOutput = savedRouting;
         await localClient?.close();
         for (const temporary of temporaryBases.reverse()) {
@@ -1043,8 +1078,9 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
 
       const before = embeddingRequests;
       for (const output of ['not JSON', JSON.stringify({ categoryIds: [water, water] }), JSON.stringify({ categoryIds: Array(11).fill(air) }), JSON.stringify({ categoryIds: [randomUUID()] })]) {
-        nextRoutingOutput = output;
+        routingReplies.push(output, output);
         const invalid = await call('/api/search', { cookie: cookieA, value: { knowledgeBaseIds: [kbA.id], query: '监测' } });
+        routingReplies.length = 0;
         assert.equal(invalid.response.status, 502, invalid.text);
         assert.equal(invalid.data.code, 'CATEGORY_ROUTING_INVALID');
       }
@@ -1331,10 +1367,12 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
     });
 
     await t.test('the routing model cannot select a category outside the token scope', async () => {
+      const before = routingRequests;
       nextRoutingOutput = JSON.stringify({ categoryIds: [water] });
       const rejected = await call('/v1/search', { token: airToken, value: { query: 'PM2.5' } });
       assert.equal(rejected.response.status, 502, rejected.text);
       assert.equal(rejected.data.code, 'CATEGORY_ROUTING_INVALID');
+      assert.equal(routingRequests - before, 1);
       assert.ok(routingInputs.at(-1)!.candidates.every(candidate => [air, child].includes(candidate.id)));
       assert.ok(!JSON.stringify(routingInputs.at(-1)).includes(water));
     });

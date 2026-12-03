@@ -7,7 +7,7 @@ await fs.mkdir(config.dataDirectory, { recursive: true });
 await connectDatabase();
 await collections.conversations.updateMany({ generating: { $exists: true } }, { $unset: { generating: '' } });
 const { app, engine } = await createApp(collections);
-const server = app.listen(config.port, config.host, () => console.log(`LoreFerry 0.1.0-beta.2 listening on ${config.publicUrl}`));
+const server = app.listen(config.port, config.host, () => console.log(`LoreFerry ${config.version} listening on ${config.publicUrl}`));
 let closing = false;
 async function shutdown() {
   if (closing) return;

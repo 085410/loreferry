@@ -9,20 +9,20 @@ A lightweight, business-friendly knowledge base for AI agents.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.4" src="https://img.shields.io/badge/beta-0.1.0--beta.4-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.5" src="https://img.shields.io/badge/beta-0.1.0--beta.5-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![Live workspace overview](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-**Beta.4 installs from source.** Docker builds the images locally. The public GHCR images and their prebuilt install path are pending the binary distribution review. [Release notes](docs/en/beta.4.md)
+**Beta.5 installs from source.** Docker builds the images locally. The public GHCR images and their prebuilt install path are pending the binary distribution review. [Release notes](docs/en/beta.5.md)
 
 ## Quick start
 
 On Linux x86-64 with Docker Engine and Compose, run the source-build installer from the release checkout. It builds four images, pulls MongoDB and verifies the pinned OCR model files.
 
 ```sh
-git clone --branch v0.1.0-beta.4 https://github.com/085410/loreferry.git
+git clone --branch v0.1.0-beta.5 https://github.com/085410/loreferry.git
 cd loreferry
 ./scripts/install.sh --build
 ```
@@ -116,7 +116,7 @@ Bring a provider URL, API key and model IDs. Adapters cover OpenAI-compatible en
 
 ## Measured on one host
 
-The release report lists the tested build, host, fixtures, retrieval stages and installation path. [Beta.4 validation](docs/release/p9-final-validation.md)
+Beta.4 measured a **2.75-second median** for DeepSeek Flash with Zhipu Embedding-3 at 1024 dimensions. The run used 13 questions over six synthetic documents on one Ubuntu 24.04.5 LTS host. All nine positive cases found an expected source and four negative cases returned no evidence. [Model setup](docs/en/model-configuration.md) · [Beta.4 validation](docs/release/p9-final-validation.md)
 
 ## Documentation and community
 

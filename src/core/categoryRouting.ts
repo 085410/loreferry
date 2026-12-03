@@ -12,6 +12,7 @@ export const categoryRoutingTagsSchema = z.object({
 export type RoutingCandidate = { id: string; knowledgeBaseId: string; name: string; path: string[]; knowledgeBaseName: string; routingTags: CategoryRoutingTags; documentCount: number };
 export type RoutingUnclassifiedDirectory = { knowledgeBaseId: string; knowledgeBaseName: string; knowledgeBaseDescription: string; name: '未分类'; documentCount: number; automatic: true };
 export type RoutingDocumentGroup = { knowledgeBaseId: string; categoryId: string | null; documentCount: number };
+export class InvalidRoutingSelection extends Error {}
 
 /** A category reference is valid only within that exact knowledge base. The caller supplies owned categories. */
 export function partitionRoutingDocumentGroups(groups: RoutingDocumentGroup[], categories: { id: string; knowledgeBaseId: string }[]) {
@@ -53,7 +54,7 @@ function parseDecision(text: string, candidates: RoutingCandidate[]) {
     queryTranslation: z.unknown().optional() }).strict().parse(JSON.parse(body));
   const allowed = new Set(candidates.map(candidate => candidate.id));
   if (new Set(parsed.categoryIds).size !== parsed.categoryIds.length || parsed.categoryIds.some(id => !allowed.has(id))) {
-    throw new Error('Invalid category routing selection');
+    throw new InvalidRoutingSelection('Invalid category routing selection');
   }
   // A malformed auxiliary hint must not invalidate an otherwise authorized selection.
   const translation = typeof parsed.queryTranslation === 'string' ? parsed.queryTranslation.trim() : '';

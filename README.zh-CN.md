@@ -9,20 +9,20 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.4" src="https://img.shields.io/badge/beta-0.1.0--beta.4-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.5" src="https://img.shields.io/badge/beta-0.1.0--beta.5-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![真实工作台首页](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-**Beta.4 从源码安装。** Docker 在本机构建镜像。公开 GHCR 镜像和预构建安装方式仍待二进制分发审查完成。[发布说明](docs/zh-CN/beta.4.md)
+**Beta.5 从源码安装。** Docker 在本机构建镜像。公开 GHCR 镜像和预构建安装方式仍待二进制分发审查完成。[发布说明](docs/zh-CN/beta.5.md)
 
 ## 快速开始
 
 在装有 Docker Engine 和 Compose 的 Linux x86-64 环境执行。源码安装器构建四个镜像，拉取 MongoDB，并校验固定版本的 OCR 模型文件。
 
 ```sh
-git clone --branch v0.1.0-beta.4 https://github.com/085410/loreferry.git
+git clone --branch v0.1.0-beta.5 https://github.com/085410/loreferry.git
 cd loreferry
 ./scripts/install.sh --build
 ```
@@ -116,7 +116,7 @@ PDF.js 评估整份文档的页面质量。简单原生 PDF 走文本快速路�
 
 ## 单机实测
 
-验收报告按版本记录实际运行的镜像、测试机器、测试样本以及检索和安装耗时。[Beta.4 验收](docs/release/p9-final-validation.md)
+Beta.4 使用 DeepSeek Flash 和智谱 Embedding-3（1024 维），在一台 Ubuntu 24.04.5 LTS 主机上检索六份合成文档和 13 个问题，端到端中位耗时 **2.75 秒**。9 个正例均命中预期来源，4 个负例均返回空证据。[模型配置](docs/zh-CN/model-configuration.md) · [Beta.4 验收](docs/release/p9-final-validation.md)
 
 ## 文档与社区
 

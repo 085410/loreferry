@@ -4,7 +4,7 @@ import { lstat, mkdir, readFile, readdir, realpath, rename, rm, stat, statfs, wr
 import type { Filter } from 'mongodb';
 import type { DocumentRecord, Collections, IndexTask, KnowledgeBaseRecord, ProviderRecord } from './db.ts';
 import type { CategoryRoutingResult, Evidence, KnowledgeDocument, ModelSelection, Provider, SearchRequest, SearchResponse, SearchScope } from '../shared/types.ts';
-import { categoryRoutingMessages, categoryRoutingTagsSchema, parseCategoryRoutingPlan, partitionRoutingDocumentGroups } from '../core/categoryRouting.ts';
+import { categoryRoutingMessages, categoryRoutingTagsSchema, InvalidRoutingSelection, parseCategoryRoutingPlan, partitionRoutingDocumentGroups } from '../core/categoryRouting.ts';
 import { checkEvidenceSupport, type EvidenceJudge } from './evidenceSupport.ts';
 import { interleaveKnowledgeRanks } from '../core/language.ts';
 import { normalizeKnowledgeLexicalQuery, normalizeKnowledgeRetrievalEntities } from '../core/query.ts';
@@ -34,6 +34,7 @@ const recoverableProviderCodes = new Set(['PROVIDER_UNAVAILABLE', 'PROVIDER_TIME
 const activeStages: KnowledgeDocument['status'][] = ['pending', 'parsing', 'embedding', 'indexing'];
 const fileTypes = new Set(['.pdf', '.docx', '.md', '.markdown', '.txt']);
 const message = (code: string, text: string, status = 400): AppError => new AppError(code, text, status);
+const invalidRoutingOutput = () => message('CATEGORY_ROUTING_INVALID', '分类路由模型未返回有效结果。请选择可输出 JSON 的聊天模型后重试。', 502);
 const now = () => new Date().toISOString();
 const component = (value: string): string => {
   if (!/^[A-Za-z0-9_-]{1,128}$/.test(value)) throw message('STORAGE_ID_INVALID', '文件存储标识无效。');
@@ -94,6 +95,37 @@ function parseEvidenceId(ownerId: string, id: string): EvidenceIdentity {
         !['CHUNK', 'SECTION', 'TABLE', 'FULL_DOCUMENT'].includes(decoded.mode)) throw new Error();
     return decoded;
   } catch { throw message('EVIDENCE_NOT_FOUND', '证据不存在、已失效或不属于当前账号。', 404); }
+}
+
+async function readRoutingPlan(judge: EvidenceJudge, messages: ReturnType<typeof categoryRoutingMessages>, query: string,
+  candidates: RoutingCandidate[], directories: RoutingUnclassifiedDirectory[], signal: AbortSignal) {
+  for (let attempt = 0; ; attempt++) {
+    signal.throwIfAborted();
+    let output = '';
+    let oversized = false;
+    const prompt = attempt === 0 ? messages : [
+      { role: 'system' as const, content: `${messages[0].content}\nReturn exactly one JSON object in the specified format.` },
+      ...messages.slice(1),
+    ];
+    try {
+      await streamChat(judge.provider, judge.key, judge.modelId, prompt, delta => {
+        output += delta;
+        if (Buffer.byteLength(output, 'utf8') > 8192) {
+          oversized = true;
+          throw invalidRoutingOutput();
+        }
+      }, signal, { purpose: 'category-routing' });
+    } catch (error) {
+      if (oversized && !signal.aborted) throw invalidRoutingOutput();
+      throw error;
+    }
+    signal.throwIfAborted();
+    try { return parseCategoryRoutingPlan(output, candidates, query, directories); }
+    catch (error) {
+      if (error instanceof InvalidRoutingSelection) throw error;
+      if (attempt === 1) throw invalidRoutingOutput();
+    }
+  }
 }
 
 export function createKnowledgeEngine(db: Collections) {
@@ -347,7 +379,8 @@ export function createKnowledgeEngine(db: Collections) {
       const narrowFallback = error instanceof ProviderError || error instanceof AppError && [
         'ROUTING_MODEL_REQUIRED', 'CATEGORY_ROUTING_CONTEXT_TOO_LARGE', 'CATEGORY_ROUTING_TIMEOUT', 'CATEGORY_ROUTING_TAGS_REQUIRED',
       ].includes(error.code);
-      if (!unclassifiedDirectories.length || !narrowFallback) throw error;
+      const malformedOutput = error instanceof AppError && error.code === 'CATEGORY_ROUTING_INVALID' && Boolean(judge);
+      if (!unclassifiedDirectories.length || (!narrowFallback && !malformedOutput)) throw error;
       routing.fallbackToUnclassified = true;
       warnings.push(error instanceof AppError && error.code === 'CATEGORY_ROUTING_TAGS_REQUIRED'
         ? '部分分类说明尚未完善，本次仅检索授权范围内的未分类文件。'
@@ -356,7 +389,7 @@ export function createKnowledgeEngine(db: Collections) {
     };
     const candidates: RoutingCandidate[] = [];
     routing.candidateCategories = classified.length;
-    let output = '';
+    let plan: Awaited<ReturnType<typeof readRoutingPlan>>;
     try {
       for (const group of classified) {
         const category = categoryMap.get(group.categoryId!);
@@ -391,27 +424,17 @@ export function createKnowledgeEngine(db: Collections) {
       const modelStarted = performance.now();
       const deadline = AbortSignal.timeout(45000);
       const operation = AbortSignal.any([deadline, ...(signal ? [signal] : [])]);
-      let invalidOutput = false;
       try {
-        await streamChat(publicProvider(record), key, model.id, messages, delta => {
-          output += delta;
-          if (Buffer.byteLength(output, 'utf8') > 8192) {
-            invalidOutput = true;
-            throw message('CATEGORY_ROUTING_INVALID', '分类路由模型的输出过长，请检查模型配置后重试。', 502);
-          }
-        }, operation, { purpose: 'category-routing' });
+        plan = await readRoutingPlan(judge, messages, query, candidates, unclassifiedDirectories, operation);
       } catch (error) {
         if (signal?.aborted) throw message('OPERATION_CANCELLED', '检索已取消。', 499);
-        if (invalidOutput) throw message('CATEGORY_ROUTING_INVALID', '分类路由模型的输出过长，请检查模型配置后重试。', 502);
         if (deadline.aborted) throw message('CATEGORY_ROUTING_TIMEOUT', '分类路由超时，请稍后重试。', 504);
         throw error;
       } finally { routingModelMs = Math.round(performance.now() - modelStarted); }
     } catch (error) {
+      if (error instanceof InvalidRoutingSelection) throw invalidRoutingOutput();
       return routerUnavailable(error);
     }
-    let plan: ReturnType<typeof parseCategoryRoutingPlan>;
-    try { plan = parseCategoryRoutingPlan(output, candidates, query, unclassifiedDirectories); }
-    catch { throw message('CATEGORY_ROUTING_INVALID', '分类路由模型未返回有效结果。请选择可输出 JSON 的聊天模型后重试。', 502); }
     const selected = plan.categoryIds;
     routing.selectedCategories = selected.map(id => {
       const category = categoryMap.get(id)!;

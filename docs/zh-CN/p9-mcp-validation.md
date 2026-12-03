@@ -2,7 +2,7 @@
 
 LoreFerry 在 `/mcp` 提供无状态 Streamable HTTP。为每个 Agent 单独创建只读令牌，并授权到实际需要的知识库或文档。聊天模型在客户端单独配置。回环地址只对同一台机器上的进程可达。
 
-真实模型演示使用 Qwen3-4B-Instruct-2507 做路由和证据判定，多语言 MiniLM 做 Embedding。[合成测试问题、耗时及服务端证据](../release/p9-real-model.json)
+客户端验收使用 Qwen3-4B-Instruct-2507 做路由和证据判定，多语言 MiniLM 做 Embedding。Beta.4 商业模型对照另用 HTTP 和 MCP 协议测试工具完成。[客户端测试数据](../release/p9-real-model.json) · [Beta.4 商业模型报告](../release/p9-final-validation.md)
 
 | 客户端 | 连接 | 工具发现 | 实际工具调用 | 完整验收 |
 | --- | --- | --- | --- | --- |

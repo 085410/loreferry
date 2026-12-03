@@ -1,0 +1,2230 @@
+{
+  "reviewedImages": "p9-final-image-receipts.json",
+  "revalidatedImages": "freeze-beta5-image-receipts.json",
+  "beta4Beta5IdenticalRuntimeFiles": {
+    "parser": {
+      "var/lib/dpkg/status": "669387126969595481f13213cd1e00d0543c4eae1c248542b91154db8b2285dd",
+      "usr/local/lib/python3.12/site-packages/pypdfium2_raw/libpdfium.so": "224f8ece41f7e35891f11c10073b7b7062d7a18e9ef870586162a85c46130f7d",
+      "usr/local/lib/python3.12/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+      "usr/local/lib/python3.12/site-packages/scipy.libs/libgfortran-83c28eba.so.5.0.0": "468e71e59e1d784821a76702e5ecd1e0dbcfc024499f74a552d1bea4b26f27ad",
+      "usr/local/lib/python3.12/site-packages/scipy.libs/libquadmath-2284e583.so.0.0.0": "a9307bbaa353623fa014e8b682d50c4629f5e5c7d61daa9a8652f7d165cd421a",
+      "usr/local/lib/python3.12/site-packages/scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+      "usr/local/lib/python3.12/site-packages/torch/lib/libgomp.so.1": "dcb9bd5cc517b0a23cf5923864abeee11ee00ba11abe9b3089388f50f7ba4628"
+    },
+    "postgres": {
+      "var/lib/dpkg/status": "fa2f4a9db14dc8945640b58b2937c2f345c50224ad19be37d4224757a1de9166"
+    },
+    "web": {
+      "lib/apk/db/installed": "987a616852bcc036a1c56f31e40ef4d3dab925511ae0f91c30167e55ddb71684"
+    },
+    "search": {
+      "lib/apk/db/installed": "a878d23742f300e3631946b028138b5166280499b4d29febbdfc6c5c45690fc8"
+    }
+  },
+  "scipyOpenblas32": {
+    "version": "0.3.31.22.0",
+    "wheelSHA256": "f47105a360afdb2a9307ee51802eb55c7ad8ca00db900a5fdf58e3f002b565da",
+    "cibuildwheel": "https://raw.githubusercontent.com/pypa/cibuildwheel/v3.3.1/cibuildwheel/resources/pinned_docker_images.cfg",
+    "manylinuxImage": "quay.io/pypa/manylinux2014_x86_64@sha256:f405dbbc0396a0637614213002fdde8bea2be52b3155e1c366734e1fde930c81",
+    "sources": [
+      {
+        "package": "libquadmath",
+        "version": "4.8.5-44.el7",
+        "gnuBuildId": "549b4c82347785459571c79239872ad31509dcf4",
+        "sourceRpm": "gcc-4.8.5-44.el7.src.rpm",
+        "url": "https://vault.centos.org/7.9.2009/os/Source/SPackages/gcc-4.8.5-44.el7.src.rpm",
+        "sha256": "642c4085f6af9565e39583e54a9d7a5d9e6b93dd8c8e9474aec8a892d6c7aa36",
+        "rpmSigningKeyId": "f4a80eb5",
+        "matchingSections": [
+          ".text",
+          ".rodata",
+          ".eh_frame",
+          ".eh_frame_hdr"
+        ]
+      },
+      {
+        "package": "libgfortran5",
+        "version": "8.3.1-2.1.1.el7",
+        "gnuBuildId": "5bbe74eb6855e0a2c043c0bec2f484bf3e9f14c0",
+        "sourceRpm": "gcc-libraries-8.3.1-2.1.1.el7.src.rpm",
+        "url": "https://vault.centos.org/7.9.2009/os/Source/SPackages/gcc-libraries-8.3.1-2.1.1.el7.src.rpm",
+        "sha256": "cf2a1d2c2e5a56eb2e495c2638e64769b73db07555e1f7ce34cbd9feff6891f5",
+        "rpmSigningKeyId": "f4a80eb5",
+        "matchingSections": [
+          ".text",
+          ".rodata",
+          ".eh_frame",
+          ".eh_frame_hdr"
+        ]
+      }
+    ]
+  },
+  "pdfium": {
+    "release": "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium/7999",
+    "version": "153.0.7999.0",
+    "sourceCommit": "e9fc01804a0c5224ea780ad782abb8cfede628ef",
+    "source": "https://pdfium.googlesource.com/pdfium/+/e9fc01804a0c5224ea780ad782abb8cfede628ef",
+    "runtimeLibSHA256": "224f8ece41f7e35891f11c10073b7b7062d7a18e9ef870586162a85c46130f7d",
+    "upstreamArchiveSHA256": "c3af580f9df0fef9545b44115bc5ea440f286956b5f231df69fb373b8efc4f69",
+    "sourceArchiveSHA256": "6804adc4d003ec10fa29d80b70906ec89179a642accb92cf2c47382b32af667a",
+    "dependencyManifestSHA256": "b0f906bd8d4cebc749ada83841fcaafaceb1cfc57e30b25e553607d04217450b",
+    "sourceLicenseSHA256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9",
+    "identicalBundledComponentNotices": 15
+  },
+  "additionalDebianSources": [
+    {
+      "name": "acl",
+      "version": "2.3.2-2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "acl_2.3.2-2.dsc",
+          "sha256": "1f42130ccb5442fe2db2aee1dcc03c51a31512dd2519a38e8fc9270c5abbc807",
+          "url": "https://deb.debian.org/debian/pool/main/a/acl/acl_2.3.2-2.dsc"
+        },
+        {
+          "name": "acl_2.3.2.orig.tar.xz",
+          "sha256": "97203a72cae99ab89a067fe2210c1cbf052bc492b479eca7d226d9830883b0bd",
+          "url": "https://deb.debian.org/debian/pool/main/a/acl/acl_2.3.2.orig.tar.xz"
+        },
+        {
+          "name": "acl_2.3.2.orig.tar.xz.asc",
+          "sha256": "184c6a903490885a096095db67b433a04542c6569f167cbe8115268c0f227273",
+          "url": "https://deb.debian.org/debian/pool/main/a/acl/acl_2.3.2.orig.tar.xz.asc"
+        },
+        {
+          "name": "acl_2.3.2-2.debian.tar.xz",
+          "sha256": "e27b6e194c0a7554595d76f96acdceb800631bdc46c36457b73bc7e4a0c5f2ee",
+          "url": "https://deb.debian.org/debian/pool/main/a/acl/acl_2.3.2-2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "attr",
+      "version": "1:2.5.2-3",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "attr_2.5.2-3.dsc",
+          "sha256": "c2ae3e15db059029030ddf4fdac179d8f90d423f2310a6ef8c745ba28ac18b0a",
+          "url": "https://deb.debian.org/debian/pool/main/a/attr/attr_2.5.2-3.dsc"
+        },
+        {
+          "name": "attr_2.5.2.orig.tar.xz",
+          "sha256": "f2e97b0ab7ce293681ab701915766190d607a1dba7fae8a718138150b700a70b",
+          "url": "https://deb.debian.org/debian/pool/main/a/attr/attr_2.5.2.orig.tar.xz"
+        },
+        {
+          "name": "attr_2.5.2.orig.tar.xz.asc",
+          "sha256": "eeac729088d3c6379e91b7596cb3582e46b047c47f0fa3c5c77f9c9e84dc3a4c",
+          "url": "https://deb.debian.org/debian/pool/main/a/attr/attr_2.5.2.orig.tar.xz.asc"
+        },
+        {
+          "name": "attr_2.5.2-3.debian.tar.xz",
+          "sha256": "153f98c87575277ea021e24dae36293b7738699174438a2060b47e8312b771e3",
+          "url": "https://deb.debian.org/debian/pool/main/a/attr/attr_2.5.2-3.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "cyrus-sasl2",
+      "version": "2.1.28+dfsg1-9",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "cyrus-sasl2_2.1.28+dfsg1-9.dsc",
+          "sha256": "179cda376ee9f9a54098f902174299dd183ae78c703f72b86bd4c3297db4c153",
+          "url": "https://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2Bdfsg1-9.dsc"
+        },
+        {
+          "name": "cyrus-sasl2_2.1.28+dfsg1.orig.tar.xz",
+          "sha256": "e796a5d85d1a85e1b433d43504e467f9075c7ebc0b45730a3996cf11b1deada4",
+          "url": "https://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2Bdfsg1.orig.tar.xz"
+        },
+        {
+          "name": "cyrus-sasl2_2.1.28+dfsg1-9.debian.tar.xz",
+          "sha256": "8215afa01ee2907da0a650bfa6b9cf0fae12f2611a098eedd853b5e71adf6623",
+          "url": "https://deb.debian.org/debian/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.28%2Bdfsg1-9.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "gdbm",
+      "version": "1.24-2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "gdbm_1.24-2.dsc",
+          "sha256": "28acecf1cf00240942833c04079a02bb4c199a48faa1f4ca90f0ea9b79dc5841",
+          "url": "https://deb.debian.org/debian/pool/main/g/gdbm/gdbm_1.24-2.dsc"
+        },
+        {
+          "name": "gdbm_1.24.orig.tar.gz",
+          "sha256": "695e9827fdf763513f133910bc7e6cfdb9187943a4fec943e57449723d2b8dbf",
+          "url": "https://deb.debian.org/debian/pool/main/g/gdbm/gdbm_1.24.orig.tar.gz"
+        },
+        {
+          "name": "gdbm_1.24.orig.tar.gz.asc",
+          "sha256": "8fb2f87e817ed6bd1d7ef2ab976f6a0046814a5ff28a06c521b796e0d3fd1226",
+          "url": "https://deb.debian.org/debian/pool/main/g/gdbm/gdbm_1.24.orig.tar.gz.asc"
+        },
+        {
+          "name": "gdbm_1.24-2.debian.tar.xz",
+          "sha256": "736d23450674c1bf0b03a2f65b83870b0801bc3747df3099df970c1479b0ab63",
+          "url": "https://deb.debian.org/debian/pool/main/g/gdbm/gdbm_1.24-2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "gmp",
+      "version": "2:6.3.0+dfsg-3",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "gmp_6.3.0+dfsg-3.dsc",
+          "sha256": "f7b64af28f52b7346bb8581e01d3c19daf769639345f234f8ae1e29c42171443",
+          "url": "https://deb.debian.org/debian/pool/main/g/gmp/gmp_6.3.0%2Bdfsg-3.dsc"
+        },
+        {
+          "name": "gmp_6.3.0+dfsg.orig.tar.xz",
+          "sha256": "bd2966e6d277f79328e894a5a9f3ba3fbf2ed2be81def5f48623e30c23fb1572",
+          "url": "https://deb.debian.org/debian/pool/main/g/gmp/gmp_6.3.0%2Bdfsg.orig.tar.xz"
+        },
+        {
+          "name": "gmp_6.3.0+dfsg-3.debian.tar.xz",
+          "sha256": "1d890bbe25dd649d2ddba1926483176520e50f22115a00566f250b613b8c20ad",
+          "url": "https://deb.debian.org/debian/pool/main/g/gmp/gmp_6.3.0%2Bdfsg-3.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "gnupg2",
+      "version": "2.4.7-21+deb13u1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "gnupg2_2.4.7-21+deb13u1.dsc",
+          "sha256": "30a96cd2d26a57f6796507bf8f083825734d4081e3c5f922d2b99bb2bf671212",
+          "url": "https://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.7-21%2Bdeb13u1.dsc"
+        },
+        {
+          "name": "gnupg2_2.4.7.orig.tar.bz2",
+          "sha256": "7b24706e4da7e0e3b06ca068231027401f238102c41c909631349dcc3b85eb46",
+          "url": "https://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.7.orig.tar.bz2"
+        },
+        {
+          "name": "gnupg2_2.4.7.orig.tar.bz2.asc",
+          "sha256": "cec7da75dab60e3e2f6bf92ed1174126a1e5a1cc5e448f9e004a23be2dd227f6",
+          "url": "https://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.7.orig.tar.bz2.asc"
+        },
+        {
+          "name": "gnupg2_2.4.7-21+deb13u1.debian.tar.xz",
+          "sha256": "3941a8a537e258f6216ad1c1b9ecb255dfc286e5d03eb39805e536de4a448856",
+          "url": "https://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.7-21%2Bdeb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "gnutls28",
+      "version": "3.8.9-3+deb13u4",
+      "release": "trixie-security",
+      "state": "verified",
+      "files": [
+        {
+          "name": "gnutls28_3.8.9-3+deb13u4.dsc",
+          "sha256": "f1153e91212bdf60acf66cb62713ad4ed577f2e85f578a04df31a5619624c1e1",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gnutls28/gnutls28_3.8.9-3%2Bdeb13u4.dsc"
+        },
+        {
+          "name": "gnutls28_3.8.9.orig.tar.xz",
+          "sha256": "69e113d802d1670c4d5ac1b99040b1f2d5c7c05daec5003813c049b5184820ed",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gnutls28/gnutls28_3.8.9.orig.tar.xz"
+        },
+        {
+          "name": "gnutls28_3.8.9.orig.tar.xz.asc",
+          "sha256": "7631d47762865d4ef494492cca794cf0fe6a8be892a4aa02f362ae29006d3054",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gnutls28/gnutls28_3.8.9.orig.tar.xz.asc"
+        },
+        {
+          "name": "gnutls28_3.8.9-3+deb13u4.debian.tar.xz",
+          "sha256": "f0b9c7d182072f0bbdb281304686aa6e2bfd343dadefa432ec4dab4893e9841f",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/g/gnutls28/gnutls28_3.8.9-3%2Bdeb13u4.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "krb5",
+      "version": "1.21.3-5+deb13u2",
+      "release": "trixie-security",
+      "state": "verified",
+      "files": [
+        {
+          "name": "krb5_1.21.3-5+deb13u2.dsc",
+          "sha256": "72f1fd2681f4688b64a762599480fbd7612d0f5f2cb9f4ce1b21a9eaeee4791d",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/k/krb5/krb5_1.21.3-5%2Bdeb13u2.dsc"
+        },
+        {
+          "name": "krb5_1.21.3.orig.tar.gz",
+          "sha256": "b7a4cd5ead67fb08b980b21abd150ff7217e85ea320c9ed0c6dadd304840ad35",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/k/krb5/krb5_1.21.3.orig.tar.gz"
+        },
+        {
+          "name": "krb5_1.21.3.orig.tar.gz.asc",
+          "sha256": "85047c935fe949ef2e275885451b168557b923dd13a5aab0ef8fe6acd27b94d7",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/k/krb5/krb5_1.21.3.orig.tar.gz.asc"
+        },
+        {
+          "name": "krb5_1.21.3-5+deb13u2.debian.tar.xz",
+          "sha256": "68e3ce5ebfffb8c47a7378b09b36b279791b1994b9df3d9a016d5e105f42a02b",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/k/krb5/krb5_1.21.3-5%2Bdeb13u2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libassuan",
+      "version": "3.0.2-2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libassuan_3.0.2-2.dsc",
+          "sha256": "4c6b68814cef421d1768628b401a62176c579dc8e1e3026348d7ec159943f0c7",
+          "url": "https://deb.debian.org/debian/pool/main/liba/libassuan/libassuan_3.0.2-2.dsc"
+        },
+        {
+          "name": "libassuan_3.0.2.orig.tar.bz2",
+          "sha256": "d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6",
+          "url": "https://deb.debian.org/debian/pool/main/liba/libassuan/libassuan_3.0.2.orig.tar.bz2"
+        },
+        {
+          "name": "libassuan_3.0.2.orig.tar.bz2.asc",
+          "sha256": "3799b287fd7d48f750597bd9104621d2cbafd508de83303b1a5f5eef08f06072",
+          "url": "https://deb.debian.org/debian/pool/main/liba/libassuan/libassuan_3.0.2.orig.tar.bz2.asc"
+        },
+        {
+          "name": "libassuan_3.0.2-2.debian.tar.xz",
+          "sha256": "05566fa4ac35ad6af7214ce01beeaffcc2ce1c13d20daac4cf86949c5fad25fc",
+          "url": "https://deb.debian.org/debian/pool/main/liba/libassuan/libassuan_3.0.2-2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libgcrypt20",
+      "version": "1.11.0-7+deb13u1",
+      "release": "trixie-security",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libgcrypt20_1.11.0-7+deb13u1.dsc",
+          "sha256": "727fae4a95bafe8b2094f75d880d3c63f8066865cb552422492cafd675887c80",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/libg/libgcrypt20/libgcrypt20_1.11.0-7%2Bdeb13u1.dsc"
+        },
+        {
+          "name": "libgcrypt20_1.11.0.orig.tar.bz2",
+          "sha256": "09120c9867ce7f2081d6aaa1775386b98c2f2f246135761aae47d81f58685b9c",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/libg/libgcrypt20/libgcrypt20_1.11.0.orig.tar.bz2"
+        },
+        {
+          "name": "libgcrypt20_1.11.0.orig.tar.bz2.asc",
+          "sha256": "9fedf4f7bb80d5178d4e26ec2f03ba5fc44eddfc72c2e9966d7d619aeee3df2c",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/libg/libgcrypt20/libgcrypt20_1.11.0.orig.tar.bz2.asc"
+        },
+        {
+          "name": "libgcrypt20_1.11.0-7+deb13u1.debian.tar.xz",
+          "sha256": "08deb210f65066655791c8d2f1b1a40907abce6e0e0e07e6d2942426c5b4f3b8",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/libg/libgcrypt20/libgcrypt20_1.11.0-7%2Bdeb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.51-4",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libgpg-error_1.51-4.dsc",
+          "sha256": "fecb803e22016cbf46b7c0a0d5c23f8a45a2f70fa10d3b3b67b10be917987410",
+          "url": "https://deb.debian.org/debian/pool/main/libg/libgpg-error/libgpg-error_1.51-4.dsc"
+        },
+        {
+          "name": "libgpg-error_1.51.orig.tar.bz2",
+          "sha256": "be0f1b2db6b93eed55369cdf79f19f72750c8c7c39fc20b577e724545427e6b2",
+          "url": "https://deb.debian.org/debian/pool/main/libg/libgpg-error/libgpg-error_1.51.orig.tar.bz2"
+        },
+        {
+          "name": "libgpg-error_1.51.orig.tar.bz2.asc",
+          "sha256": "5e8c9179635b3105f4c07d09168fda9ce039607e926628aec6a06134908be918",
+          "url": "https://deb.debian.org/debian/pool/main/libg/libgpg-error/libgpg-error_1.51.orig.tar.bz2.asc"
+        },
+        {
+          "name": "libgpg-error_1.51-4.debian.tar.xz",
+          "sha256": "9d1edd110f540c9f7163035f352836dd968ca38977f31adb073b99b9a05f8c4d",
+          "url": "https://deb.debian.org/debian/pool/main/libg/libgpg-error/libgpg-error_1.51-4.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.8-2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libidn2_2.3.8-2.dsc",
+          "sha256": "af3327227dbbf12fff281f71b7feb90371d2dbe597f3129e38b93c3faadcea61",
+          "url": "https://deb.debian.org/debian/pool/main/libi/libidn2/libidn2_2.3.8-2.dsc"
+        },
+        {
+          "name": "libidn2_2.3.8.orig.tar.gz",
+          "sha256": "bbad1678d35d28e2c62e6a2577083829461402d9e47b908791c55314a5cb5e04",
+          "url": "https://deb.debian.org/debian/pool/main/libi/libidn2/libidn2_2.3.8.orig.tar.gz"
+        },
+        {
+          "name": "libidn2_2.3.8.orig.tar.gz.asc",
+          "sha256": "8995cab7db361d9d6989eab26d9b521c74236960a5d78250121c8d369b013bd8",
+          "url": "https://deb.debian.org/debian/pool/main/libi/libidn2/libidn2_2.3.8.orig.tar.gz.asc"
+        },
+        {
+          "name": "libidn2_2.3.8-2.debian.tar.xz",
+          "sha256": "ab95c2bab110557505ba437bc162f67a5a85fa9d8a2e55501245dc7f0fe2e412",
+          "url": "https://deb.debian.org/debian/pool/main/libi/libidn2/libidn2_2.3.8-2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libksba",
+      "version": "1.6.7-2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libksba_1.6.7-2.dsc",
+          "sha256": "47f8b314c6b74fdcfb42390327dc0441c6ba6bfdb4511ca12e2b4478fc452e1c",
+          "url": "https://deb.debian.org/debian/pool/main/libk/libksba/libksba_1.6.7-2.dsc"
+        },
+        {
+          "name": "libksba_1.6.7.orig.tar.bz2",
+          "sha256": "cf72510b8ebb4eb6693eef765749d83677a03c79291a311040a5bfd79baab763",
+          "url": "https://deb.debian.org/debian/pool/main/libk/libksba/libksba_1.6.7.orig.tar.bz2"
+        },
+        {
+          "name": "libksba_1.6.7.orig.tar.bz2.asc",
+          "sha256": "cd704f8100151752b12776fa87dac42a3f99334ed155bcbcbaeda8e786581316",
+          "url": "https://deb.debian.org/debian/pool/main/libk/libksba/libksba_1.6.7.orig.tar.bz2.asc"
+        },
+        {
+          "name": "libksba_1.6.7-2.debian.tar.xz",
+          "sha256": "28f0ef1f9dd2a7f1cef23e49393d750d50aade01476462d8d5225a23e4ad9929",
+          "url": "https://deb.debian.org/debian/pool/main/libk/libksba/libksba_1.6.7-2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libtasn1-6",
+      "version": "4.20.0-2+deb13u1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libtasn1-6_4.20.0-2+deb13u1.dsc",
+          "sha256": "3f8b0e7ddd5325278b1164f260e45e785e5907309d76b703c8716d068f9cd7e9",
+          "url": "https://deb.debian.org/debian/pool/main/libt/libtasn1-6/libtasn1-6_4.20.0-2%2Bdeb13u1.dsc"
+        },
+        {
+          "name": "libtasn1-6_4.20.0.orig.tar.gz",
+          "sha256": "92e0e3bd4c02d4aeee76036b2ddd83f0c732ba4cda5cb71d583272b23587a76c",
+          "url": "https://deb.debian.org/debian/pool/main/libt/libtasn1-6/libtasn1-6_4.20.0.orig.tar.gz"
+        },
+        {
+          "name": "libtasn1-6_4.20.0.orig.tar.gz.asc",
+          "sha256": "0faa628b6a3e4bb84ca5f00f127c6dfa1fc96a7ad88030dd7aa048753cf4b201",
+          "url": "https://deb.debian.org/debian/pool/main/libt/libtasn1-6/libtasn1-6_4.20.0.orig.tar.gz.asc"
+        },
+        {
+          "name": "libtasn1-6_4.20.0-2+deb13u1.debian.tar.xz",
+          "sha256": "c1ba650436b6a9fc5fac5ea494ab20caf7adb29a3713067e8b665d2f2f325cb1",
+          "url": "https://deb.debian.org/debian/pool/main/libt/libtasn1-6/libtasn1-6_4.20.0-2%2Bdeb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libunistring",
+      "version": "1.3-2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libunistring_1.3-2.dsc",
+          "sha256": "0c09938cace7fbbf36c73af8bc2243fd2f70d3fe336539e8d4c10d0e61742571",
+          "url": "https://deb.debian.org/debian/pool/main/libu/libunistring/libunistring_1.3-2.dsc"
+        },
+        {
+          "name": "libunistring_1.3.orig.tar.xz",
+          "sha256": "f245786c831d25150f3dfb4317cda1acc5e3f79a5da4ad073ddca58886569527",
+          "url": "https://deb.debian.org/debian/pool/main/libu/libunistring/libunistring_1.3.orig.tar.xz"
+        },
+        {
+          "name": "libunistring_1.3.orig.tar.xz.asc",
+          "sha256": "62201b5b7ce9c0b033c50cefa5d7769dff4b7cee8205572e0cf917653cae9e33",
+          "url": "https://deb.debian.org/debian/pool/main/libu/libunistring/libunistring_1.3.orig.tar.xz.asc"
+        },
+        {
+          "name": "libunistring_1.3-2.debian.tar.xz",
+          "sha256": "feaf9761d365430178ea46feefeb602b435c21acf5924918e2257238e0378fc9",
+          "url": "https://deb.debian.org/debian/pool/main/libu/libunistring/libunistring_1.3-2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "nettle",
+      "version": "3.10.1-1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "nettle_3.10.1-1.dsc",
+          "sha256": "7b440850ce04b341363f3f5e23dfb9f96ebf7d52e0ef7ba2d07120c90ca61b3c",
+          "url": "https://deb.debian.org/debian/pool/main/n/nettle/nettle_3.10.1-1.dsc"
+        },
+        {
+          "name": "nettle_3.10.1.orig.tar.gz",
+          "sha256": "b0fcdd7fc0cdea6e80dcf1dd85ba794af0d5b4a57e26397eee3bc193272d9132",
+          "url": "https://deb.debian.org/debian/pool/main/n/nettle/nettle_3.10.1.orig.tar.gz"
+        },
+        {
+          "name": "nettle_3.10.1-1.debian.tar.xz",
+          "sha256": "2d40d02ddac5985d8833532a17a0ef96cb685ee0547ee9617ec13793b22e34c6",
+          "url": "https://deb.debian.org/debian/pool/main/n/nettle/nettle_3.10.1-1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "p11-kit",
+      "version": "0.25.5-3",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "p11-kit_0.25.5-3.dsc",
+          "sha256": "65e21a68dd942741bba82f5bf20901f616b64de91a976d92a54a0cb314896544",
+          "url": "https://deb.debian.org/debian/pool/main/p/p11-kit/p11-kit_0.25.5-3.dsc"
+        },
+        {
+          "name": "p11-kit_0.25.5.orig.tar.xz",
+          "sha256": "04d0a86450cdb1be018f26af6699857171a188ac6d5b8c90786a60854e1198e5",
+          "url": "https://deb.debian.org/debian/pool/main/p/p11-kit/p11-kit_0.25.5.orig.tar.xz"
+        },
+        {
+          "name": "p11-kit_0.25.5.orig.tar.xz.asc",
+          "sha256": "066c92b9d2accb2fda6a2f71e676fb6526fcc153051b1f04ee7d7c8c96a09989",
+          "url": "https://deb.debian.org/debian/pool/main/p/p11-kit/p11-kit_0.25.5.orig.tar.xz.asc"
+        },
+        {
+          "name": "p11-kit_0.25.5-3.debian.tar.xz",
+          "sha256": "3800ea81e4615898813f533834ad37ec270f6f7d4c9413c84e712075a197849c",
+          "url": "https://deb.debian.org/debian/pool/main/p/p11-kit/p11-kit_0.25.5-3.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "readline",
+      "version": "8.2-6",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "readline_8.2-6.dsc",
+          "sha256": "6f94c7144d6b6b1ff88aaebd81480e87f8773b7638031782aac12ef93ffd2e71",
+          "url": "https://deb.debian.org/debian/pool/main/r/readline/readline_8.2-6.dsc"
+        },
+        {
+          "name": "readline_8.2.orig.tar.gz",
+          "sha256": "3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35",
+          "url": "https://deb.debian.org/debian/pool/main/r/readline/readline_8.2.orig.tar.gz"
+        },
+        {
+          "name": "readline_8.2-6.debian.tar.xz",
+          "sha256": "d1cf806644dbce298cf929f1cc9b3af5a50cd7db97b6f69db280c1eb2f544376",
+          "url": "https://deb.debian.org/debian/pool/main/r/readline/readline_8.2-6.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "systemd",
+      "version": "257.13-1~deb13u1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "systemd_257.13-1~deb13u1.dsc",
+          "sha256": "1b3405d671a82d1e20c9d99f52d4336aafe8543b28d04e91b7f1f586d3a667c7",
+          "url": "https://deb.debian.org/debian/pool/main/s/systemd/systemd_257.13-1~deb13u1.dsc"
+        },
+        {
+          "name": "systemd_257.13.orig.tar.gz",
+          "sha256": "1eb7d5f9ff8a426ff880a3cded9ce819613ba8003ac5ddde9eca162f14ddabe7",
+          "url": "https://deb.debian.org/debian/pool/main/s/systemd/systemd_257.13.orig.tar.gz"
+        },
+        {
+          "name": "systemd_257.13-1~deb13u1.debian.tar.xz",
+          "sha256": "9c6e435d613b996efcdb3b7dd9a4cebaa745333a3f64dc722f3fad646f1fdc1a",
+          "url": "https://deb.debian.org/debian/pool/main/s/systemd/systemd_257.13-1~deb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "adduser",
+      "version": "3.152",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "adduser_3.152.dsc",
+          "sha256": "5ad23648a879d006e7a57d351720d4cbbbe3fb5e274ea52beb4f619896b9d520",
+          "url": "https://deb.debian.org/debian/pool/main/a/adduser/adduser_3.152.dsc"
+        },
+        {
+          "name": "adduser_3.152.tar.xz",
+          "sha256": "484cdde2d48053be40657b564375469fc577e89f3b984b01aed247b6081355b8",
+          "url": "https://deb.debian.org/debian/pool/main/a/adduser/adduser_3.152.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "audit",
+      "version": "1:4.0.2-2+deb13u1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "audit_4.0.2-2+deb13u1.dsc",
+          "sha256": "f72198219d4a50967e328a143c9c0a7ba981c8f3790b2880465b8a80ac33850e",
+          "url": "https://deb.debian.org/debian/pool/main/a/audit/audit_4.0.2-2%2Bdeb13u1.dsc"
+        },
+        {
+          "name": "audit_4.0.2.orig.tar.gz",
+          "sha256": "d5d1b5d50ee4a2d0d17875bc6ae6bd6a7d5b34d9557ea847a39faec531faaa0a",
+          "url": "https://deb.debian.org/debian/pool/main/a/audit/audit_4.0.2.orig.tar.gz"
+        },
+        {
+          "name": "audit_4.0.2-2+deb13u1.debian.tar.xz",
+          "sha256": "ab39cb2d6dc6b0440da37f085b643dffc86d8cc5370b5cc6502d36b53edaa862",
+          "url": "https://deb.debian.org/debian/pool/main/a/audit/audit_4.0.2-2%2Bdeb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "base-files",
+      "version": "13.8+deb13u8",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "base-files_13.8+deb13u8.dsc",
+          "sha256": "034d399f488ceb536a407fd1138eb6b564ec709be4c19f636ff9166bb7295472",
+          "url": "https://deb.debian.org/debian/pool/main/b/base-files/base-files_13.8%2Bdeb13u8.dsc"
+        },
+        {
+          "name": "base-files_13.8+deb13u8.tar.xz",
+          "sha256": "a86beb649384499dfa575d52dca5cc8418a51b60b4ea081dd00a68c1abd792c2",
+          "url": "https://deb.debian.org/debian/pool/main/b/base-files/base-files_13.8%2Bdeb13u8.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "base-passwd",
+      "version": "3.6.7",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "base-passwd_3.6.7.dsc",
+          "sha256": "23dafe71f85d7595d9e20efba17729c1c975a33bd469cf09bfad9e96b1f542f3",
+          "url": "https://deb.debian.org/debian/pool/main/b/base-passwd/base-passwd_3.6.7.dsc"
+        },
+        {
+          "name": "base-passwd_3.6.7.tar.xz",
+          "sha256": "cf869870fed7862b57bfa9e99cd5cd6f365e2349705a1b65af7fc182629bd1ab",
+          "url": "https://deb.debian.org/debian/pool/main/b/base-passwd/base-passwd_3.6.7.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "ca-certificates",
+      "version": "20250419+deb13u1",
+      "release": "trixie-security",
+      "state": "verified",
+      "files": [
+        {
+          "name": "ca-certificates_20250419+deb13u1.dsc",
+          "sha256": "347487e99c0b9f09150c8d78ad03e3552545c3904d5e0d7f731ef2ef79d484d4",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/c/ca-certificates/ca-certificates_20250419%2Bdeb13u1.dsc"
+        },
+        {
+          "name": "ca-certificates_20250419+deb13u1.tar.xz",
+          "sha256": "1b2e3d0b90cfc62ac8033d64e18ea4649fbb2a01c937c9ac9d36e762da6b9446",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/c/ca-certificates/ca-certificates_20250419%2Bdeb13u1.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "dash",
+      "version": "0.5.12-12",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "dash_0.5.12-12.dsc",
+          "sha256": "589efc4d87a4ae4745c273bdb33198d7c4f28a71736a8ece81d3677cf9c6e5ce",
+          "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.12-12.dsc"
+        },
+        {
+          "name": "dash_0.5.12.orig.tar.gz",
+          "sha256": "6a474ac46e8b0b32916c4c60df694c82058d3297d8b385b74508030ca4a8f28a",
+          "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.12.orig.tar.gz"
+        },
+        {
+          "name": "dash_0.5.12-12.debian.tar.xz",
+          "sha256": "a278acb5d9a1f5d9a086d36a547287cbf3105b8f33c0e62d86d264decf5ba1ad",
+          "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.12-12.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "debianutils",
+      "version": "5.23.2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "debianutils_5.23.2.dsc",
+          "sha256": "471b65deec232bb033f3e3e06d5bf64dac0ced474c6fd61d41538f3f3de876f8",
+          "url": "https://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.23.2.dsc"
+        },
+        {
+          "name": "debianutils_5.23.2.tar.xz",
+          "sha256": "79e524b7526dba2ec5c409d0ee52ebec135815cf5b2907375d444122e0594b69",
+          "url": "https://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.23.2.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "hostname",
+      "version": "3.25",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "hostname_3.25.dsc",
+          "sha256": "80aadf116c3423044be69a4cef8ba2766f412bd4d46a500aacb61f303c19c4ef",
+          "url": "https://deb.debian.org/debian/pool/main/h/hostname/hostname_3.25.dsc"
+        },
+        {
+          "name": "hostname_3.25.tar.xz",
+          "sha256": "5bb5d1be011158090157c9e7587ae5606c262a5020ecdc5caac6686b9910592e",
+          "url": "https://deb.debian.org/debian/pool/main/h/hostname/hostname_3.25.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "init-system-helpers",
+      "version": "1.69~deb13u1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "init-system-helpers_1.69~deb13u1.dsc",
+          "sha256": "873082d72727267b6207e38df47e3002aeb0ed554f876db17c7bbfeb26174ee6",
+          "url": "https://deb.debian.org/debian/pool/main/i/init-system-helpers/init-system-helpers_1.69~deb13u1.dsc"
+        },
+        {
+          "name": "init-system-helpers_1.69~deb13u1.tar.xz",
+          "sha256": "bbd65c63420b6335b91cbf5daad9a70632a087657eb9078ea000f0a16c2d83da",
+          "url": "https://deb.debian.org/debian/pool/main/i/init-system-helpers/init-system-helpers_1.69~deb13u1.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "less",
+      "version": "668-1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "less_668-1.dsc",
+          "sha256": "84c63a051999d30deab36131d98345d4277105dadfd5d7c63ffea6a631f498f1",
+          "url": "https://deb.debian.org/debian/pool/main/l/less/less_668-1.dsc"
+        },
+        {
+          "name": "less_668.orig.tar.gz",
+          "sha256": "2819f55564d86d542abbecafd82ff61e819a3eec967faa36cd3e68f1596a44b8",
+          "url": "https://deb.debian.org/debian/pool/main/l/less/less_668.orig.tar.gz"
+        },
+        {
+          "name": "less_668.orig.tar.gz.asc",
+          "sha256": "5b24942fb8e4352fc22ddff6ccaa61eb978d590fb3eecd26591f5cca8965ab03",
+          "url": "https://deb.debian.org/debian/pool/main/l/less/less_668.orig.tar.gz.asc"
+        },
+        {
+          "name": "less_668-1.debian.tar.xz",
+          "sha256": "83e659f43c11ee8591685744cd71e6b99e8cb430224649ac98557068d881e4ce",
+          "url": "https://deb.debian.org/debian/pool/main/l/less/less_668-1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libjson-perl",
+      "version": "4.10000-1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libjson-perl_4.10000-1.dsc",
+          "sha256": "7759c7cc963ae03bd6042dff53fc246843c68097be5a1e264bd810adf9f65b3e",
+          "url": "https://deb.debian.org/debian/pool/main/libj/libjson-perl/libjson-perl_4.10000-1.dsc"
+        },
+        {
+          "name": "libjson-perl_4.10000.orig.tar.gz",
+          "sha256": "df8b5143d9a7de99c47b55f1a170bd1f69f711935c186a6dc0ab56dd05758e35",
+          "url": "https://deb.debian.org/debian/pool/main/libj/libjson-perl/libjson-perl_4.10000.orig.tar.gz"
+        },
+        {
+          "name": "libjson-perl_4.10000-1.debian.tar.xz",
+          "sha256": "c9992d1b78bbb7033c4df7ea126c5de65bdf3f337ff8f0650786a7a6d20024c1",
+          "url": "https://deb.debian.org/debian/pool/main/libj/libjson-perl/libjson-perl_4.10000-1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libsemanage",
+      "version": "3.8.1-1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libsemanage_3.8.1-1.dsc",
+          "sha256": "b22bfc4ab2cd47fac46cc9e45d418bb30eb540c3e5c1052d6c669f53e180e4e5",
+          "url": "https://deb.debian.org/debian/pool/main/libs/libsemanage/libsemanage_3.8.1-1.dsc"
+        },
+        {
+          "name": "libsemanage_3.8.1.orig.tar.gz",
+          "sha256": "7b39127b219cc70bfd935a4af6b0f2ba83d4b35c916f253c7e942c23ab490f07",
+          "url": "https://deb.debian.org/debian/pool/main/libs/libsemanage/libsemanage_3.8.1.orig.tar.gz"
+        },
+        {
+          "name": "libsemanage_3.8.1.orig.tar.gz.asc",
+          "sha256": "5b4856cb5823fba1b247ff1b5355692706da68a4df61a936d1b33b1f9e9b2f3d",
+          "url": "https://deb.debian.org/debian/pool/main/libs/libsemanage/libsemanage_3.8.1.orig.tar.gz.asc"
+        },
+        {
+          "name": "libsemanage_3.8.1-1.debian.tar.xz",
+          "sha256": "6d1e5bd4d06bbd25ced1b75fba394c3e2157bd604cf1cd33fb581793d70bd7b8",
+          "url": "https://deb.debian.org/debian/pool/main/libs/libsemanage/libsemanage_3.8.1-1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libtext-wrapi18n-perl",
+      "version": "0.06-10",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libtext-wrapi18n-perl_0.06-10.dsc",
+          "sha256": "726c08c23af488c28b70600a5c1632468f1535cb50dcd5255cc153a4f8558ed9",
+          "url": "https://deb.debian.org/debian/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06-10.dsc"
+        },
+        {
+          "name": "libtext-wrapi18n-perl_0.06.orig.tar.gz",
+          "sha256": "432c2a801efe9f12d631124c1163439eac4c99449ba13d80133c45ecacc627f5",
+          "url": "https://deb.debian.org/debian/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06.orig.tar.gz"
+        },
+        {
+          "name": "libtext-wrapi18n-perl_0.06-10.debian.tar.xz",
+          "sha256": "751073476ee62cc3430ff0afcab74a4e02b432199d7612e1fd63105fc89ec378",
+          "url": "https://deb.debian.org/debian/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06-10.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "libzstd",
+      "version": "1.5.7+dfsg-1+deb13u1",
+      "release": "trixie-security",
+      "state": "verified",
+      "files": [
+        {
+          "name": "libzstd_1.5.7+dfsg-1+deb13u1.dsc",
+          "sha256": "32f2d49685864a4f03f639ac59cfd19674b650e1f2b007705b01342cb0fd5cc3",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2Bdfsg-1%2Bdeb13u1.dsc"
+        },
+        {
+          "name": "libzstd_1.5.7+dfsg.orig.tar.xz",
+          "sha256": "0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2Bdfsg.orig.tar.xz"
+        },
+        {
+          "name": "libzstd_1.5.7+dfsg-1+deb13u1.debian.tar.xz",
+          "sha256": "adc44c628b74a7a4eff4fbed4681e8fdc8ffe8e4bc31aa9ea6a41a07a2281d23",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.7%2Bdfsg-1%2Bdeb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "mawk",
+      "version": "1.3.4.20250131-1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "mawk_1.3.4.20250131-1.dsc",
+          "sha256": "147dd01670e2ebf61f3c78470e0025b87d14e69c7ba9cfafd54da32a355dea84",
+          "url": "https://deb.debian.org/debian/pool/main/m/mawk/mawk_1.3.4.20250131-1.dsc"
+        },
+        {
+          "name": "mawk_1.3.4.20250131.orig.tar.gz",
+          "sha256": "51bcb82d577b141d896d9d9c3077d7aaa209490132e9f2b9573ba8511b3835be",
+          "url": "https://deb.debian.org/debian/pool/main/m/mawk/mawk_1.3.4.20250131.orig.tar.gz"
+        },
+        {
+          "name": "mawk_1.3.4.20250131.orig.tar.gz.asc",
+          "sha256": "bc83f127727edb42a91d516770c8d0d3cdb5f6e541aa3cb5213b79dae494db95",
+          "url": "https://deb.debian.org/debian/pool/main/m/mawk/mawk_1.3.4.20250131.orig.tar.gz.asc"
+        },
+        {
+          "name": "mawk_1.3.4.20250131-1.debian.tar.xz",
+          "sha256": "23dea8244bf4f116ec3cd202ab5d4693207d82d986cd0a3d79442b916be4e2b7",
+          "url": "https://deb.debian.org/debian/pool/main/m/mawk/mawk_1.3.4.20250131-1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "netbase",
+      "version": "6.5",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "netbase_6.5.dsc",
+          "sha256": "e8691899f57c06fcc383b0f2214b662137df539227d9d7811dc8223f32ebe4c7",
+          "url": "https://deb.debian.org/debian/pool/main/n/netbase/netbase_6.5.dsc"
+        },
+        {
+          "name": "netbase_6.5.tar.xz",
+          "sha256": "9116047aebbaa1698934052d01c6e09b4c3aed643e93df63d2ddcbec243c26d1",
+          "url": "https://deb.debian.org/debian/pool/main/n/netbase/netbase_6.5.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "release": "trixie-security",
+      "state": "verified",
+      "files": [
+        {
+          "name": "openssl_3.5.7-1~deb13u3.dsc",
+          "sha256": "9cdb0d9daf0773ca5c0f3f5ea1fc59b1106a99e005a5c048948b826e8d3b47e1",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.7-1~deb13u3.dsc"
+        },
+        {
+          "name": "openssl_3.5.7.orig.tar.gz",
+          "sha256": "a8c0d28a529ca480f9f36cf5792e2cd21984552a3c8e4aa11a24aa31aeac98e8",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.7.orig.tar.gz"
+        },
+        {
+          "name": "openssl_3.5.7.orig.tar.gz.asc",
+          "sha256": "d3d082bee3f658c31db53af625eceecf29d777c7010394bed5787ebcc98abdf2",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.7.orig.tar.gz.asc"
+        },
+        {
+          "name": "openssl_3.5.7-1~deb13u3.debian.tar.xz",
+          "sha256": "0a427fdc3e773f4119a7dd5b36d1f0903a163cf4ea15d812bb823b251ff1cbc5",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.7-1~deb13u3.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "openssl",
+      "version": "3.5.9-1~deb13u1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "openssl_3.5.9-1~deb13u1.dsc",
+          "sha256": "b038dfab5ee111242b7439e07c820d228519273e7fd1f514014b039e929aad9f",
+          "url": "https://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9-1~deb13u1.dsc"
+        },
+        {
+          "name": "openssl_3.5.9.orig.tar.gz",
+          "sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+          "url": "https://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9.orig.tar.gz"
+        },
+        {
+          "name": "openssl_3.5.9.orig.tar.gz.asc",
+          "sha256": "bdccf2057a7c4ae377b40e832cb8c632ae8b532d4fb64cc7b843066eee748f89",
+          "url": "https://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9.orig.tar.gz.asc"
+        },
+        {
+          "name": "openssl_3.5.9-1~deb13u1.debian.tar.xz",
+          "sha256": "7d5158a87cd24641316b050de419be4ebddb1f180afd7ebaa3bc990036c38ec6",
+          "url": "https://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9-1~deb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "pam",
+      "version": "1.7.0-5",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "pam_1.7.0-5.dsc",
+          "sha256": "5c127aa18c7cb52ec9ee91fa2099453b3a851bcc0088e79045384a2a508b341c",
+          "url": "https://deb.debian.org/debian/pool/main/p/pam/pam_1.7.0-5.dsc"
+        },
+        {
+          "name": "pam_1.7.0.orig.tar.xz",
+          "sha256": "57dcd7a6b966ecd5bbd95e1d11173734691e16b68692fa59661cdae9b13b1697",
+          "url": "https://deb.debian.org/debian/pool/main/p/pam/pam_1.7.0.orig.tar.xz"
+        },
+        {
+          "name": "pam_1.7.0.orig.tar.xz.asc",
+          "sha256": "7a8ea18ec7d9dd1f8cbf9055c32128cbca8241aa63e9fea44d56ce6f0e15e441",
+          "url": "https://deb.debian.org/debian/pool/main/p/pam/pam_1.7.0.orig.tar.xz.asc"
+        },
+        {
+          "name": "pam_1.7.0-5.debian.tar.xz",
+          "sha256": "d776d7cb6fc8b08273f96b7f843299356ef13c6756e30468c594ab28faf1701c",
+          "url": "https://deb.debian.org/debian/pool/main/p/pam/pam_1.7.0-5.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "perl",
+      "version": "5.40.1-6+deb13u1",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "perl_5.40.1-6+deb13u1.dsc",
+          "sha256": "92d1cfb32167d77fada7284f1c291de72f93eb896f5cfd58247d020182b403a8",
+          "url": "https://deb.debian.org/debian/pool/main/p/perl/perl_5.40.1-6%2Bdeb13u1.dsc"
+        },
+        {
+          "name": "perl_5.40.1.orig-regen-configure.tar.xz",
+          "sha256": "4ea023d08101443f6ed9dc3bdd9bb5f5e08087678dc9e443d195df22da36209a",
+          "url": "https://deb.debian.org/debian/pool/main/p/perl/perl_5.40.1.orig-regen-configure.tar.xz"
+        },
+        {
+          "name": "perl_5.40.1.orig.tar.xz",
+          "sha256": "dfa20c2eef2b4af133525610bbb65dd13777ecf998c9c5b1ccf0d308e732ee3f",
+          "url": "https://deb.debian.org/debian/pool/main/p/perl/perl_5.40.1.orig.tar.xz"
+        },
+        {
+          "name": "perl_5.40.1-6+deb13u1.debian.tar.xz",
+          "sha256": "5ee76db601d6f4638433ab9b0f5bd5cfb15b102a79d902ff282e762becb7e724",
+          "url": "https://deb.debian.org/debian/pool/main/p/perl/perl_5.40.1-6%2Bdeb13u1.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "pinentry",
+      "version": "1.3.1-2",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "pinentry_1.3.1-2.dsc",
+          "sha256": "368802b3766c8bc619f1902b72dd2dddf3b745a92fed18a051560a211e4856a1",
+          "url": "https://deb.debian.org/debian/pool/main/p/pinentry/pinentry_1.3.1-2.dsc"
+        },
+        {
+          "name": "pinentry_1.3.1.orig.tar.bz2",
+          "sha256": "bc72ee27c7239007ab1896c3c2fae53b076e2c9bd2483dc2769a16902bce8c04",
+          "url": "https://deb.debian.org/debian/pool/main/p/pinentry/pinentry_1.3.1.orig.tar.bz2"
+        },
+        {
+          "name": "pinentry_1.3.1.orig.tar.bz2.asc",
+          "sha256": "bc51c827206fb48de8003bd09dec6be7e28193f772459a505b7d7483669b4b9b",
+          "url": "https://deb.debian.org/debian/pool/main/p/pinentry/pinentry_1.3.1.orig.tar.bz2.asc"
+        },
+        {
+          "name": "pinentry_1.3.1-2.debian.tar.xz",
+          "sha256": "7b6174d6469bb15555cbcee453ad7a61e4c2532b2d7ed1ad47b36fe61e6ff1a7",
+          "url": "https://deb.debian.org/debian/pool/main/p/pinentry/pinentry_1.3.1-2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "procps",
+      "version": "2:4.0.4-9",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "procps_4.0.4-9.dsc",
+          "sha256": "0ea43605b8d5d7ac4306af0dcd2d01e237cbaba6603b0cf248dd7cfd4364ac7a",
+          "url": "https://deb.debian.org/debian/pool/main/p/procps/procps_4.0.4-9.dsc"
+        },
+        {
+          "name": "procps_4.0.4.orig.tar.xz",
+          "sha256": "22870d6feb2478adb617ce4f09a787addaf2d260c5a8aa7b17d889a962c5e42e",
+          "url": "https://deb.debian.org/debian/pool/main/p/procps/procps_4.0.4.orig.tar.xz"
+        },
+        {
+          "name": "procps_4.0.4-9.debian.tar.xz",
+          "sha256": "4821ca009f83b05522bc97ddac82661898938323ef0808416bca7830ce19bd97",
+          "url": "https://deb.debian.org/debian/pool/main/p/procps/procps_4.0.4-9.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "rust-sequoia-sqv",
+      "version": "1.3.0-3",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "rust-sequoia-sqv_1.3.0-3.dsc",
+          "sha256": "98ad852ed30d42d3b0d6ce40d2f56a96fb443cc6fa2caeaa12516fe5bbe544af",
+          "url": "https://deb.debian.org/debian/pool/main/r/rust-sequoia-sqv/rust-sequoia-sqv_1.3.0-3.dsc"
+        },
+        {
+          "name": "rust-sequoia-sqv_1.3.0.orig.tar.gz",
+          "sha256": "8924571d26720b245292ad3c450e4061fcb24890461874790549747bffa35e60",
+          "url": "https://deb.debian.org/debian/pool/main/r/rust-sequoia-sqv/rust-sequoia-sqv_1.3.0.orig.tar.gz"
+        },
+        {
+          "name": "rust-sequoia-sqv_1.3.0-3.debian.tar.xz",
+          "sha256": "be04e0365bc1206617a3e55d507bfce2e972819fb737e23a1112a717cc89b9bc",
+          "url": "https://deb.debian.org/debian/pool/main/r/rust-sequoia-sqv/rust-sequoia-sqv_1.3.0-3.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "sensible-utils",
+      "version": "0.0.25",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "sensible-utils_0.0.25.dsc",
+          "sha256": "7d0deb8fca88c2e095a838b4ba2443c5c07f1501907b331a7ef051178c90a5a8",
+          "url": "https://deb.debian.org/debian/pool/main/s/sensible-utils/sensible-utils_0.0.25.dsc"
+        },
+        {
+          "name": "sensible-utils_0.0.25.tar.xz",
+          "sha256": "b905fcb981397db693bbcdda2ba9af712552a092f3bacd621112ccc98ddce4bd",
+          "url": "https://deb.debian.org/debian/pool/main/s/sensible-utils/sensible-utils_0.0.25.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "sysvinit",
+      "version": "3.14-4",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "sysvinit_3.14-4.dsc",
+          "sha256": "1cfe65682218077e6f76011f0c5caacc9f2ab214d55893307d4a54c93312ac92",
+          "url": "https://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.14-4.dsc"
+        },
+        {
+          "name": "sysvinit_3.14.orig.tar.gz",
+          "sha256": "4e90a148707cf64113fc97343c053f9c0c9589551936b053999dcc69731f295f",
+          "url": "https://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.14.orig.tar.gz"
+        },
+        {
+          "name": "sysvinit_3.14-4.debian.tar.xz",
+          "sha256": "2ba0aa763232112696bce50ee5acc707a515fcbd5b2c194193bfa7a0a525bff6",
+          "url": "https://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.14-4.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "ucf",
+      "version": "3.0052",
+      "release": "trixie",
+      "state": "verified",
+      "files": [
+        {
+          "name": "ucf_3.0052.dsc",
+          "sha256": "9117f54533d23ad74371e91c3038e13b1aa0fabd51a382f47a5af81e9b5ee591",
+          "url": "https://deb.debian.org/debian/pool/main/u/ucf/ucf_3.0052.dsc"
+        },
+        {
+          "name": "ucf_3.0052.tar.xz",
+          "sha256": "94130b4840618a65543ca4c12f4de062081008f42f36d0abfbd75098ebe9a7eb",
+          "url": "https://deb.debian.org/debian/pool/main/u/ucf/ucf_3.0052.tar.xz"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "xz-utils",
+      "version": "5.8.1-1+deb13u2",
+      "release": "trixie-security",
+      "state": "verified",
+      "files": [
+        {
+          "name": "xz-utils_5.8.1-1+deb13u2.dsc",
+          "sha256": "f02574465dcb7da3d5b7bdfc20ea350248c3371b0df36bb005152af80d61cdfc",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/x/xz-utils/xz-utils_5.8.1-1%2Bdeb13u2.dsc"
+        },
+        {
+          "name": "xz-utils_5.8.1.orig.tar.xz",
+          "sha256": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/x/xz-utils/xz-utils_5.8.1.orig.tar.xz"
+        },
+        {
+          "name": "xz-utils_5.8.1.orig.tar.xz.asc",
+          "sha256": "4138f4ceca1aa7fd2085fb15a23f6d495d27bca6d3c49c429a8520ea622c27ae",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/x/xz-utils/xz-utils_5.8.1.orig.tar.xz.asc"
+        },
+        {
+          "name": "xz-utils_5.8.1-1+deb13u2.debian.tar.xz",
+          "sha256": "7dfcff43a8035561c4860a4893f7cf9de5e977e79a90aee4d101053e21912cb0",
+          "url": "https://deb.debian.org/debian-security/pool/updates/main/x/xz-utils/xz-utils_5.8.1-1%2Bdeb13u2.debian.tar.xz"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "debianSnapshotSource": {
+    "name": "base-files",
+    "version": "13.8+deb13u7",
+    "files": [
+      {
+        "name": "base-files_13.8+deb13u7.dsc",
+        "sha1": "09c6e9bef6e1c0234e4cd91d2a7ac5d52f6dc8b3",
+        "sha256": "6240b5a02fc32bd6d925bb7776e00c467e80d930f8cf3c4a20c299ce692dc7e4",
+        "url": "https://snapshot.debian.org/file/09c6e9bef6e1c0234e4cd91d2a7ac5d52f6dc8b3"
+      },
+      {
+        "name": "base-files_13.8+deb13u7.tar.xz",
+        "sha1": "967e7c01534a5ffee64590239c8c22371619c1aa",
+        "sha256": "be32803b9408ac9aa46b96f68c83ee45e88d04d89854a87999986efc4cb34c69",
+        "url": "https://snapshot.debian.org/file/967e7c01534a5ffee64590239c8c22371619c1aa"
+      }
+    ]
+  },
+  "additionalPgdgSources": [
+    {
+      "package": "postgresql-15",
+      "version": "15.20-1.pgdg13+1",
+      "files": [
+        {
+          "name": "postgresql-15_15.20-1.pgdg13+1.dsc",
+          "sha256": "952807b8b030026333d9fd0b34bdec3cae46ca216a4450d5e6658a1733e85cc8",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-15/postgresql-15_15.20-1.pgdg13%2B1.dsc"
+        },
+        {
+          "name": "postgresql-15_15.20.orig.tar.bz2",
+          "sha256": "30e65cbbb771a39b553ed2df7e65622e65647aed55dbc19bd0fe853ff0a08442",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-15/postgresql-15_15.20.orig.tar.bz2"
+        },
+        {
+          "name": "postgresql-15_15.20-1.pgdg13+1.debian.tar.xz",
+          "sha256": "9f9dcb21eba8fa539b6637c2e292c153c34c8d0b202fb27eb2f3f1a3e83af1d7",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-15/postgresql-15_15.20-1.pgdg13%2B1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "package": "postgresql-18",
+      "version": "18.7-1.pgdg13+2",
+      "files": [
+        {
+          "name": "postgresql-18_18.7-1.pgdg13+2.dsc",
+          "sha256": "26ffce68925200ef1ce8f45237f407833635e21b694f2fe081a45bdd37da8537",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-18_18.7-1.pgdg13%2B2.dsc"
+        },
+        {
+          "name": "postgresql-18_18.7.orig.tar.bz2",
+          "sha256": "441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-18_18.7.orig.tar.bz2"
+        },
+        {
+          "name": "postgresql-18_18.7-1.pgdg13+2.debian.tar.xz",
+          "sha256": "ebb52062d8c5d16f15db841fa36a6dbd1b5a1dc56ae74d9dbe8388d4179e210d",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18/postgresql-18_18.7-1.pgdg13%2B2.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "package": "postgresql-common",
+      "version": "294.pgdg13+2",
+      "files": [
+        {
+          "name": "postgresql-common_294.pgdg13+2.dsc",
+          "sha256": "6aa55a887ff9bc992fa2ad67f354782087eba49d533ffcec1540c907bae51289",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-common/postgresql-common_294.pgdg13%2B2.dsc"
+        },
+        {
+          "name": "postgresql-common_294.pgdg13+2.tar.xz",
+          "sha256": "edcdf5a8df2b63932e2dd17a6fe26f28bf3cdb6da4b1f50327fa8a41f18b4877",
+          "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-common/postgresql-common_294.pgdg13%2B2.tar.xz"
+        }
+      ]
+    }
+  ],
+  "additionalAlpineSources": [
+    {
+      "package": "alpine-baselayout",
+      "version": "3.7.0-r0",
+      "aportsCommit": "540d8477019887cc6534152e92c3b12676e35d7b",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/APKBUILD",
+        "sha256": "8909de40115e389d48f1d78315d9ffcbd2abc9c863b7d93782e78b51c6f0db00"
+      },
+      "files": [
+        {
+          "name": "crontab",
+          "sha512": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/crontab"
+        },
+        {
+          "name": "color_prompt.sh.disabled",
+          "sha512": "558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/color_prompt.sh.disabled"
+        },
+        {
+          "name": "20locale.sh",
+          "sha512": "03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/20locale.sh"
+        },
+        {
+          "name": "aliases.conf",
+          "sha512": "bfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/aliases.conf"
+        },
+        {
+          "name": "blacklist.conf",
+          "sha512": "0a1e1afa580751e80bf26057b65fadffe269c0552e7a1903de498f94973ba3da8453b51f25e649968ca5f4841266f5ccf951700fa28465a8614b83d07344de60",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/blacklist.conf"
+        },
+        {
+          "name": "i386.conf",
+          "sha512": "49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/i386.conf"
+        },
+        {
+          "name": "group",
+          "sha512": "b5eb01165c714861e860f17c0156911ff882a9010306b7fc4cdb22251acf8b1c91a3fa1d44cc41cb3d9b50892e2f98f43da57b002c5c33200c1bf49c3d2d587d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/group"
+        },
+        {
+          "name": "inittab",
+          "sha512": "37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/inittab"
+        },
+        {
+          "name": "passwd",
+          "sha512": "f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/passwd"
+        },
+        {
+          "name": "profile",
+          "sha512": "4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/540d8477019887cc6534152e92c3b12676e35d7b/main/alpine-baselayout/profile"
+        },
+        {
+          "name": "protocols-6.4",
+          "sha512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+          "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols"
+        },
+        {
+          "name": "services-6.4",
+          "sha512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+          "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "alpine-baselayout",
+      "version": "3.7.2-r1",
+      "aportsCommit": "60a7585bbab2fa0f762504eb617dbca90216e31f",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/APKBUILD",
+        "sha256": "aef255516b71e39109860b92eb027a0986d90197427fb93ec91ebcd04bf59763"
+      },
+      "files": [
+        {
+          "name": "crontab",
+          "sha512": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/crontab"
+        },
+        {
+          "name": "color_prompt.sh.disabled",
+          "sha512": "558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/color_prompt.sh.disabled"
+        },
+        {
+          "name": "20locale.sh",
+          "sha512": "03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/20locale.sh"
+        },
+        {
+          "name": "usr_merge_nag.sh",
+          "sha512": "a3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/usr_merge_nag.sh"
+        },
+        {
+          "name": "aliases.conf",
+          "sha512": "bfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/aliases.conf"
+        },
+        {
+          "name": "blacklist.conf",
+          "sha512": "b5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/blacklist.conf"
+        },
+        {
+          "name": "i386.conf",
+          "sha512": "49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/i386.conf"
+        },
+        {
+          "name": "group",
+          "sha512": "b5eb01165c714861e860f17c0156911ff882a9010306b7fc4cdb22251acf8b1c91a3fa1d44cc41cb3d9b50892e2f98f43da57b002c5c33200c1bf49c3d2d587d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/group"
+        },
+        {
+          "name": "inittab",
+          "sha512": "37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/inittab"
+        },
+        {
+          "name": "passwd",
+          "sha512": "f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/passwd"
+        },
+        {
+          "name": "profile",
+          "sha512": "4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/profile"
+        },
+        {
+          "name": "protocols-6.4",
+          "sha512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+          "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols"
+        },
+        {
+          "name": "services-6.4",
+          "sha512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+          "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+        },
+        {
+          "name": "hier.7",
+          "sha512": "1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/hier.7"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "apk-tools",
+      "version": "2.14.9-r3",
+      "aportsCommit": "a75f93ccd6e481eaf60f204061ac34bf04e3a598",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/a75f93ccd6e481eaf60f204061ac34bf04e3a598/main/apk-tools/APKBUILD",
+        "sha256": "b5a15f1cf79f4ec1dc75997abfde36e0bef3dd99473cf47d5ee5402c1c51df50"
+      },
+      "files": [
+        {
+          "name": "apk-tools-v2.14.9.tar.gz",
+          "sha512": "835c43190a2f72e78f269d115e93cc8baae21b87df7b86a7e9bc37e571dc176aeb9e743a512e659743a99d918117811f2b091319d640ba192ed4a1e360d5513c",
+          "url": "https://gitlab.alpinelinux.org/alpine/apk-tools/-/archive/v2.14.9/apk-tools-v2.14.9.tar.gz"
+        },
+        {
+          "name": "_apk",
+          "sha512": "92d5ee1edaae8e9bf32938e6b901e2a6f97530fcb6493060acfbb8883bf8bc825462f2e8ce6a6cfeba43acb4dd6d36acd33d060a4bce3907562e60c7cdb65e5f",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/a75f93ccd6e481eaf60f204061ac34bf04e3a598/main/apk-tools/_apk"
+        },
+        {
+          "name": "backport-libfetch-netrc.patch",
+          "sha512": "93c88801587e5c184b6a1da9114ab921b80bc0c699d7ccd0a1754826eb6b151e2c935d0bc1edb9f40e4f78947e10fe79bd49ca3ca2fa6ac59b90499ec82e0c97",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/a75f93ccd6e481eaf60f204061ac34bf04e3a598/main/apk-tools/backport-libfetch-netrc.patch"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "apk-tools",
+      "version": "3.0.9-r0",
+      "aportsCommit": "13685e8f2cf1c103cbba2fb9efcfcf19f4918df0",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/13685e8f2cf1c103cbba2fb9efcfcf19f4918df0/main/apk-tools/APKBUILD",
+        "sha256": "092d5c1a4957bf585a4c9d27a7c68cfa07e54cffeac57b1eec154675d54d50b0"
+      },
+      "files": [
+        {
+          "name": "apk-tools-v3.0.9.tar.gz",
+          "sha512": "933f9a3645e225a8e433951e57fce979d68a933b5cc066591f5da35c561c07ea476c0ada184fa81ab8eea1431f9b475735ad68c598072e26c0a74debf65a680f",
+          "url": "https://gitlab.alpinelinux.org/alpine/apk-tools/-/archive/v3.0.9/apk-tools-v3.0.9.tar.gz"
+        },
+        {
+          "name": "repo-hash-sha1.patch",
+          "sha512": "6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/13685e8f2cf1c103cbba2fb9efcfcf19f4918df0/main/apk-tools/repo-hash-sha1.patch"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "ca-certificates",
+      "version": "20250911-r0",
+      "aportsCommit": "f626b79f972258e59cbb84ba261ae34cec8637be",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/f626b79f972258e59cbb84ba261ae34cec8637be/main/ca-certificates/APKBUILD",
+        "sha256": "4b3bca01645ada5dd3910e9e83b0f63541e87a8604921be0b73cc08c1c181370"
+      },
+      "files": [
+        {
+          "name": "ca-certificates-20250911.tar.bz2",
+          "sha512": "38bad06d33b85e20c2939b9699800b7fccabe2275120ca93fee4ef04f723b69646ad20180fb85f2cc9a7b73c5ef7e3d12c5551479634b05bfaed6d130db36073",
+          "url": "https://gitlab.alpinelinux.org/alpine/ca-certificates/-/archive/20250911/ca-certificates-20250911.tar.bz2"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "ca-certificates",
+      "version": "20261020-r0",
+      "aportsCommit": "e78f5987166c6ffbe23f6472e2e8f040298fe2da",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates/APKBUILD",
+        "sha256": "7b35fb8e11790105578f47d57a3b22831227b0d8ad7d064e575bad146023f3da"
+      },
+      "files": [
+        {
+          "name": "ca-certificates-20261020.tar.bz2",
+          "sha512": "d28eb01751b1a914ffb5d8cb99e662f0a35a95148c21dcf98de1ab3108b54db9714a99472d07715023867f4f76a21f2a79a2bc1c7e9876ce5167fdd865ad2dd7",
+          "url": "https://gitlab.alpinelinux.org/alpine/ca-certificates/-/archive/20261020/ca-certificates-20261020.tar.bz2"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "gcc",
+      "version": "14.2.0-r6",
+      "aportsCommit": "fbf60319be3bbaf6dd32ef55cc6fb7189e05c266",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/APKBUILD",
+        "sha256": "4964b49bca5e2bb15f59a00dc3338417b9fa3c75066a55d367eb008135078e0b"
+      },
+      "files": [
+        {
+          "name": "gcc-14.2.0.tar.xz",
+          "sha512": "932bdef0cda94bacedf452ab17f103c0cb511ff2cec55e9112fc0328cbf1d803b42595728ea7b200e0a057c03e85626f937012e49a7515bc5dd256b2bf4bc396",
+          "url": "https://gcc.gnu.org/pub/gcc/releases/gcc-14.2.0/gcc-14.2.0.tar.xz"
+        },
+        {
+          "name": "0001-posix_memalign.patch",
+          "sha512": "1ecffba1b07d60e1b4422302b032bbea918b674c8e12b30aa6965b544d700ce86b61e9f7b8d402c6caf59257f491a394dd0912f0948565d6eae9335ee54f3b35",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0001-posix_memalign.patch"
+        },
+        {
+          "name": "0002-gcc-poison-system-directories.patch",
+          "sha512": "1d102a7b17683909dde4d8591dd889149299e77a2b2003cdc0635dc816666be940e41ae534b469485391a9bed183cd5cd337f130e4e1ecb62cb9ad86c4a081db",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0002-gcc-poison-system-directories.patch"
+        },
+        {
+          "name": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+          "sha512": "3f24bb6a50d3c45b71ea05590e32fe3e69b91377ab185352891d5035c76ed193117c6d0b314a4c364bcf136b9a9dd5c926d6c7c30ab436976c121ebfea8d3ddd",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0003-specs-turn-on-Wl-z-now-by-default.patch"
+        },
+        {
+          "name": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+          "sha512": "17a2993027d3ddf8595952ebcae425695ddc7b1cf73b384d2e55fddecb9cbf3f6482860a502ff69b14075e12badf27300fd3039f3a9005e851fd8d121d258c2b",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch"
+        },
+        {
+          "name": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+          "sha512": "444550e55491ff89fe8cbbb4b73d017c9c147cdce1ad5c0561fe7d6ab3834515a814c7676c408cfeec18e1aaace27b3c26a2ffe4a75042285df5124976c38672",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch"
+        },
+        {
+          "name": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+          "sha512": "5a5f57e4e45745bb4d9d63d7d410fe9dd56ce12dbd70c376dd45015909307faf02391e75368e4e7404591614a874cee41b20652cf27be234765d6db97ceb4e7e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0006-Enable-Wformat-and-Wformat-security-by-default.patch"
+        },
+        {
+          "name": "0007-Enable-Wtrampolines-by-default.patch",
+          "sha512": "3a2b22388398a93dae7787e794cd580b9c577326f286241e086120c1fcfdd9228c2e00407088ebb163fb1acc21722c199071343551c989a958dc3c845b15132d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0007-Enable-Wtrampolines-by-default.patch"
+        },
+        {
+          "name": "0008-Disable-ssp-on-nostdlib-nodefaultlibs-and-ffreestand.patch",
+          "sha512": "7535de1c552544e3a51cbb00b5e08ac59edbf3bdcfce2a63b9f319fada3f3676f47e3a00c75d91bcefd14500555ea0844f18c130ff46b20f416ea76071e5af39",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0008-Disable-ssp-on-nostdlib-nodefaultlibs-and-ffreestand.patch"
+        },
+        {
+          "name": "0009-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+          "sha512": "93d03afd83dee5f7129c36a7b81fa8fd323476507e2f53a4fbe40a026037e7dfafa23591145d7af5848d9a322d212497947a0f58ef828734552e6a6dabd00cfa",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0009-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch"
+        },
+        {
+          "name": "0010-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+          "sha512": "da9eaf2f0ddbec5ee14dc26053936587e6c76fbf16846db804a18cf4d318579426ebcc566aed02daf8e34f60c08b61f5d3959305886dca9bbcdc84db057258d9",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0010-Don-t-declare-asprintf-if-defined-as-a-macro.patch"
+        },
+        {
+          "name": "0011-libiberty-copy-PIC-objects-during-build-process.patch",
+          "sha512": "35b9aafe7eee8138cb7aad7164a8f77c15ccdce26843cee78b5871ef91d76cad22ed0871b20f51c4b89b71afd9cfe4ba4227086e158c466558513708fe7d2a1a",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0011-libiberty-copy-PIC-objects-during-build-process.patch"
+        },
+        {
+          "name": "0012-libgcc_s.patch",
+          "sha512": "9d43f844fad0ac6e1c35a2b6f461f9278ae09e468f2c9ae8adc43accbe6934994aa10d3a433644d1393a4a76e3caed69e3191db7f3c0c24b4e7a0a0a0cbac3f1",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0012-libgcc_s.patch"
+        },
+        {
+          "name": "0013-nopie.patch",
+          "sha512": "91dde3079c1400c124ab5604597f5857185d075809649603aa3641a4581b34029bfcbd4281a5bd925d1c5e6e3b1f5f3322efda34345c6930652d685a6c9525f4",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0013-nopie.patch"
+        },
+        {
+          "name": "0014-ada-fix-shared-linking.patch",
+          "sha512": "0b50ad15115192699efa9fda3d4fb1c2fa95da06d7880ba34615b40c19a8256e1fe364da39f5c70dc22fbccf21db2de5900932afef68948722eeb25e435262f8",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0014-ada-fix-shared-linking.patch"
+        },
+        {
+          "name": "0015-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+          "sha512": "00097c7106625ccf02149a757366f434c48f2abe824bb8b4bf067d29308889cb6039a5e5b2d3bd2683617693b47707d549252c56eea6bc3cdc2450a8d14f46a7",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0015-build-fix-CXXFLAGS_FOR_BUILD-passing.patch"
+        },
+        {
+          "name": "0016-add-fortify-headers-paths.patch",
+          "sha512": "7f0bc42b93a389b614054e700b851abfbc53db391aa10cbdf6990d41396b293af78980bb39f1cf0967184d3fbf3d46ac7c7f096717b8f193ea34cbf7f37d7e91",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0016-add-fortify-headers-paths.patch"
+        },
+        {
+          "name": "0017-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+          "sha512": "0841acbce81250f8cb140a75ff62958dfcab3bed792822baf1fe4193dd62633648343f4b66df886c12338eed88a98e591b968131416460f9f0274046019bb8ef",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0017-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch"
+        },
+        {
+          "name": "0018-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+          "sha512": "589d538bdf692559e475e53c79869734dede0eb15228cab9ca901c9db81b0e78a0e532b20dfb05ca584ea19ff4bedd83e139ddca912a26b446c5eb6905180536",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0018-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch"
+        },
+        {
+          "name": "0019-aarch64-disable-multilib-support.patch",
+          "sha512": "2213e07bab6f5d8d3d39c732f5385f46cc8f0c84e35054139fdaf13051252d7bf11f647f54aa8456b532166b008fff0656d8f41278e34ba868dd6fe427427a3a",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0019-aarch64-disable-multilib-support.patch"
+        },
+        {
+          "name": "0020-s390x-disable-multilib-support.patch",
+          "sha512": "a9567947471c3ba8a547a79c55e183974554bf823d9a97a165c966d7b3caad8789980e096e3b78452ece5de062bd9bb006af464bbf0c5a35b689eac3ee21e5c5",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0020-s390x-disable-multilib-support.patch"
+        },
+        {
+          "name": "0021-ppc64-le-disable-multilib-support.patch",
+          "sha512": "f382eb5f7c2c60c5a23fac587c9629a3059d7be0898e97a1feaf9b9cbe1ef4693cc1177eb29333e8b7944fa17487478e73958be45d5782ccb9ef501961fb9a96",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0021-ppc64-le-disable-multilib-support.patch"
+        },
+        {
+          "name": "0022-x86_64-disable-multilib-support.patch",
+          "sha512": "44ab86feb8e41e7c2b2e27accdf46194c9b80ee6a39543303dc04824f669d9fad182aabd40c9c7f6c265cf9bb71be830c257be115dc9d701d54eca3aa9ef174e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0022-x86_64-disable-multilib-support.patch"
+        },
+        {
+          "name": "0023-riscv-disable-multilib-support.patch",
+          "sha512": "abf845792433a21fed5dd06167b9f6cf5e8f8026a409acce93824e466c5148e192bf5f404a271931fe4b65283499329bf67bb01019f2f3e02501f20619404e6c",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0023-riscv-disable-multilib-support.patch"
+        },
+        {
+          "name": "0024-always-build-libgcc_eh.a.patch",
+          "sha512": "ab88a2f63e3545bbc36537aa9a86f2c6c35e41bbf702d6e13743a405cdac4f901eed5737189b780da96647fea9f5d863fdc76373f25a00064106dcb5514d6d87",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0024-always-build-libgcc_eh.a.patch"
+        },
+        {
+          "name": "0025-ada-libgnarl-compatibility-for-musl.patch",
+          "sha512": "8fdbe0c8bf4ca60f458a33e59027de03d15ac91933fe46d8ca62119346d20b9bc2447c0bf22bceb63d0cf8613ab61512d9197f4e6c2224af473b63ef9f254295",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0025-ada-libgnarl-compatibility-for-musl.patch"
+        },
+        {
+          "name": "0026-ada-musl-support-fixes.patch",
+          "sha512": "684bf2db12aa45e8db7a895ab0f227b4e4351f611b4fcc6e1745d7ad94d31b3554f39d8cf9e2203520b3c6ee35cf309b417d4a842e7a8cd55a2b2accb23f2f24",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0026-ada-musl-support-fixes.patch"
+        },
+        {
+          "name": "0027-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+          "sha512": "3f9a406d7d2ce34951215ffbcadb49a45e55ad5c24ab9097c0e5e92383e43b876872ccd2a7e7def2833ab204975ee5733f8bcf90934db9fa9c4f6f56c62081f6",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0027-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch"
+        },
+        {
+          "name": "0028-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+          "sha512": "720a4001f9a1fa4122e456077ecff8d3eb8af7c83d0a81f9da6a6cca05b23664206a82a349e34482c48bfe40e99aa5f21567613d0913f6a24f282bc84a994496",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0028-configure-fix-detection-of-atomic-builtins-in-libato.patch"
+        },
+        {
+          "name": "0029-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+          "sha512": "2044c23b23726965c0a6fd39f616cc464badd650947cb40495eeabd906a3af629878c1d28b403b8eb46b30a1a0ba39083023290d62f0c99ccf070063226e3f8f",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0029-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch"
+        },
+        {
+          "name": "0030-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+          "sha512": "58e8415612e1042329ad114471852c19f6bf15bf3bfd7cd81ceeafa75778bcc28410a01071a7c8cbf12b8f549acd85723215772813deedb8f266e28b9e01a353",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0030-gdc-unconditionally-link-libgphobos-against-libucont.patch"
+        },
+        {
+          "name": "0031-druntime-link-against-libucontext-on-all-platforms.patch",
+          "sha512": "d47b559075f40d526235f47b91da1d0cf6bfe6c5b7311bbfe08af9dd6e8f27e6c7cd82e3b2d529aab0536246fc56e2d42c089b22cacb0e7f09ca4a9d07556994",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0031-druntime-link-against-libucontext-on-all-platforms.patch"
+        },
+        {
+          "name": "0032-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+          "sha512": "b325035cb7122d79c6b42ca6d3fc9e02319ed2f7cddb0639dff25d2798d2ce63812cd623462cdf95e21c9ffbf2412193f8b9fc89a4c36fa5a6a041661ac7399d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0032-libgnat-time_t-is-always-64-bit-on-musl-libc.patch"
+        },
+        {
+          "name": "0033-libphobos-do-not-use-LFS64-symbols.patch",
+          "sha512": "c474f34e6f9a4239d486a65141a133dbe8ce91427d502a57a9fd6eb403478a2b5715ba74f24c1cc0761e16eec77ba2c1ca921fb7d7bc1e040fc3703fc9559e75",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0033-libphobos-do-not-use-LFS64-symbols.patch"
+        },
+        {
+          "name": "0034-libgo-fix-lfs64-use.patch",
+          "sha512": "c4482ffc36e7894b2140800159f4cbc9a3e9011e43a69b69f4fa92d5a11e2ee645c7e21df4423dd1e0636e8890849a5719647bfbdf84f951d638f8f488cb718c",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0034-libgo-fix-lfs64-use.patch"
+        },
+        {
+          "name": "0035-loongarch-disable-multilib-support.patch",
+          "sha512": "65df1d489e8d07a811f39e27fd29e3b2b4164fbc2c5fdc16a5142886d94a96e3fb28ccf4f20dd297ba6540ef8ea1ac3eb65a4279494639bf2f0f8376a3896cc3",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0035-loongarch-disable-multilib-support.patch"
+        },
+        {
+          "name": "0036-libphobos-add-riscv64-and-loongarch64-support.patch",
+          "sha512": "06f64544fd8bc4b6c8b06410c5198aa8fb4e82c232afc0cad83b2c69ac5d39399968206defa78297222700cd18e7fd7e8244afa76d343406a01f657c86306453",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0036-libphobos-add-riscv64-and-loongarch64-support.patch"
+        },
+        {
+          "name": "0037-arm-fix-signedness-of-vld1q-intrinsic-parms.patch",
+          "sha512": "a30148fb2cfa9a5800df4aed73f6b1b3b5d5817d768835a2574216f5818e6d6070199bacfe964f0d15b70eab7e2310c40b55e354f65360efce90e15d40287639",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0037-arm-fix-signedness-of-vld1q-intrinsic-parms.patch"
+        },
+        {
+          "name": "fix-arm64.patch",
+          "sha512": "00319c9770362520e8e93bd03fda1769dfa3622eba77d620e11d8af45a38e6d804a5e924046ae388e1cfaea605696e89c343fca507aaaa5edd58d80744fff14f",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/fix-arm64.patch"
+        },
+        {
+          "name": "ppc64le-quadmath.patch",
+          "sha512": "815265826742400f86336f0c2d3e4edc37398dbc6505ee81107c0103c13ac0f406cff851438d2323033c6c6d0c0323765ee15b975eab8d1dd465f9e988168fb9",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/ppc64le-quadmath.patch"
+        },
+        {
+          "name": "riscv64-improve-build-time.patch",
+          "sha512": "ea55e0fa6813fc95c4ca2e87f059182edc54dc61515ebb92bf6eb31dbbd176d0fe81edcc7ea28d32f84ca37e8d48a544623d3d9bc94aa41ffc0859326a616aa2",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/riscv64-improve-build-time.patch"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "gcc",
+      "version": "15.2.0-r5",
+      "aportsCommit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/APKBUILD",
+        "sha256": "71d831dbef88c2b0ff7b36b7422e878a07751419583a44b06cda2e561cdb82d4"
+      },
+      "files": [
+        {
+          "name": "gcc-15.2.0.tar.xz",
+          "sha512": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+          "url": "https://gcc.gnu.org/pub/gcc/releases/gcc-15.2.0/gcc-15.2.0.tar.xz"
+        },
+        {
+          "name": "0001-posix_memalign.patch",
+          "sha512": "fd5cebc5deb1d588583424acbc1b5a6d8d6f5b1bfa9f4bdbc082cfd406723f423d87011ee30e04ed18128a7ed8021cbfc9262becff5419125dc1afb6f407defa",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0001-posix_memalign.patch"
+        },
+        {
+          "name": "0002-gcc-poison-system-directories.patch",
+          "sha512": "6634004cb9feea9ee0d063d6b6984d7db3b10c692b6139bb99169a4f2d74f0e10b5ca0ab31ce346ffef34b8eb9c3f536aa4d94bce1b27f8e0b8a9fc5cc4b7057",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0002-gcc-poison-system-directories.patch"
+        },
+        {
+          "name": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+          "sha512": "37e089791dbcbad73af866b662cda611dc0970d93e28251c7a9aa898db3b96446654e8b778d7866eb8550ba7f4a57cf22e8514d562bfed0c66613e65550d9c85",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0003-specs-turn-on-Wl-z-now-by-default.patch"
+        },
+        {
+          "name": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+          "sha512": "d4d5bfeb20a9fac968f37497d86d7eff4a9ac863e015dadbffae24c08236f5efde69b615d95191e2546672ce2d4b30d3627528c64a83fc64b715e8fa6fd4c372",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch"
+        },
+        {
+          "name": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+          "sha512": "4806687c806154dd3d5423ea9ef1203db344dfb8fd21f3eb3543d9f05f4dc01aacc4f012f45db8e890eeddc7b1c75ec06a6b29e29a1ef7b9ec6f853d1854cfd0",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch"
+        },
+        {
+          "name": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+          "sha512": "6b225df0dd76339b06d5efbe07edd6648391a7b9415a219041189c35c084ceffe8fb96b2660d60d62099e7afdfeb8e053622a2b6660d2e8a13adb924f4bc8c8a",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0006-Enable-Wformat-and-Wformat-security-by-default.patch"
+        },
+        {
+          "name": "0007-Enable-Wtrampolines-by-default.patch",
+          "sha512": "e419b7f20a74384bfb1ac792e3625f9bfe69f8031c2c0beb23f4015df9d48a6c6f107d89bea3c20fa56309b022637863c13e90c1565d027eb47c08154389b7a0",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0007-Enable-Wtrampolines-by-default.patch"
+        },
+        {
+          "name": "0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch",
+          "sha512": "e6307eec09196900bcd2c0154a62d6694576b4da48a1cf901750b97b4603cd694c4daee2476c33bce09f10bee92a72749face835eb18fbf2c2a50aa1dd251572",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch"
+        },
+        {
+          "name": "0009-gcc-params-set-default-ssp-buffer-size-to-4.patch",
+          "sha512": "969797f99602c119e1632f0c5be02a566be5fb4c7e59affefb5eb6084a06b97120d99d5ee63fef0dab6c0278c7cecf1d8caa53521cc5b6622de2aaa7deabf86e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0009-gcc-params-set-default-ssp-buffer-size-to-4.patch"
+        },
+        {
+          "name": "0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+          "sha512": "c15f062790367c9e786a4933deec33931438680176ec752b172c2a0504463a23d588ead4350d32e474603750ceb130ba0ccadfcde601bcf8e2eabca5af8322d0",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch"
+        },
+        {
+          "name": "0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+          "sha512": "03a1012f1022cd68cf08440428e7d6cbf65ea2184e4a088a55976f34af627d80f42f15f713841ec9cbfc4afa39117d4fc384c3f27a4f9ad0ff3947bd45b71c4a",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch"
+        },
+        {
+          "name": "0012-libiberty-copy-PIC-objects-during-build-process.patch",
+          "sha512": "8f098de9fcf4bbece0923dc4a2acfc67cf751c1d5c007535c5d88b8637a4482c1a42d5721a2760127498e327f6983bbc865a592a8e0db9ef7efc0e36b6d4102f",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0012-libiberty-copy-PIC-objects-during-build-process.patch"
+        },
+        {
+          "name": "0013-libgcc_s.patch",
+          "sha512": "bbe2b561b5288ca724af37353e17b413df8bf247bce724391e75373aee5cdcdb85e6489d51622c11f4041ed8f317278cf687aee14dfc8756398f03f1a796feb9",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0013-libgcc_s.patch"
+        },
+        {
+          "name": "0014-nopie.patch",
+          "sha512": "ae34ca2bc5a53ed1c832651e3f6425ca29b5873f1e112b45613277fb9611693be41986d5879593f09149777e3e57d04ba17b142c43eaa990375d31e4e0b4adde",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0014-nopie.patch"
+        },
+        {
+          "name": "0015-ada-fix-shared-linking.patch",
+          "sha512": "2c91a1eadf7236efff42eb53037862a342807596e37c6cc3c270d25c2d89078bf8db68bb2e93e57a8ad39b3af825e33db72e2f48a6311951fff53776933bc48c",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0015-ada-fix-shared-linking.patch"
+        },
+        {
+          "name": "0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+          "sha512": "1366d696a952ed35e5e56ab5bd1eba67e58a8ce752c0ef7e7fe4ad3eef44f25ce6016342d11add9548f9e719dc9ee0772064dda68784257a1a3234ae5957f3fb",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch"
+        },
+        {
+          "name": "0017-add-fortify-headers-paths.patch",
+          "sha512": "af739373285e89a4ab0000042b537ff7197b0b366019b56991008c43f3d2b76709d472841cda40e9fb61e6f0dacc0fe8c6b888abb31f393ec1a87acc1c0585b3",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0017-add-fortify-headers-paths.patch"
+        },
+        {
+          "name": "0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+          "sha512": "c18f3eef4d7d6fcbfa64570edb71157a62dad1f3d7276f10fe3424e49caa33f57a0a5952f03189199472802a2dd966e4832789685a94911fe9a86bb1fd6c1d50",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch"
+        },
+        {
+          "name": "0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+          "sha512": "341d39a40ffd896db152863c717798c6885bdde44c9ac645c5d099c2364cbd8f6f526f97cc98302c420682cb5d6d88bbe28d838c7141456f2ba5581f3edfd64f",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch"
+        },
+        {
+          "name": "0020-aarch64-disable-multilib-support.patch",
+          "sha512": "e603652f341909820789a2cec173b8e547ee607b040863f1745b998b8a69d51cb412a4ac55d2c9e3c5192cc298f6288f9dd48fa06fe53ba8f6b1cabbe61c997a",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0020-aarch64-disable-multilib-support.patch"
+        },
+        {
+          "name": "0021-s390x-disable-multilib-support.patch",
+          "sha512": "26819f3c3a5844c96cee89fc9766a4f8153e7bb22f6296c6c9fd6a13d45648e3f6c7059397ad7e5be66f55addc21054614b38f480b52a7c9a967cf389735644a",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0021-s390x-disable-multilib-support.patch"
+        },
+        {
+          "name": "0022-ppc64-le-disable-multilib-support.patch",
+          "sha512": "8e6e6ed84c8cb39ecc35ad0986a91168fedbae2426c8ec1c83dec85a293777e0ec29eac13130193b1bdc2d98b6ffa180abf574dad70740d4720b4bfdab992ab8",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0022-ppc64-le-disable-multilib-support.patch"
+        },
+        {
+          "name": "0023-x86_64-disable-multilib-support.patch",
+          "sha512": "264eaa54a76ec5a12294d91ad2f995eddac9210a569ba85aef27176cb015354aa427840bb22f1e3ba2f7761f6f85cc98ddb3b00584b295c6a10a9770c59a2607",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0023-x86_64-disable-multilib-support.patch"
+        },
+        {
+          "name": "0024-riscv-disable-multilib-support.patch",
+          "sha512": "47a1a407298b6c259d7faff774f26e4843c9d3764362d74230e7d3f77c46ea8bb51211e09a66bb51c04a9f276ea5b07570fb52312fdb1d354c72a0343bc40c57",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0024-riscv-disable-multilib-support.patch"
+        },
+        {
+          "name": "0025-always-build-libgcc_eh.a.patch",
+          "sha512": "b86fcf40e75861bdffb00069d3a0c9cec3fe8042d49d6ce2beae48ffeadccc576b8ab36e5a85421db5cffeb080a75f3a66dbcbb825d7f4462d40ec621964efe3",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0025-always-build-libgcc_eh.a.patch"
+        },
+        {
+          "name": "0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch",
+          "sha512": "1425543ce064bfd8e33d7e6e07f45cc16d94f156adcfe190c842722652d5ea0c9ba60f6a3e1b444bb0e5bc906ec4f9ca54720b306f274b441600b79bff47dc57",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch"
+        },
+        {
+          "name": "0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch",
+          "sha512": "b8851d0e7fc66201e323007f7c1d702ea8a0d0405aa5945621128ebfb93afd967ec8b3ab6fd4ea779ec10dca2a32e1797f7a2622124ccf8ace2a7596f66ff0bf",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch"
+        },
+        {
+          "name": "0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch",
+          "sha512": "12b09a171d61406a2bfa10bb25398cee8c92676b12506afe7aace7028e94cbf8d7df25f62ff7af07e8ed471c6edd3ab7811fa51dfaf3a221a6b367858b1f032c",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch"
+        },
+        {
+          "name": "0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+          "sha512": "15bed06ee74a36e9f21f4b29d7bce9c4188769abb6391560e13ea6b165da51f5ae908e141de7510d3d7eec6b998d0fc53de1042fdb7bd056efa703d230a683b4",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch"
+        },
+        {
+          "name": "0030-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+          "sha512": "4c5501256669fd33527a5394eaa4b84451ee341a943dd24a179b661d3c53ef70e87ed5d5f3e76c6c3f9cb79cb5d120ea40101278a7b9d04a55d9405e4cbf9796",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0030-configure-fix-detection-of-atomic-builtins-in-libato.patch"
+        },
+        {
+          "name": "0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+          "sha512": "eecc77e2a9cf956fd752693ad7f8ff8253a7bb557e00564bb488bbc1deac895e63104cc1182a0bdd700e440763f4a72e29876f560e13e4f5e6de2a1d9438c2f6",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch"
+        },
+        {
+          "name": "0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+          "sha512": "2b09f90d9cb417170060c8ce198bd4aa2e4ef163286c8f24f6e6c5a673ae80f5a883b078b1a5dd5fa71bc1502e08c886687072694da039eb82baa1ea1948ac2c",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0032-gdc-unconditionally-link-libgphobos-against-libucont.patch"
+        },
+        {
+          "name": "0033-druntime-link-against-libucontext-on-all-platforms.patch",
+          "sha512": "99c74242b6d79e6a814f1199b9fb0b56c6a43eb93e5d1a79b674cea750bb025363cdd1505d05cd2195a43c918831fa586c427556ee5bc826aa79cd82e7ee1c24",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0033-druntime-link-against-libucontext-on-all-platforms.patch"
+        },
+        {
+          "name": "0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+          "sha512": "4f8f7876bf8647cda47cbd2b145ff31efe2a7ac21c012c4134174f93482aad1fbab2592c66aacc3b05fccd1a694ff97511b794139db4aac719e243c114373240",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch"
+        },
+        {
+          "name": "0035-libphobos-do-not-use-LFS64-symbols.patch",
+          "sha512": "0069da1d8cb9adb9bab081a34fec680a9ebb1236e606a2497e4565e99bef434518a0f06474a9a1fdfa70811ed3da5d35ca95d267268328f2764bf41c50e924de",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0035-libphobos-do-not-use-LFS64-symbols.patch"
+        },
+        {
+          "name": "0036-libgo-fix-lfs64-use.patch",
+          "sha512": "1cbe85b63ef13bdf2804bfd3173998a6e86752d8ffc09d4cc75a9ba80b98aec5a04efa732bce97a2f50a90c84b92c442ca8f6639841fe7d6618f928ea65916a6",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0036-libgo-fix-lfs64-use.patch"
+        },
+        {
+          "name": "0037-loongarch-disable-multilib-support.patch",
+          "sha512": "98fcd5b893a1646edab961a5d00246151c47b449f8eca99c51f4026ffdb53f60b5b9f6426437c0a6411342da10db8983e20337a29cd46ed22b70e0478573ea30",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0037-loongarch-disable-multilib-support.patch"
+        },
+        {
+          "name": "0038-static-PIE-ensure-static-reaches-the-linker.patch",
+          "sha512": "1ad48e39dab351b7bb3e17d9b4b8b78e7de7c736e212638c9d6874b1dde0360dcfc85586c39f515fbd2a6d9910fedc4f0c6ad7ff652b10a5c288c47173671ec7",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0038-static-PIE-ensure-static-reaches-the-linker.patch"
+        },
+        {
+          "name": "0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+          "sha512": "9f4c3fa0d17cfcd72626bdbaf51992ff3018f878d673ab19b9056047ee2630b581e5a5a4d4857444f08ba9bcdb0fc94f90dcda6180816e39690d1652843f0d8a",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch"
+        },
+        {
+          "name": "0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+          "sha512": "d166475e340c91bbb24cf257240aab37129b04f2609e5ce323b530ab83853a4c34c525e0072c15732717f1681db07e6b3b0a4d268720c31f460435ccf4c99b7f",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch"
+        },
+        {
+          "name": "0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+          "sha512": "c717764ef52c0226a23cbf434654cdefa6cbf38ec625648575d9143c5513b16d8914c25015db743033b8a46ac5b2c33ab75e1b67076128d67bb1319e5a83dd85",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch"
+        },
+        {
+          "name": "0042-libsanitizer-struct_sock_fprog_sz.patch",
+          "sha512": "5dd452a80c496a587a8826b04a4917045e4028631606e85cabd8e87e0460642d188a2156c4e0cf37a5d88e66ebd08a08393d48a6065045178c69eaba2edd063e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0042-libsanitizer-struct_sock_fprog_sz.patch"
+        },
+        {
+          "name": "0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+          "sha512": "c3b64b05332bd4dd7fad3fff3cacd4f9de0512943f1548c6f1205fab1a74c83622024f30471805f57d625198cc32f647b32172914528fd5605d0bf61cb0c3ff1",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch"
+        },
+        {
+          "name": "0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+          "sha512": "e91873055550eba051d9297bec5c6acd27abb9ee6ce8911cdd04b5faf37d77b6b2a7607ec588d2863f13f14b48af9398cb4ac42443d8567bfa5037dc6bd50404",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "musl",
+      "version": "1.2.5-r13",
+      "aportsCommit": "ddaf59b84bc6983a37d6e24d2210c2c4791642bb",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/APKBUILD",
+        "sha256": "e457fe06cb2efe6a60d25540a64622186037dd508533c0db9f0017700ed6df4a"
+      },
+      "files": [
+        {
+          "name": "musl-1.2.5.tar.gz",
+          "sha512": "7bb7f7833923cd69c7a1a9b8a5f1784bfd5289663eb6061dcd43d583e45987df8a68a1be05d75cc1c88a3f5b610653d1a70f4a9cff4d8f7fd41ae73ee058c17c",
+          "url": "https://distfiles.alpinelinux.org/distfiles/v3.22/musl-1.2.5.tar.gz"
+        },
+        {
+          "name": "handle-aux-at_base.patch",
+          "sha512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/handle-aux-at_base.patch"
+        },
+        {
+          "name": "isatty-glibc-align.patch",
+          "sha512": "4fe4309d9e5eb12f3aaf9dac300c7bf1a9e104d9b0e7754353314f4b6507de68d8d5bf0ac45164d7e2ab4d71728b5ef8b302f8ee7a6b548f54e022218031e2cf",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/isatty-glibc-align.patch"
+        },
+        {
+          "name": "ldso-fix-non-functional-fix-to-early-dynamic-PAGE_SI.patch",
+          "sha512": "1b85079c706b017106ecbf4afbc65b4a2171297a673035645e4c3ddb7e2aae0549b04932df83778323b7329ae8d32160a89e0c1b2534c278708c61b1f40a1ed8",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/ldso-fix-non-functional-fix-to-early-dynamic-PAGE_SI.patch"
+        },
+        {
+          "name": "loongarch64-Add-lsx-and-lasx-vector-structure-defini.patch",
+          "sha512": "b4d95231944fd236827a62343bbce74b20a56739e2b8937bda69bfc7b53f2ce5bd709459ee61615bd10d2839f43311eced9344ee8185701fd38ec0de0d43c6ae",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/loongarch64-Add-lsx-and-lasx-vector-structure-defini.patch"
+        },
+        {
+          "name": "loongarch64-add-TLSDESC-support.patch",
+          "sha512": "363d0cbfe11f024b120b6d54e909c038cd5b37f1f195048ddb29591191a1288ff50842ccd14e0cab80359e5b46c0e02d2b5af3016bd1507c1d269e590690a3fe",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/loongarch64-add-TLSDESC-support.patch"
+        },
+        {
+          "name": "loongarch64-add-fpu-and-simd-context-to-signal.h.patch",
+          "sha512": "b0f93f8868caf15d436ebe81088f4914cac3e21cc5b86cb0d5f40092edc6e29909188a14cde0c69ab86b51631aa34a4b8136a515f2a1b53c424c8b251c5ea689",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/loongarch64-add-fpu-and-simd-context-to-signal.h.patch"
+        },
+        {
+          "name": "loongarch64-add-bits-hwcap.h.patch",
+          "sha512": "70003d89e31b1c83274d1e850f86d8a54f30c1d5e22f769ae229d30d2bbdc095dbf4c262fb55079aaf8bfdf9a213f9468150b50c000b6596b051729a0d25f913",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/loongarch64-add-bits-hwcap.h.patch"
+        },
+        {
+          "name": "LoongArch64-add-new-reloc-types-and-NT_LOONGARCH_HW_.patch",
+          "sha512": "546fa317b532c3a63a592b6613e9a2136ee7750113ab048b261acf94e33a34732f3f26d6f734879c025d944f0b8e5307656c485bd32ce8f2364ee537ab236c95",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/LoongArch64-add-new-reloc-types-and-NT_LOONGARCH_HW_.patch"
+        },
+        {
+          "name": "CVE-2025-26519.patch",
+          "sha512": "7a6a9836d2de91afc1115868e68f347bd2365fa48188e65938cfa654ae9bafdbb3a56bf12d3185a96800a85198378c8dbf9c25d977ca0e318220529fa4458123",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/CVE-2025-26519.patch"
+        },
+        {
+          "name": "CVE-2026-6042.patch",
+          "sha512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/CVE-2026-6042.patch"
+        },
+        {
+          "name": "CVE-2026-40200.patch",
+          "sha512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/CVE-2026-40200.patch"
+        },
+        {
+          "name": "CVE-2026-107891.patch",
+          "sha512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/CVE-2026-107891.patch"
+        },
+        {
+          "name": "ldconfig",
+          "sha512": "8d3a2d5315fc56fee7da9abb8b89bb38c6046c33d154c10d168fb35bfde6b0cf9f13042a3bceee34daf091bc409d699223735dcf19f382eeee1f6be34154f26f",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/ldconfig"
+        },
+        {
+          "name": "__stack_chk_fail_local.c",
+          "sha512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/__stack_chk_fail_local.c"
+        },
+        {
+          "name": "getconf.c",
+          "sha512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/getconf.c"
+        },
+        {
+          "name": "getent.c",
+          "sha512": "27fa820dc847b1e4a89a45ab7c7ffb8b6436b6b7f1089004b12561d939b227617797d5fc81696658da3f07daab6cc71ea171eb6afb6f5082336b57e2d0ac8463",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/getent.c"
+        },
+        {
+          "name": "iconv.c",
+          "sha512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/ddaf59b84bc6983a37d6e24d2210c2c4791642bb/main/musl/iconv.c"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "musl",
+      "version": "1.2.6-r3",
+      "aportsCommit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/APKBUILD",
+        "sha256": "22c5adb3f3b68ab84e5ff7d20df68447063d1ecb5c7b39afd5a04a1dfd444a35"
+      },
+      "files": [
+        {
+          "name": "musl-1.2.6.tar.gz",
+          "sha512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+          "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/musl-1.2.6.tar.gz"
+        },
+        {
+          "name": "handle-aux-at_base.patch",
+          "sha512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/handle-aux-at_base.patch"
+        },
+        {
+          "name": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+          "sha512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch"
+        },
+        {
+          "name": "fix-loongarch64-zero-len-extcontext.patch",
+          "sha512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/fix-loongarch64-zero-len-extcontext.patch"
+        },
+        {
+          "name": "CVE-2026-6042.patch",
+          "sha512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/CVE-2026-6042.patch"
+        },
+        {
+          "name": "CVE-2026-40200.patch",
+          "sha512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/CVE-2026-40200.patch"
+        },
+        {
+          "name": "CVE-2026-107891.patch",
+          "sha512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/CVE-2026-107891.patch"
+        },
+        {
+          "name": "ldconfig",
+          "sha512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/ldconfig"
+        },
+        {
+          "name": "__stack_chk_fail_local.c",
+          "sha512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/__stack_chk_fail_local.c"
+        },
+        {
+          "name": "getconf.c",
+          "sha512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/getconf.c"
+        },
+        {
+          "name": "getent.c",
+          "sha512": "246e029350d4295147fe311108dcfb991ef130271b856040c1fb6a9955414f263d2a51f978b8ae91f52ff49705e8e4572b8f0e6939801fa854e3f095a67d3d64",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/getent.c"
+        },
+        {
+          "name": "iconv.c",
+          "sha512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/iconv.c"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "pax-utils",
+      "version": "1.3.8-r1",
+      "aportsCommit": "9818c555f344e3085d0dd1f3d917d8e23e244cb1",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/9818c555f344e3085d0dd1f3d917d8e23e244cb1/main/pax-utils/APKBUILD",
+        "sha256": "13021bb4f3e1026b35a1f789b7222645eaeb99cc8ae109b4ce0a60e7156e1795"
+      },
+      "files": [
+        {
+          "name": "pax-utils-1.3.8.tar.xz",
+          "sha512": "0dde95f86802729d80b7b38af84dec636e973f6abc70600633edcb05d3d5f95c1b2861300ce478dd7f798c7a1e5eccb1011c06c53adba38e11a996b69d463656",
+          "url": "https://dev.gentoo.org/~sam/distfiles/app-misc/pax-utils/pax-utils-1.3.8.tar.xz"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "package": "pax-utils",
+      "version": "1.3.9-r1",
+      "aportsCommit": "c61801eeacb3ffcd9c2025b09e402153bb93fb39",
+      "apkbuild": {
+        "url": "https://raw.githubusercontent.com/alpinelinux/aports/c61801eeacb3ffcd9c2025b09e402153bb93fb39/main/pax-utils/APKBUILD",
+        "sha256": "f33df75f467601dcd73038b4e15029de60338a5f3f7d9a37574475a723b07c20"
+      },
+      "files": [
+        {
+          "name": "pax-utils-1.3.9.tar.xz",
+          "sha512": "96caf7f2087bedc7949db828d966835f7d691e29ef8177dee00605c10d433d4c5b5770a3d7f2e25e3c0218f5b9a6c6967669a3dea18cf138d6f0111d2bb5288b",
+          "url": "https://dev.gentoo.org/~sam/distfiles/app-misc/pax-utils/pax-utils-1.3.9.tar.xz"
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "localArchiveSHA256": {
+    "alpine-sources.tar.gz": "b77c7fadfaac6bdf0ca6b328ee44fc90a3acfbb6da7b7ba4376ab2252a996b6e",
+    "debian-extra-sources.tar.gz": "6bf3c333aabb2ccbb5affb6024a6dc7d13bf8bc87ae55f89287c8bbb6aecbe8d",
+    "debian-sources.tar.gz": "bb13c0af8ad064cfd7b362d3c69b170570cb0f9bf75d09a6f67085de26908db2",
+    "pgdg-sources.tar.gz": "11089c75286d45a450a5de1e7de04d727472555b56e63db519713e8434b55f5c"
+  }
+}

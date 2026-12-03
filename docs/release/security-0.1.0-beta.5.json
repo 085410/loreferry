@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0-beta.5",
+  "platform": "linux/amd64",
+  "source": "approved",
+  "publication": "withheld",
+  "advisoryBaseline": "image-advisories-0.1.0-beta.3.tsv",
+  "imageDigests": {
+    "web": "sha256:f8c95013e64abd3a1fda9e155c04c7fba2944c0487709eab70119d72a6d82cdd",
+    "parser": "sha256:4048396a8ff29b26d8d8577e93c78cf413163048ffe2f242710fbf809b856dfa",
+    "postgres": "sha256:72ffdbd0287a917123480af08049b3b1af31a96d703ebae2be7b399309e3bf61",
+    "search": "sha256:da5d4d25ce3ec4ed8614d6fe2d545a910010d62c6d3f079e9d51b4e1c9233310"
+  },
+  "publicImageBlockers": [
+    "Four libstdc++6 advisory records retain open native-path applicability or remediation review in the parser and PostgreSQL images.",
+    "Finalize the applicable corresponding-source and copyright bundle for the exact distributed manifests before publication."
+  ],
+  "sourceValidation": "docs/release/freeze-beta5.md",
+  "binaryReview": "docs/release/freeze-beta4-native-review.tsv",
+  "sourceReceipts": "docs/release/freeze-source-receipts.json",
+  "imageReceipts": "docs/release/freeze-beta5-image-receipts.json"
+}

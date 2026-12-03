@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import release from '../../package.json' with { type: 'json' };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const integer = (name: string, fallback: number, minimum = 1, maximum = 64): number => {
@@ -15,6 +16,7 @@ const secret = (name: string, minimum = 24): string => {
 
 export const config = Object.freeze({
   root,
+  version: release.version,
   host: process.env.LOREFERRY_HOST ?? '127.0.0.1',
   port: Number(process.env.PORT ?? 4280),
   publicUrl: (process.env.LOREFERRY_PUBLIC_URL ?? 'http://127.0.0.1:4280').replace(/\/$/, ''),

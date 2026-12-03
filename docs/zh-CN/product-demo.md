@@ -4,7 +4,9 @@
 
 **少一点配置，多一点知识。** LoreFerry Community Edition 是一款可自行部署的 AI 知识库，适合业务团队和研究人员。创建知识库、上传文档，就能用日常语言检索。点击结果查看原文片段或 PDF 原页，也可查阅支持的扫描件文字和表格。通过只读 MCP 令牌，可以让 AI 客户端仅访问指定文档。应用支持自带兼容的模型服务。
 
-查看[公开源码与版本](https://github.com/085410/loreferry)或参考 [Docker 部署指南](deployment.md)。Beta.4 使用版本标签对应的源码在本地构建 Docker 镜像。[Beta.4 安装](beta.4.md)演示采用合成资料。引用客户端兼容性时，请使用 [MCP 验收矩阵](p9-mcp-validation.md)。
+公开 Beta 在本地构建版本标签对应的源码。演示采用合成资料，客户端兼容性以验收矩阵为准。[公开版本](https://github.com/085410/loreferry/releases) · [Docker 部署](deployment.md) · [MCP 验收矩阵](p9-mcp-validation.md)
+
+Beta.4 在一台 Ubuntu 主机上测试 DeepSeek Flash 与智谱 Embedding-3（1024 维），从六份合成文档中检索 13 个问题，端到端中位耗时为 2.75 秒。[模型配置与测试口径](model-configuration.md)
 
 ## 实机截图
 

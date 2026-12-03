@@ -4,6 +4,8 @@ This Beta targets Linux x86-64. Acceptance used Docker Engine 29.8.0 and Compose
 
 ## One-command installation
 
+The public beta uses a source build. GHCR image distribution remains under review. [Recommended hosted model setup](model-configuration.md)
+
 From the checkout containing `compose.yaml`, select an unused loopback port. The default is 4280. Build locally using Docker:
 
 ```sh

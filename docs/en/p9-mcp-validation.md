@@ -2,7 +2,7 @@
 
 LoreFerry accepts stateless Streamable HTTP on `/mcp`. Generate a read-only token scoped to the library or documents the client needs. The bearer token is specific to the MCP connection. Configure the client model separately. A loopback endpoint is available only to processes on the same machine.
 
-The real-model demo used Qwen3-4B-Instruct-2507 for routing and verification and multilingual MiniLM for embeddings. [Synthetic queries, traces and server evidence](../release/p9-real-model.json)
+The client tests used Qwen3-4B-Instruct-2507 for routing and verification and multilingual MiniLM for embeddings. The Beta.4 hosted-model comparison used a separate HTTP and MCP protocol driver. [Client test data](../release/p9-real-model.json) · [Beta.4 hosted-model report](../release/p9-final-validation.md)
 
 | Client | Connection | Discovery | Actual calls | Full acceptance |
 | --- | --- | --- | --- | --- |

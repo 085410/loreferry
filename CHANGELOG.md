@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.5 · 2026-12-03
+
+Retries malformed routing JSON once. If the response still cannot be used, retrieval can continue on authorized unclassified documents with evidence verification. Invalid category selections fail closed. The runtime, OpenAPI and MCP report the packaged release version. Adds the verified hosted model setup and clarifies the binary distribution review. [Beta.5 notes](docs/en/beta.5.md)
+
 ## 0.1.0-beta.4 · 2026-12-03
 
 Adds a Docker installer for source builds and digest-locked prebuilt images, with verified OCR model downloads and health checks. Adds real-model comparisons, client acceptance notes and digest-bound SBOM and license review tooling. The source beta builds the images locally. [P9 evidence](docs/release/p9-handoff.md)

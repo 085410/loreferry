@@ -34,7 +34,7 @@ services:
       timeout: 5s
       retries: 18
   postgres:
-    image: loreferry-postgres:0.1.0-beta.4
+    image: loreferry-postgres:0.1.0-beta.5
     build:
       network: ${LOREFERRY_BUILD_NETWORK:-default}
       args:
@@ -71,7 +71,7 @@ services:
       timeout: 3s
       retries: 18
   search:
-    image: loreferry-search:0.1.0-beta.4
+    image: loreferry-search:0.1.0-beta.5
     build:
       network: ${LOREFERRY_BUILD_NETWORK:-default}
       args:
@@ -104,7 +104,7 @@ services:
       timeout: 3s
       retries: 18
   parser:
-    image: loreferry-parser:0.1.0-beta.4
+    image: loreferry-parser:0.1.0-beta.5
     networks: [parser-private]
     restart: unless-stopped
     init: true
@@ -162,7 +162,7 @@ services:
       dockerfile: deploy/Dockerfile.parser
     user: 65534:65534
   web:
-    image: loreferry-web:0.1.0-beta.4
+    image: loreferry-web:0.1.0-beta.5
     networks: [default, parser-private]
     restart: unless-stopped
     init: true
