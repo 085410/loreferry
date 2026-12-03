@@ -1,5 +1,7 @@
 # LoreFerry CE 0.1.0-beta.2 发布验收
 
+本文记录上一版 Beta.2 候选版本。请参阅 [Beta.3 发布说明](beta.3.md) 与 [本轮验收](beta.3-validation.md)。
+
 **2026 年 12 月 3 日本地候选版。** 对目标 GitHub 账号的仓库查询返回 404。公共仓库、GitHub Release 和 GHCR 镜像均未发布。上一版本的本地标签保持原提交。本轮工作流在推送前检查发布决定并复扫实际构建出的镜像。[安全验收数据](../release/security-0.1.0-beta.2.json)
 
 ## 安全公告与分发授权

@@ -1,5 +1,7 @@
 # LoreFerry CE 0.1.0-beta.2 release review
 
+This report records the earlier Beta.2 candidate. See the [Beta.3 release](beta.3.md) and [current acceptance](beta.3-validation.md).
+
 **Local candidate, 3 December 2026.** The GitHub account check returned 404 for the requested repository. The repository, GHCR packages and hosted release are unpublished. The previous local tag remains intact. The release workflow checks the recorded decision and the newly built images before pushing. [Security receipt](../release/security-0.1.0-beta.2.json)
 
 ## Security and redistribution

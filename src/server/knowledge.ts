@@ -5,6 +5,7 @@ import type { Filter } from 'mongodb';
 import type { DocumentRecord, Collections, IndexTask, KnowledgeBaseRecord, ProviderRecord } from './db.ts';
 import type { CategoryRoutingResult, Evidence, KnowledgeDocument, ModelSelection, Provider, SearchRequest, SearchResponse, SearchScope } from '../shared/types.ts';
 import { categoryRoutingMessages, categoryRoutingTagsSchema, parseCategoryRoutingPlan, partitionRoutingDocumentGroups } from '../core/categoryRouting.ts';
+import { checkEvidenceSupport, type EvidenceJudge } from './evidenceSupport.ts';
 import { interleaveKnowledgeRanks } from '../core/language.ts';
 import { normalizeKnowledgeLexicalQuery, normalizeKnowledgeRetrievalEntities } from '../core/query.ts';
 import type { RoutingCandidate, RoutingUnclassifiedDirectory } from '../core/categoryRouting.ts';
@@ -310,7 +311,9 @@ export function createKnowledgeEngine(db: Collections) {
     ]).toArray();
     const routing: CategoryRoutingResult = { mode: 'auto', candidateCategories: 0, selectedCategories: [], skippedUnclassifiedDocuments: 0 };
     const warnings: string[] = [];
-    if (!groups.length) return { filter: null, routing, warnings, lexicalQueries: [query] };
+    let judge: EvidenceJudge | undefined;
+    let routingModelMs = 0;
+    if (!groups.length) return { judge, routingModelMs, filter: null, routing, warnings, lexicalQueries: [query] };
     const baseIds = [...new Set(groups.map(group => group._id.knowledgeBaseId))];
     const [categories, bases] = await Promise.all([
       db.categories.find({ ownerId, knowledgeBaseId: { $in: baseIds } }).toArray(),
@@ -349,7 +352,7 @@ export function createKnowledgeEngine(db: Collections) {
       warnings.push(error instanceof AppError && error.code === 'CATEGORY_ROUTING_TAGS_REQUIRED'
         ? '部分分类说明尚未完善，本次仅检索授权范围内的未分类文件。'
         : '分类路由服务暂时不可用，本次仅检索授权范围内的未分类文件。');
-      return { filter: routedFilter([]), routing, warnings, lexicalQueries: [query] };
+      return { judge, routingModelMs, filter: routedFilter([]), routing, warnings, lexicalQueries: [query] };
     };
     const candidates: RoutingCandidate[] = [];
     routing.candidateCategories = classified.length;
@@ -384,6 +387,8 @@ export function createKnowledgeEngine(db: Collections) {
       let key: string;
       try { key = decrypt(record.keyEncrypted); }
       catch { throw message('ROUTING_MODEL_REQUIRED', '分类路由模型的凭据不可用，请检查默认聊天模型配置。'); }
+      judge = { provider: publicProvider(record), key, modelId: model.id, contextWindow: model.contextWindow ?? 32768 };
+      const modelStarted = performance.now();
       const deadline = AbortSignal.timeout(45000);
       const operation = AbortSignal.any([deadline, ...(signal ? [signal] : [])]);
       let invalidOutput = false;
@@ -400,7 +405,7 @@ export function createKnowledgeEngine(db: Collections) {
         if (invalidOutput) throw message('CATEGORY_ROUTING_INVALID', '分类路由模型的输出过长，请检查模型配置后重试。', 502);
         if (deadline.aborted) throw message('CATEGORY_ROUTING_TIMEOUT', '分类路由超时，请稍后重试。', 504);
         throw error;
-      }
+      } finally { routingModelMs = Math.round(performance.now() - modelStarted); }
     } catch (error) {
       return routerUnavailable(error);
     }
@@ -413,7 +418,7 @@ export function createKnowledgeEngine(db: Collections) {
       return { id, name: category.name, knowledgeBaseId: category.knowledgeBaseId };
     });
     if (!selected.length && !unclassifiedDirectories.length) warnings.push('智能路由未找到与问题相关的分类，请调整问题、完善分类的适用场景和示例问题。');
-    return { filter: routedFilter(selected), routing, warnings, lexicalQueries: plan.lexicalQueries };
+    return { judge, routingModelMs, filter: routedFilter(selected), routing, warnings, lexicalQueries: plan.lexicalQueries };
   }
 
   async function unclassifiedCount(ownerId: string, kbId: string): Promise<number> {
@@ -442,7 +447,8 @@ export function createKnowledgeEngine(db: Collections) {
 
   async function search(ownerId: string, request: SearchRequest, restriction?: SearchScope, signal?: AbortSignal): Promise<SearchResponse> {
     const started = Date.now();
-    const timings = { routingMs: 0, lexicalMs: 0, semanticMs: 0, evidenceMs: 0 };
+    let judge: EvidenceJudge | undefined;
+    const timings = { routingModelMs: 0, embeddingMs: 0, vectorStoreMs: 0, fusionMs: 0, verificationMs: 0, routingMs: 0, lexicalMs: 0, semanticMs: 0, evidenceMs: 0 };
     if (request.routingMode !== undefined && request.routingMode !== 'auto') throw message('ROUTING_MODE_INVALID', '检索统一使用智能分类路由。');
     const allowedBaseIds = request.knowledgeBaseIds.filter(id => !restriction || restriction.knowledgeBaseIds.includes(id));
     const ownedBases = await db.knowledgeBases.find({ ownerId, _id: { $in: allowedBaseIds } }, { projection: { _id: 1, rebuildIntent: 1 } }).toArray();
@@ -462,12 +468,14 @@ export function createKnowledgeEngine(db: Collections) {
       const routed = await routeCategories(ownerId, query, retrievalFilter, signal);
       timings.routingMs = Math.round(performance.now() - routingStarted);
       retrievalFilter = routed.filter;
+      judge = routed.judge;
+      timings.routingModelMs = routed.routingModelMs;
       routing = routed.routing;
       lexicalQueries = routed.lexicalQueries;
       warnings.push(...routed.warnings);
     }
     const documents = await readScopedDocuments(retrievalFilter);
-    const empty = (): SearchResponse => ({ query, results: [], retrievalMode: 'hybrid', degraded: warnings.length > 0, warnings, routing, timings: { ...timings },
+    const empty = (): SearchResponse => ({ query, results: [], evidenceStatus: 'insufficient', retrievalMode: 'hybrid', degraded: warnings.length > 0, warnings, routing, timings: { ...timings },
       elapsedMs: Date.now() - started, scope: { documents: documents.length, knowledgeBases: new Set(documents.map((document) => document.knowledgeBaseId)).size }, truncated: false });
     if (conservativeTokenCount(JSON.stringify(empty())) > maxTokens) {
       throw message('RESPONSE_BUDGET_TOO_SMALL', '路由诊断信息已超过返回预算，请增大 maxTokens 后重试。');
@@ -582,9 +590,13 @@ export function createKnowledgeEngine(db: Collections) {
             const { model, documents: grouped } = groups[groupIndex];
             const groupDocuments = new Map(grouped.map(document => [document._id, document]));
             try {
+              const embeddingStarted = performance.now();
               const embedded = await embed(model.provider, model.key, model.knowledgeBase.embeddingModel.modelId, [normalizeKnowledgeRetrievalEntities(query)], model.dimensions, recallSignal);
+              timings.embeddingMs += Math.round(performance.now() - embeddingStarted);
+              const vectorStarted = performance.now();
               const hits = await parserRequest<VectorHit[]>('/vectors/query', { ownerId, documentIds: grouped.map((document) => document._id), fingerprint: model.knowledgeBase.fingerprint,
                 vector: embedded.vectors[0], limit: 30, revisions: Object.fromEntries(grouped.map((document) => [document._id, document.revision])) }, recallSignal);
+              timings.vectorStoreMs += Math.round(performance.now() - vectorStarted);
               if (!Array.isArray(hits)) throw message('VECTOR_RESPONSE_INVALID', '向量服务响应无效。', 502);
               const ordered = hits.filter((hit) => groupDocuments.get(hit.documentId)?.revision === hit.revision && Number.isFinite(hit.distance))
                 .sort((left, right) => left.distance - right.distance || left.id.localeCompare(right.id));
@@ -624,7 +636,9 @@ export function createKnowledgeEngine(db: Collections) {
     // Distances from different embedding spaces are never compared. Interleave their ranked lists.
     const semanticIds: string[] = [];
     for (let rank = 0; rank < 30; rank++) for (const list of semanticLists) if (list[rank]) semanticIds.push(list[rank]);
+    const fusionStarted = performance.now();
     const ranks = fuseKnowledgeRanks(keywordIds, semanticIds);
+    timings.fusionMs = Math.round(performance.now() - fusionStarted);
     const response = empty();
     response.retrievalMode = lexicalSucceeded && vectorSucceeded ? 'hybrid' : vectorSucceeded ? 'vector' : 'lexical';
     response.degraded = warnings.length > 0;
@@ -642,11 +656,27 @@ export function createKnowledgeEngine(db: Collections) {
         ...(item.pageStart != null ? { pageStart: item.pageStart } : item.page != null ? { pageStart: item.page } : {}),
         ...(item.pageEnd != null ? { pageEnd: item.pageEnd } : {}), ...(item.tableId ? { tableId: item.tableId } : {}), ...(item.tableCaption ? { tableCaption: item.tableCaption } : {}) }];
     });
+    response.candidateCount = response.results.length;
     response.truncated = response.results.length < ranks.length;
     timings.evidenceMs = Math.round(performance.now() - evidenceStarted);
+    const verificationStarted = performance.now();
+    const checked = await checkEvidenceSupport(query, response.results, judge, signal);
+    timings.verificationMs = Math.round(performance.now() - verificationStarted);
+    response.evidenceStatus = checked.status;
+    response.results = checked.results;
+    if (response.results.length && judge && retrievalFilter) {
+      // Recheck publication and scope after waiting for the remote model.
+      const fresh = await readScopedDocuments({ $and: [retrievalFilter,
+        { _id: { $in: response.results.map(item => item.documentId) } }] });
+      const revisions = new Map(fresh.map(doc => [doc._id, doc.revision]));
+      response.results = response.results.filter(item => revisions.get(item.documentId) === item.revision);
+      if (!response.results.length) response.evidenceStatus = 'insufficient';
+    }
+    if (checked.status === 'unverified') response.degraded = true;
     response.timings = { ...timings };
     response.elapsedMs = Date.now() - started;
     while (response.results.length && conservativeTokenCount(JSON.stringify(response)) > maxTokens) { response.results.pop(); response.truncated = true; }
+    if (!response.results.length && response.evidenceStatus === 'supported') response.evidenceStatus = 'insufficient';
     return response;
   }
 

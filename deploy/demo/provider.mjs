@@ -45,9 +45,9 @@ http
         let content = 'OK';
         try {
           const catalog = JSON.parse(input.messages.at(-1).content);
-          content = JSON.stringify({
-            categoryIds: catalog.candidates.map((c) => c.id).slice(0, 10),
-          });
+          content = JSON.stringify(Array.isArray(catalog.passages)
+            ? catalog.passages.map(({ index }) => index)
+            : { categoryIds: catalog.candidates.map(({ id }) => id).slice(0, 10) });
         } catch {
           /* A connection test sends a plain text prompt. */
         }

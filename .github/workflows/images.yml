@@ -1,12 +1,11 @@
 name: Build release images
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
-    if: vars.PUBLIC_RELEASE_APPROVED == 'true'
+    if: github.ref_type == 'tag' && vars.PUBLIC_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-24.04
     environment: release
     permissions:

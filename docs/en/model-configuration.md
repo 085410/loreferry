@@ -7,3 +7,5 @@ Enter the provider's exact model IDs. For hosted services a standard API key is 
 **Test** issues a request and reports success or failure. A custom base URL must use HTTP or HTTPS without embedded credentials, query parameters or fragments. Private network destinations are disabled by default. The tested offline demo adapter uses deterministic vectors and category selections, with no general-purpose language model. Live Ollama inference remains unverified.
 
 Indexing can send document passages to the embedding service. Retrieval can send query text and category descriptions to the configured models. Chat can additionally send selected evidence. The operator controls vendors and costs. Changing the embedding space requires explicit reindexing. There is no separate neural reranker in this release.
+
+Beta.3 sends the query and authorized evidence candidates to the configured chat model for relevance checking. Choose a trusted provider and account for its retention policy when uploading documents.

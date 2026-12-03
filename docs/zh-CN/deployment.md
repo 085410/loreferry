@@ -1,6 +1,6 @@
 # 部署 LoreFerry CE
 
-本候选版面向 Linux x86-64。验收使用 Docker Engine 29.8.0、Compose 5.5.1 和 OpenSSL。宿主机有 Python 3 时直接准备模型，也支持使用已构建的解析镜像。最低硬件配置和 ARM64 仍待验证。
+本本 Beta 面向 Linux x86-64。验收使用 Docker Engine 29.8.0、Compose 5.5.1 和 OpenSSL。宿主机有 Python 3 时直接准备模型，也支持使用已构建的解析镜像。最低硬件配置和 ARM64 仍待验证。
 
 ## 首次安装
 

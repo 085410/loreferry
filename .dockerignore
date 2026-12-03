@@ -12,6 +12,7 @@
 !services/parser/app/*.py
 !deploy/
 !deploy/requirements.txt
+!deploy/opencv-build-requirements.txt
 
 !LICENSE
 !NOTICE

@@ -184,6 +184,15 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
         assert.equal(input.stream, true);
         assert.ok(input.messages.every((message: { content: unknown }) => typeof message.content === 'string'), 'Preview images must never become model content blocks');
         assert.doesNotMatch(JSON.stringify(input), /"(?:image_url|input_image|imageBase64|sourceLocations)"|data:image\/|\/preview(?:\/pdf)?/, 'UI preview payloads must not be sent to providers');
+        const prompt = input.messages.at(-1).content as string;
+        const data = prompt.startsWith('{') ? JSON.parse(prompt) : {};
+        if (Array.isArray(data.passages)) {
+          const indices = /unrelated sentinel/i.test(data.query) ? [] : data.passages.map((passage: { index: number }) => passage.index);
+          response.writeHead(200, { 'content-type': 'text/event-stream' });
+          response.write(`data: ${JSON.stringify({ model: input.model, choices: [{ delta: { content: JSON.stringify(indices) } }] })}\n\n`);
+          response.end('data: [DONE]\n\n');
+          return;
+        }
         if (input.messages.some((message: { role: string; content: string }) => message.role === 'system' && message.content.includes('分类路由器'))) {
           routingRequests++;
           const catalog = JSON.parse(input.messages.at(-1).content) as (typeof routingInputs)[number];
@@ -874,6 +883,14 @@ test('HTTP application and remote MCP share scoped documentary retrieval', {
         }
         assert.ok(alone.data.results.some((item: Evidence) => item.documentId === unclassified.id));
         assert.ok(!alone.text.includes('FOREIGN_DEFAULT_SENTINEL'));
+        const unrelated = await call('/api/search', { cookie: cookieA, value: {
+          knowledgeBaseIds: [kb], query: 'unrelated sentinel', topK: 6,
+        } });
+        assert.equal(unrelated.response.status, 200, unrelated.text);
+        assert.ok(unrelated.data.candidateCount > 0);
+        assert.equal(unrelated.data.evidenceStatus, 'insufficient');
+        assert.deepEqual(unrelated.data.results, []);
+
         const addCategory = async (name: string) => {
           const created = await call(`/api/knowledge-bases/${kb}/categories`, { cookie: cookieA, value: { name,
             routingTags: { useCase: `${name}监测资料`, exampleQuestions: ['监测频次是多少？', '多久监测一次？', '监测如何安排？'] } } });

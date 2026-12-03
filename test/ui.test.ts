@@ -242,6 +242,15 @@ test(
               "Knowledge routing and answers must keep a text-only provider contract");
             assert.doesNotMatch(JSON.stringify(input.messages), /image_url|input_image|data:image|\/api\/evidence\/[^\s"]+\/preview/,
               "Evidence preview images and URLs must never enter provider messages");
+            const prompt = input.messages.at(-1).content as string;
+            const data = prompt.startsWith('{') ? JSON.parse(prompt) : {};
+            if (Array.isArray(data.passages)) {
+              const indices = /unrelated sentinel/i.test(data.query) ? [] : data.passages.map((passage: { index: number }) => passage.index);
+              response.writeHead(200, { 'content-type': 'text/event-stream' });
+              response.write(`data: ${JSON.stringify({ model: input.model, choices: [{ delta: { content: JSON.stringify(indices) } }] })}\n\n`);
+              response.end('data: [DONE]\n\n');
+              return;
+            }
             if (input.messages.some((message: { role: string; content: string }) => message.role === "system" && message.content.includes("分类路由器"))) {
               routingCalls++;
               const catalog = JSON.parse(input.messages.at(-1).content) as { candidates: Array<{ id: string; name: string }> };

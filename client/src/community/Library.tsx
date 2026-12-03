@@ -448,13 +448,17 @@ export function Retrieval({ bases }: { bases: KnowledgeBase[] }) {
         <>
           <div className="lf-section-heading">
             <h2>
-              {result.results.length} {t('matching passages', '个命中片段')}
+              {result.results.length
+                ? `${result.results.length} ${t('matching passages', '条相关证据')}`
+                : result.evidenceStatus === 'unverified'
+                  ? t('Could not verify evidence', '暂时无法核验相关证据')
+                  : t('No sufficiently relevant evidence', '未找到足够相关的证据')}
             </h2>
             <span>
               <Clock size={14} /> {result.elapsedMs} ms
             </span>
           </div>
-          {result.degraded && (
+          {result.degraded && result.evidenceStatus !== 'unverified' && (
             <p className="lf-alert">
               {t(
                 'Some retrieval channels were unavailable.',

@@ -1,6 +1,6 @@
 # Deploy LoreFerry CE
 
-The candidate targets Linux x86-64. Acceptance used Docker Engine 29.8.0, Compose 5.5.1 and OpenSSL. Python 3 on the host accelerates model preparation. Without host Python the script uses the built parser image. Minimum hardware and ARM64 remain unverified.
+This Beta targets Linux x86-64. Acceptance used Docker Engine 29.8.0, Compose 5.5.1 and OpenSSL. Python 3 on the host accelerates model preparation. Without host Python the script uses the built parser image. Minimum hardware and ARM64 remain unverified.
 
 ## First installation
 

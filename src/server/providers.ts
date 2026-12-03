@@ -551,11 +551,11 @@ export async function embed(provider: Provider, apiKey: string, selectedModel: s
 }
 
 type ChatInput = Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
-export type ChatRequestOptions = { purpose?: 'category-routing' | 'knowledge-answer' };
+export type ChatRequestOptions = { purpose?: 'category-routing' | 'knowledge-answer' | 'evidence-selection' };
 
 /** Only opt documented official models into task-specific parameters; compatible gateways can differ. */
 export function chatGenerationParameters(provider: Provider, selectedModel: string, options: ChatRequestOptions = {}): { reasoning_effort?: 'low' } {
-  if (!['category-routing', 'knowledge-answer'].includes(options.purpose ?? '') || provider.kind !== 'zhipu' ||
+  if (!['category-routing', 'knowledge-answer', 'evidence-selection'].includes(options.purpose ?? '') || provider.kind !== 'zhipu' ||
       !['glm-5.3', 'glm-5.3-flash', 'glm-5.3-flashx', 'glm-5.3-flashx-legal'].includes(selectedModel)) return {};
   const url = configurationURL(provider);
   if (url.protocol !== 'https:' || url.hostname !== 'open.bigmodel.cn' || url.port || url.pathname !== '/api/paas/v4') return {};

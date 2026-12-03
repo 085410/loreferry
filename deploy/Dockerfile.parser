@@ -1,10 +1,31 @@
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS native-build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential cmake ninja-build libpng-dev libjpeg62-turbo-dev libpq-dev && rm -rf /var/lib/apt/lists/*
+COPY deploy/opencv-build-requirements.txt /build/requirements.txt
+RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r /build/requirements.txt
+# RapidOCR requires the opencv-python distribution name. Build its headless
+# variant using the upstream package-name override so exactly one wheel owns cv2.
+ENV ENABLE_HEADLESS=1 OPENCV_PYTHON_PACKAGE_NAME=opencv-python CMAKE_BUILD_PARALLEL_LEVEL=4 \
+    CMAKE_ARGS="-DBUILD_LIST=core,imgproc,imgcodecs,python3 -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_QT=OFF -DWITH_GTK=OFF -DWITH_OPENGL=OFF -DWITH_OPENCL=OFF -DWITH_IPP=OFF -DWITH_ITT=OFF -DWITH_ADE=OFF -DWITH_TIFF=OFF -DWITH_WEBP=OFF -DWITH_AVIF=OFF -DWITH_OPENEXR=OFF -DWITH_OPENJPEG=OFF -DWITH_JASPER=OFF -DWITH_JPEGXL=OFF -DWITH_SPNG=OFF -DBUILD_JPEG=OFF -DBUILD_PNG=OFF -DCPU_DISPATCH= -DCV_ENABLE_INTRINSICS=ON"
+ADD --checksum=sha256:3d4a901a458e9503c92610f237850cfc970c66b3f1cc94f45f2942715280ebab https://files.pythonhosted.org/packages/24/a2/97d6867da049747d3cd39ddddbe31d421eec42a2f4edadd2e20d5a84b1da/opencv_python-5.1.0.95.tar.gz /build/opencv_python-5.1.0.95.tar.gz
+# The limited module set has no complete upstream development typing stubs.
+# Mark those two optional typing artifacts as such in the packaging step.
+RUN --network=none cd /build && tar xzf opencv_python-5.1.0.95.tar.gz && cd opencv_python-5.1.0.95 && \
+    sed -i '/opencv_python_install("" GLOB .*py.typed/s/ GLOB / OPTIONAL GLOB /; s/foreach(_subpackage mat_wrapper misc utils typing)/opencv_python_install(typing OPTIONAL RECURSE GLOB "${_loader}\/typing\/*.py")\nforeach(_subpackage mat_wrapper misc utils)/' cmake/package/install_package.cmake && \
+    pip wheel --no-build-isolation --no-deps --no-index . --wheel-dir /wheels
+ADD --checksum=sha256:1dedb1c7a1d8552c4a6044c6b1c41a52e6a8e2d144af83eccac758076b1b7c15 https://files.pythonhosted.org/packages/c7/bc/f66df707ed1aec949fbf24e4460e4f4277a7ba23cdadb3965bb1f634ddb9/psycopg2-2.9.12.tar.gz /build/psycopg2-2.9.12.tar.gz
+RUN --network=none pip wheel --no-build-isolation --no-deps --no-index /build/psycopg2-2.9.12.tar.gz --wheel-dir /wheels
+
 FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 WORKDIR /srv/loreferry
-RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0t64 libgomp1 \
+RUN apt-get update && apt-get install -y --no-install-recommends libpng16-16t64 libjpeg62-turbo libgomp1 libpq5 \
       libzstd1=1.5.7+dfsg-1+deb13u1 \
       passwd=1:4.17.4-2+deb13u1 && rm -rf /var/lib/apt/lists/*
 COPY deploy/requirements.txt .
-RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements.txt
+RUN --mount=from=native-build,source=/wheels,target=/wheels,ro \
+    pip install --no-cache-dir --no-index --no-deps /wheels/*.whl && \
+    pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements.txt && pip check && \
+    python -c "import cv2, importlib.metadata as m; assert not hasattr(cv2, 'VideoCapture') and not hasattr(cv2, 'imshow'); assert len(m.packages_distributions()['cv2']) == 1"
 RUN python -m pip uninstall -y pip
 COPY LICENSE NOTICE ./
 COPY services/parser/main.py services/parser/LICENSE.upstream ./

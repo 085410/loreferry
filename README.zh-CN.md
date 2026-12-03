@@ -9,13 +9,29 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Local candidate 0.1.0-beta.2" src="https://img.shields.io/badge/local_candidate-0.1.0--beta.2-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.3" src="https://img.shields.io/badge/beta-0.1.0--beta.3-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![真实工作台首页](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-**本地候选版 0.1.0-beta.2。** 已完成公共源构建、全新部署和真实模型验收。解析镜像与数据库镜像仍有安全审查项，GitHub 和 GHCR 公开发布暂缓。[验收数据与发布决定](docs/zh-CN/release-notes.md)
+**Beta.3 源码安装。** 本版本在本机构建镜像。GHCR 发布仍需完成对应源码和许可声明的归档。 [Beta.3 发布说明](docs/zh-CN/beta.3.md)
+
+## 快速启动
+
+在 Linux x86-64 上安装 Docker Engine 和 Compose v2 后，执行以下命令。Docker Compose 从公开来源构建四个镜像并拉取 MongoDB。模型准备脚本逐个校验 OCR 文件。
+
+```sh
+git clone --branch v0.1.0-beta.3 https://github.com/085410/loreferry.git
+cd loreferry
+./scripts/init-env.sh
+./scripts/build-images.sh
+./scripts/prepare-models.sh
+./scripts/start.sh
+docker compose ps
+```
+
+打开 **http://127.0.0.1:4280**。创建账号 → 配置并测试对话及向量模型 → 创建知识库 → 上传文件 → 检索 → 核对原文。查看日志使用 `docker compose logs --tail 100 web parser`，停止服务使用 `docker compose stop`。
 
 ## 为什么选择 LoreFerry？
 
@@ -27,7 +43,7 @@
 
 ## 产品展示
 
-使用 Chrome 以 1440 × 960 采集，演示资料为合成现场记录。文档、OCR、索引、原页和 MCP 调用均来自真实服务，模型请求使用标明身份的确定性演示适配器。点击缩略图可查看原图。
+在 Beta.2 中使用 Chrome 以 1440 × 960 采集，演示资料为合成现场记录。文档、OCR、索引、原页和 MCP 调用均来自真实服务，模型请求使用标明身份的确定性演示适配器。点击缩略图可查看原图。
 
 <table>
 <tr>
@@ -46,20 +62,6 @@
 <td width="33%"><a href="docs/assets/screenshots/09-mcp-management.png"><img src="docs/assets/screenshots/09-mcp-management.png" alt="MCP 接入"></a><br>MCP 接入</td>
 </tr>
 </table>
-
-## 快速启动
-
-在 Linux x86-64 上进入候选版本源码目录。Docker Compose 从公开来源构建四个镜像并拉取 MongoDB。模型准备脚本逐个校验 OCR 文件。
-
-```sh
-./scripts/init-env.sh
-./scripts/build-images.sh
-./scripts/prepare-models.sh
-./scripts/start.sh
-docker compose ps
-```
-
-打开 **http://127.0.0.1:4280**。创建账号 → 配置并测试对话及向量模型 → 创建知识库 → 上传文件 → 检索 → 核对原文。查看日志使用 `docker compose logs --tail 100 web parser`，停止服务使用 `docker compose stop`。
 
 ## 支持的文件格式
 
@@ -118,7 +120,7 @@ PDF.js 评估整份文档的页面质量。简单原生 PDF 走文本快速路�
 
 ## 单机实测
 
-Ubuntu 24.04.5、i9-13980HX、约 62.5 GiB 内存。空 Docker 引擎从公共源构建并准备模型至五服务健康共 563 秒。五个镜像共占 5.887 GB，模型文件合计 416,184,353 字节。单次样本中，文本首次入库 0.46 秒，一页表格 PDF 9.91 秒，一页扫描件 9.56 秒。真实 CPU 模型的七次端到端检索耗时中位数为 15.19 秒。无关问题也可能返回候选片段。[测量口径与失败样本](docs/zh-CN/release-notes.md)
+Ubuntu 24.04.5、i9-13980HX、约 62.5 GiB 内存。Beta.2 单次冷安装用时 563 秒。Beta.3 用本地 CPU 模型测量了 13 次检索，端到端中位数为 16.60 秒，4 个无答案问题均返回空证据。 [Beta.3 实测](docs/zh-CN/beta.3-validation.md)
 
 ## 文档与社区
 

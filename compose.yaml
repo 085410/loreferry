@@ -34,7 +34,7 @@ services:
       timeout: 5s
       retries: 18
   postgres:
-    image: loreferry-postgres:0.1.0-beta.2
+    image: loreferry-postgres:0.1.0-beta.3
     build:
       network: ${LOREFERRY_BUILD_NETWORK:-default}
       args:
@@ -44,6 +44,7 @@ services:
       - NO_PROXY
       context: .
       dockerfile: deploy/Dockerfile.postgres
+    networks: [parser-private]
     restart: unless-stopped
     logging: *id001
     mem_limit: 512m
@@ -70,7 +71,7 @@ services:
       timeout: 3s
       retries: 18
   search:
-    image: loreferry-search:0.1.0-beta.2
+    image: loreferry-search:0.1.0-beta.3
     build:
       network: ${LOREFERRY_BUILD_NETWORK:-default}
       args:
@@ -103,7 +104,8 @@ services:
       timeout: 3s
       retries: 18
   parser:
-    image: loreferry-parser:0.1.0-beta.2
+    image: loreferry-parser:0.1.0-beta.3
+    networks: [parser-private]
     restart: unless-stopped
     init: true
     logging: *id001
@@ -115,7 +117,7 @@ services:
     mem_limit: 4g
     cpus: 2
     environment:
-      DATABASE_URL: postgresql://loreferry:${POSTGRES_PASSWORD}@postgres:5432/loreferry
+      DATABASE_URL: postgresql://loreferry:${POSTGRES_PASSWORD}@postgres:5432/loreferry?sslmode=disable&gssencmode=disable
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?required}
       HF_HOME: /models
       LOREFERRY_DOCLING_MODELS_PATH: /models/docling-artifacts
@@ -160,7 +162,8 @@ services:
       dockerfile: deploy/Dockerfile.parser
     user: 65534:65534
   web:
-    image: loreferry-web:0.1.0-beta.2
+    image: loreferry-web:0.1.0-beta.3
+    networks: [default, parser-private]
     restart: unless-stopped
     init: true
     logging: *id001
@@ -236,3 +239,6 @@ volumes:
   mongo: {}
   postgres: {}
   search: {}
+networks:
+  parser-private:
+    internal: true

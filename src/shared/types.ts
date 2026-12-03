@@ -18,7 +18,9 @@ export type SearchRequest = SearchScope & { query: string; topK?: number; maxTok
 export type Evidence = { id: string; knowledgeBaseId: string; documentId: string; filename: string; revision: string; text: string; score: number; scoreType: 'rrf' | 'cosine_similarity' | 'lexical'; methods: string[]; mode: 'CHUNK' | 'SECTION' | 'TABLE' | 'FULL_DOCUMENT'; sectionPath: string[]; pageStart?: number; pageEnd?: number; tableCaption?: string; tableId?: string };
 export type SearchResponse = { query: string; results: Evidence[]; retrievalMode: 'hybrid' | 'vector' | 'lexical'; degraded: boolean; warnings: string[]; elapsedMs: number; scope: { documents: number; knowledgeBases: number }; truncated: boolean; routing?: CategoryRoutingResult;
   /** Keyword and semantic phases overlap; their durations must not be summed. */
-  timings?: { routingMs: number; lexicalMs: number; semanticMs: number; evidenceMs: number } };
+  evidenceStatus?: 'supported' | 'literal-match' | 'insufficient' | 'unverified';
+  candidateCount?: number;
+  timings?: { routingModelMs?: number; embeddingMs?: number; vectorStoreMs?: number; fusionMs?: number; verificationMs?: number; routingMs: number; lexicalMs: number; semanticMs: number; evidenceMs: number } };
 export type ChatMessage = { id: string; role: 'user' | 'assistant'; content: string; sources?: Evidence[]; createdAt: string; status?: 'complete' | 'error' };
 export type Conversation = { id: string; title: string; scope: SearchScope; routingMode?: RoutingMode; messages?: ChatMessage[]; createdAt: string; updatedAt: string };
 export type AccessToken = { id: string; name: string; prefix: string; scope: SearchScope; createdAt: string; lastUsedAt: string | null; token?: string };

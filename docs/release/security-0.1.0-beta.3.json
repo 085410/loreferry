@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0-beta.3",
+  "platform": "linux/amd64",
+  "source": "pending",
+  "publication": "withheld",
+  "publicImageBlockers": [
+    "The bundled third-party source and notice set for the exact image digests is incomplete.",
+    "The image review must be reconciled against the final public-binary build, including bundled native copies."
+  ]
+}

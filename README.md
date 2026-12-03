@@ -9,13 +9,29 @@ A lightweight, business-friendly knowledge base for AI agents.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Local candidate 0.1.0-beta.2" src="https://img.shields.io/badge/local_candidate-0.1.0--beta.2-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache_2.0-0D9488"> <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-0D9488"> <img alt="Beta 0.1.0-beta.3" src="https://img.shields.io/badge/beta-0.1.0--beta.3-334155"> <img alt="MCP Streamable HTTP" src="https://img.shields.io/badge/MCP-Streamable_HTTP-0D9488">
 
 </div>
 
 [![Live workspace overview](docs/assets/screenshots/02-dashboard.png)](docs/assets/screenshots/02-dashboard.png)
 
-**Local candidate 0.1.0-beta.2.** A clean build, fresh deployment and real-model retrieval have been tested. Publication on GitHub and GHCR is on hold for native parser and database image review. [Evidence and release decision](docs/en/release-notes.md)
+**Beta.3 source installation.** Build the images locally. GHCR publication is pending the corresponding-source and notices bundle. [Beta.3 notes](docs/en/beta.3.md)
+
+## Quick start
+
+On Linux x86-64, install Docker Engine and Compose v2, then run the following commands. Docker Compose builds four images from public sources and pulls MongoDB. The model preparation step verifies the locked OCR artifacts.
+
+```sh
+git clone --branch v0.1.0-beta.3 https://github.com/085410/loreferry.git
+cd loreferry
+./scripts/init-env.sh
+./scripts/build-images.sh
+./scripts/prepare-models.sh
+./scripts/start.sh
+docker compose ps
+```
+
+Open **http://127.0.0.1:4280**. Create an account → connect and test chat and embedding models → create a library → upload a file → search → open the original evidence. Use `docker compose logs --tail 100 web parser` for logs and `docker compose stop` to stop services.
 
 ## Why LoreFerry?
 
@@ -27,7 +43,7 @@ A field researcher can upload a scanned measurement sheet, ask for a value and c
 
 ## Product showcase
 
-Captured in Chrome at 1440 × 960 with synthetic field records. Documents, OCR, indexes, source pages and MCP calls are real. Model requests use a labeled deterministic demo adapter. Select a thumbnail to inspect the full screenshot.
+Captured on Beta.2 in Chrome at 1440 × 960 with synthetic field records. Documents, OCR, indexes, source pages and MCP calls are real. Model requests use a labeled deterministic demo adapter. Select a thumbnail to inspect the full screenshot.
 
 <table>
 <tr>
@@ -46,20 +62,6 @@ Captured in Chrome at 1440 × 960 with synthetic field records. Documents, OCR, 
 <td width="33%"><a href="docs/assets/screenshots/09-mcp-management.png"><img src="docs/assets/screenshots/09-mcp-management.png" alt="MCP access"></a><br>MCP access</td>
 </tr>
 </table>
-
-## Quick start
-
-Start in the candidate source checkout on Linux x86-64. Docker Compose builds four images from public sources and pulls MongoDB. The model preparation step verifies the locked OCR artifacts.
-
-```sh
-./scripts/init-env.sh
-./scripts/build-images.sh
-./scripts/prepare-models.sh
-./scripts/start.sh
-docker compose ps
-```
-
-Open **http://127.0.0.1:4280**. Create an account → connect and test chat and embedding models → create a library → upload a file → search → open the original evidence. Use `docker compose logs --tail 100 web parser` for logs and `docker compose stop` to stop services.
 
 ## Supported file formats
 
@@ -118,7 +120,7 @@ Bring a provider URL, API key and model IDs. Adapters cover OpenAI-compatible en
 
 ## Measured on one host
 
-Ubuntu 24.04.5, Core i9-13980HX, 62.5 GiB RAM. An empty Docker engine reached five healthy services in 563 s, including public downloads and builds. Images used 5.887 GB and the parser models totalled 416,184,353 bytes. From upload to indexed, one text sample took 0.46 s, a one-page PDF table 9.91 s and a one-page scan 9.56 s. Median end-to-end retrieval time was 15.19 s across seven questions with local CPU models. An unrelated question also returned candidate passages. [Method and failures](docs/en/release-notes.md)
+Ubuntu 24.04.5, Core i9-13980HX, 62.5 GiB RAM. An empty Docker engine reached five healthy services in 563 s, including public downloads and builds. Images used 5.887 GB and the parser models totalled 416,184,353 bytes. From upload to indexed, one text sample took 0.46 s, a one-page PDF table 9.91 s and a one-page scan 9.56 s. In Beta.3, 13 local CPU retrieval measurements had a 16.60 s end-to-end median. All four unsupported questions returned an empty evidence list. [Beta.3 measurements](docs/en/beta.3-validation.md)
 
 ## Documentation and community
 

@@ -12,17 +12,26 @@ const mini = 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2';
 const qwen = process.env.TEST_CHAT_MODEL || 'Qwen/Qwen2.5-0.5B-Instruct';
 const report = { models: [mini, qwen], documents: [], queries: [], mcp: {} };
 const save = () => fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
+let lastResponse = null;
 const privateFile = process.env.REAL_RAG_PRIVATE_DIR + '/session.json';
 let cookie = '';
 async function api(path, method = 'GET', body) {
   const form = body instanceof FormData;
+  const started = performance.now();
   const response = await fetch(origin + '/api' + path, {
     method, headers: { cookie, ...(body && !form ? { 'content-type': 'application/json' } : {}) },
     body: form ? body : body ? JSON.stringify(body) : undefined,
   });
   if (!response.ok) throw new Error(path + ' HTTP ' + response.status + ' ' + (await response.json()).code);
   if (response.headers.has('set-cookie')) cookie = response.headers.get('set-cookie').split(';')[0];
-  return response.status === 204 ? null : response.json();
+  if (response.status === 204) return null;
+  const received = performance.now();
+  const text = await response.text();
+  const buffered = performance.now();
+  const value = JSON.parse(text);
+  lastResponse = { toHeadersMs: Math.round(received - started), bodyMs: Math.round(buffered - received),
+    clientJsonMs: Math.round((performance.now() - buffered) * 100) / 100, bytes: Buffer.byteLength(text) };
+  return value;
 }
 const timed = async (work) => {
   const start = performance.now(), value = await work();
@@ -69,14 +78,22 @@ try {
     ['en-to-zh','How long after a work trip do I have to claim reimbursement?',['费用标准.md']],
     ['zh-to-en','样品瓶需要冷藏在多少度？',['cold-chain.txt']],
     ['table','What are the PM2.5 daily and annual average values?',['limits-table.pdf','scan.pdf']],
-    ['no-evidence','Which planet has the largest moon in the solar system?',[]]];
+    ['no-evidence','Which planet has the largest moon in the solar system?',[]],
+    ['missing-fact','What is the purchase price of the refrigerator used to store specimen vials?',[]],
+    ['similar-no-answer','Which temperature sensor model is installed in the insulated shipping carrier?',[]],
+    ['chinese-no-answer','差旅报销需要哪家银行提供的信用证明？',[]],
+    ['scan','How frequently are air samples collected?',['native.pdf','scan.pdf']],
+    ['storage-threshold','What is the highest allowed refrigerator temperature for the vials?',['cold-chain.txt']],
+    ['warm-repeat','How cold should the sample bottles be kept?',['cold-chain.txt']]];
   for(const [test,query,expected] of queries){
     let t;
     try { t=await timed(()=>api('/search','POST',{query,knowledgeBaseIds:[id],topK:6})); }
     catch(error){ report.queries.push({test,query,expected,error:error.message});save();continue; }
     const hits=t.value.results.map(h=>({source:h.filename,score:h.score,scoreType:h.scoreType,methods:h.methods,
       mode:h.mode,page:h.pageStart,text:h.text.slice(0,325)}));
-    report.queries.push({test,query,expected,ms:t.ms,mode:t.value.retrievalMode,degraded:t.value.degraded,hits});
+    report.queries.push({test,query,expected,ms:t.ms,mode:t.value.retrievalMode,degraded:t.value.degraded,
+      status:t.value.evidenceStatus,candidateCount:t.value.candidateCount,elapsedMs:t.value.elapsedMs,
+      timings:t.value.timings,transport:lastResponse,hits});
     save();
   }
   const token=(await api('/tokens','POST',{name:'Protocol acceptance',scope:{knowledgeBaseIds:[id]}})).token;
@@ -98,6 +115,9 @@ try {
     const recovered=details.structuredContent;
     report.mcp.evidence={source:evidence.filename,page:evidence.pageStart,read:!!recovered && !details.isError,sourceMatches:JSON.stringify(recovered).includes(evidence.filename)};
   }
+  const unrelated = await rpc('tools/call',{name:'search',arguments:{query:queries[6][1]}});
+  report.mcp.unrelated = { status: unrelated.body.result.structuredContent?.evidenceStatus,
+    hits: unrelated.body.result.structuredContent?.results?.length, toolError: unrelated.body.result.isError === true };
   report.mcp.badTokenStatus=(await rpc('tools/list',{},randomBytes(30).toString('hex'))).status;
   const outside=await api('/knowledge-bases','POST',{name:'Outside published scope'});
   const denied=await rpc('tools/call',{name:'search',arguments:{query:'sample',knowledgeBaseIds:[outside.id]}});

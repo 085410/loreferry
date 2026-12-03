@@ -74,13 +74,19 @@ test('independent knowledge lifecycle with real MongoDB, Meilisearch and pgvecto
       assert.equal(request.headers.authorization, 'Bearer integration-key');
       if (request.url?.endsWith('/chat/completions')) {
         const input = body as unknown as { messages: { content: string }[] };
-        const { candidates } = JSON.parse(input.messages[1].content) as { candidates: { id: string }[] };
-        routingCalls++; routingCatalogs.push(candidates);
+        const plan = JSON.parse(input.messages[1].content) as { candidates?: { id: string }[]; passages?: { index: number }[] };
+        let content;
+        if (plan.passages) {
+          content = plan.passages.map(({ index }) => index);
+        } else {
+          const candidates = plan.candidates ?? [];
+          routingCalls++;
+          routingCatalogs.push(candidates);
+          content = { categoryIds: selectedCategories ?? candidates.slice(0, 10).map(item => item.id),
+            ...(routingTranslation !== undefined ? { queryTranslation: routingTranslation } : {}) };
+        }
         response.writeHead(200, { 'content-type': 'text/event-stream' });
-        response.end(`data: ${JSON.stringify({ model: body.model, choices: [{ index: 0, delta: { content: JSON.stringify({
-          categoryIds: selectedCategories ?? candidates.slice(0, 10).map(item => item.id),
-          ...(routingTranslation !== undefined ? { queryTranslation: routingTranslation } : {}),
-        }) } }] })}\n\ndata: [DONE]\n\n`);
+        response.end(`data: ${JSON.stringify({ model: body.model, choices: [{ index: 0, delta: { content: JSON.stringify(content) } }] })}\n\ndata: [DONE]\n\n`);
         return;
       }
       const isIndex = body.input.some((text) => text.includes('.md\n') || text.includes('.txt\n'));
