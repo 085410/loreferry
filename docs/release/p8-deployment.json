@@ -1,0 +1,33 @@
+{
+  "os": "Ubuntu 24.04.5 linux/amd64",
+  "engine": "29.8.0",
+  "compose": "5.5.1",
+  "initialPublicSourceCandidate": {
+    "coldPullAndBuildSeconds": 756.69,
+    "ocrModelsSecondsConcurrent": 103.17,
+    "firstStartSeconds": 20.77
+  },
+  "patchedCandidate": {
+    "publicSourceBuild": true,
+    "parserLocalManifestListDigest": "sha256:fae66e83ceafb6aa20047a65e081d3d6e1b9ab11e2810aea1c8efafa8fe7f8e7",
+    "parserPlatformManifestDigest": "sha256:85f89dc7fb4a3e5cb52b7c5b777b8bfb4d776b8a5cfa355e7f1a2907fe282884",
+    "isolatedInstallFromBuiltImages": true,
+    "startupSeconds": 19.94,
+    "idleMiB": 569.7,
+    "parserPrivateNetwork": true,
+    "healthyServices": 5,
+    "publishedGHCR": false
+  },
+  "tests": {
+    "nodeIntegration": 228,
+    "browser": 1,
+    "python": 51,
+    "finalRealModelSpotcheck": {
+      "positive": "limits-table.pdf",
+      "page": 1,
+      "previewHttp": 200,
+      "negative": "insufficient",
+      "negativeResults": 0
+    }
+  }
+}

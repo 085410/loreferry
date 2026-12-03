@@ -23,7 +23,17 @@
 
 模型请求时间包含服务计算和通信等待。全文和语义检索并行，不能相加。模型在首个查询前已初始化。首个查询耗时 15.46 秒，复测为 14.94 秒。Beta.2 的 7 题中位数为 15.19 秒。本轮样本和主机负载不同，数据不足以证明提速。
 
+## Docker 构建与隔离部署
+
+空的 rootless Docker 环境从公共软件源下载基础镜像并构建五个服务。最初候选的镜像构建耗时 756.69 秒，OCR 模型并行下载及校验耗时 103.17 秒，已有镜像的首次启动耗时 20.77 秒。后续 libpq 候选在冷部署中首次建库耗时 14 毫秒，文本、表格 PDF、扫描 PDF 分别在 579 毫秒、13.41 秒、11.53 秒完成索引。19.96 秒重启后，三份文档的索引均保留。这些数据来自分阶段候选验收，未包含 QPDF 补丁额外的原生编译。
+
+最终修复版在独立环境使用新建数据卷、凭据和网络启动，耗时 19.94 秒。解析镜像使用本轮另一独立环境从公共源码构建的 Linux amd64 产物。五个健康服务的空闲内存快照合计 569.7 MiB。修复版通过 51 项 Python、228 项 Node 集成和 1 项浏览器验收。真实模型复测成功读取表格第 1 页并对缺失事实返回空证据。Codex CLI 发现全部工具并取得第 1 页证据。 [部署记录](../release/p8-deployment.json)
+
 ## 运行时安全
+
+Docling-Parse 在编译前应用了 QPDF 上游针对 PNG Filter 和线性化的修复，解决了预编译 wheel 中阻塞发布的解码安全问题。
+
+使用含普通 XMP 元数据的 PDF 分别执行结构解析和原页渲染，跟踪未观察到 Python XML 解析调用。该结果适用于上述 PDF 后端和样本。
 
 上一版的 59 条 Grype 记录对应 21 个公告编号。重建 OpenCV 后，16 条解析器系统包匹配消失。实际 Linux amd64 镜像的 libstdc++ 使用 POSIX 对齐分配。受限 PDF 由非 root、只读容器中的工作进程处理，解析服务使用 Compose 内部网络。DOCX 在 Web 服务通过 Mammoth 处理。公告矩阵记录了原始 PDF 元数据、PDFium XFA 空实现及 XML 后端的检查。数据库仍报告一项 libxml2 严重级别匹配，默认查询不接收用户 SQL 或 XML。数据库 SSL 已关闭，最终文件系统没有示例 TLS 私钥。 [公告处置矩阵](../release/p8-native-disposition.tsv) · [GCC 修复说明](https://github.com/gcc-mirror/gcc/commit/200183d4ab5d57575f3dfebc6af3baf649910b9e) · [Debian libxml2 公告](https://security-tracker.debian.org/tracker/CVE-2026-6653)
 

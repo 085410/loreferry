@@ -1,3 +1,19 @@
+# Compile the pinned Docling-Parse sources with two upstream QPDF fixes.
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS docling-build
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake ninja-build git nasm pkg-config zlib1g-dev patch && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+ADD --checksum=sha256:237c41e29157b962835d356b370ededd57594a26d5894a795960f0047cb5caf5 https://files.pythonhosted.org/packages/13/2f/0f24b288e2ce56f51c920137620b4434a38fd80583dbbe24fc2a1656c388/pybind11-2.13.6-py3-none-any.whl /build/pybind11-2.13.6-py3-none-any.whl
+COPY deploy/opencv-build-requirements.txt /build/requirements.txt
+RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r /build/requirements.txt && \
+    pip install --no-index --no-deps /build/pybind11-2.13.6-py3-none-any.whl
+ADD --checksum=sha256:00dc924dacb51717aed46ae8293feec5c66f7ebf92eda349c54aaa1f3ab162ca https://files.pythonhosted.org/packages/41/47/e3e93b7e6250ddffeea3b2cd01ef39029374f109164db16d6403f2c052fc/docling_parse-7.28.0.tar.gz /build/docling.tar.gz
+ADD --checksum=sha256:53986b0110a491dcd227ccd11626e62e7631d55815cd80c54784081a5e15be3e https://github.com/qpdf/qpdf/commit/1894bd5a3e12aafe1624d92b5eff9ad1ca6024ee.patch /build/qpdf-linearization.patch
+ADD --checksum=sha256:81eac27838375931067a0fcf10dee33f1bb5965a472ae85ba37db6e81249e445 https://github.com/qpdf/qpdf/commit/42e2c965d7d66220ae9d81c79acff5475f57baf3.patch /build/qpdf-png.patch
+COPY deploy/patch-docling.py /build/patch-docling.py
+ENV CMAKE_GENERATOR="Unix Makefiles" BUILD_THREADS=6 CMAKE_BUILD_PARALLEL_LEVEL=3 CMAKE_ARGS="-DCMAKE_CXX_FLAGS=-O2"
+RUN tar xf docling.tar.gz && cd docling_parse-7.28.0 && python /build/patch-docling.py
+RUN cd docling_parse-7.28.0 && pip wheel -v --no-build-isolation --no-deps --no-index . --wheel-dir /wheels
+
 FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS native-build
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake ninja-build libpng-dev libjpeg62-turbo-dev libpq-dev && rm -rf /var/lib/apt/lists/*
@@ -23,7 +39,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libpng16-16t64 
       passwd=1:4.17.4-2+deb13u1 && rm -rf /var/lib/apt/lists/*
 COPY deploy/requirements.txt .
 RUN --mount=from=native-build,source=/wheels,target=/wheels,ro \
-    pip install --no-cache-dir --no-index --no-deps /wheels/*.whl && \
+    --mount=from=docling-build,source=/wheels,target=/docling-wheels,ro \
+    pip install --no-cache-dir --no-index --no-deps /wheels/*.whl /docling-wheels/*.whl && \
     pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements.txt && pip check && \
     python -c "import cv2, importlib.metadata as m; assert not hasattr(cv2, 'VideoCapture') and not hasattr(cv2, 'imshow'); assert len(m.packages_distributions()['cv2']) == 1"
 RUN python -m pip uninstall -y pip

@@ -13,6 +13,7 @@
 !deploy/
 !deploy/requirements.txt
 !deploy/opencv-build-requirements.txt
+!deploy/patch-docling.py
 
 !LICENSE
 !NOTICE
